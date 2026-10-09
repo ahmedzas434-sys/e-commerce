@@ -3,10 +3,21 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { IconUserPlus } from "@tabler/icons-react";
 import Link from "next/link";
 import { useForm, type SubmitHandler } from "react-hook-form";
-import { schema, type signUpSchemaType } from "../schema/signUpSchema";
+import { schema } from "../schema/signUpSchema";
+import type { signUpSchemaType } from "../types/signUpTypes";
+import { signUpAction } from "../services/SignUpActions";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+import { error } from "console";
 
 export default function SignupForm() {
-  const { handleSubmit, register,formState:{isSubmitting,errors,isValid,isDirty} } = useForm({
+  const router = useRouter();
+  const {
+    handleSubmit,
+    register,
+    setError,
+    formState: { errors, isSubmitting },
+  } = useForm({
     defaultValues: {
       name: "",
       email: "",
@@ -17,12 +28,27 @@ export default function SignupForm() {
     resolver: zodResolver(schema),
   });
 
+  console.log(errors);
 
-  const onSubmit:SubmitHandler<signUpSchemaType> = (values)=>{
-    console.log(values)
-  }
+  const onSubmit: SubmitHandler<signUpSchemaType> = async (values) => {
+    const response = await signUpAction(values);
 
-  
+    if (response.success) {
+      router.push("/Login");
+      toast.success(response.message);
+    }
+
+    if (!response.success) {
+      if (response.fieldErrors) {
+        for (const [key, values] of Object.entries(response.fieldErrors)) {
+          setError(key as keyof signUpSchemaType, { message: values[0] });
+        }
+      }
+
+      setError("root", { message: response.message });
+    }
+  };
+
   return (
     <>
       <div className="rounded-2xl bg-white px-6 py-10 shadow-lg">
@@ -43,6 +69,9 @@ export default function SignupForm() {
               id="name"
               {...register("name")}
             />
+            {errors.name && (
+              <p className="mt-1 text-sm text-red-500">{errors.name.message}</p>
+            )}
           </div>
 
           <div className="flex flex-col gap-2">
@@ -54,6 +83,11 @@ export default function SignupForm() {
               id="email"
               {...register("email")}
             />
+            {errors.email && (
+              <p className="mt-1 text-sm text-red-500">
+                {errors.email.message}
+              </p>
+            )}
           </div>
 
           <div className="bg-light flex flex-col gap-2">
@@ -67,6 +101,11 @@ export default function SignupForm() {
               {...register("password")}
             />
 
+            {errors.password && (
+              <p className="mt-1 text-sm text-red-500">
+                {errors.password.message}
+              </p>
+            )}
             <div className="password-requirements">
               <div className="flex items-center gap-2">
                 <div className="bar h-1 grow overflow-hidden rounded-md bg-gray-200">
@@ -87,6 +126,11 @@ export default function SignupForm() {
               id="rePassword"
               {...register("rePassword")}
             />
+            {errors.rePassword && (
+              <p className="mt-1 text-sm text-red-500">
+                {errors.rePassword.message}
+              </p>
+            )}
           </div>
 
           <div className="flex flex-col gap-2">
@@ -98,6 +142,12 @@ export default function SignupForm() {
               id="phone"
               {...register("phone")}
             />
+
+            {errors.phone && (
+              <p className="mt-1 text-sm text-red-500">
+                {errors.phone.message}
+              </p>
+            )}
           </div>
 
           <div>
@@ -119,15 +169,26 @@ export default function SignupForm() {
                 *
               </label>
             </div>
+
+            {errors.root && (
+              <p className="mt-1 text-sm text-red-500">{errors.root.message}</p>
+            )}
           </div>
 
           <button
             type="submit"
-            className="btn bg-primary-600 hover:bg-primary-700 flex w-full cursor-pointer justify-center gap-2 text-white disabled:cursor-not-allowed"
+            disabled={isSubmitting}
+            className="btn bg-primary-600 hover:bg-primary-700 flex w-full cursor-pointer justify-center text-white disabled:cursor-not-allowed disabled:opacity-50"
           >
-            <IconUserPlus stroke={2} />
+            {isSubmitting ? (
+              <div className="size-8 animate-spin rounded-full border-4 border-white border-b-transparent"></div>
+            ) : (
+              <div className="flex justify-center gap-2">
+                <IconUserPlus stroke={2} />
 
-            <span>Create My Account</span>
+                <span>Create My Account</span>
+              </div>
+            )}
           </button>
         </form>
 

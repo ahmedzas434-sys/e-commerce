@@ -44,10 +44,10 @@ export const schema = z
       .regex(/^01[0125][0-9]{8}$/, {
         error: "Please enter a valid Egyptian phone number",
       }),
+
+    root: z.string().optional(),
   })
   .refine((data) => data.rePassword === data.password, {
     error: "Passwords do not match",
     path: ["rePassword"],
   });
-
-export type signUpSchemaType = z.infer<typeof schema>;
