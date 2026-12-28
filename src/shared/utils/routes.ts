@@ -1,7 +1,21 @@
+export type ShopFilters = {
+  category?: string;
+  subcategory?: string;
+  brand?: string;
+};
+
 // Vercel is case-sensitive, so these must match the folder names exactly.
 export const ROUTES = {
   home: "/",
   shop: "/Shop",
+  /** Shop with filters: shopWith({ brand: id }) gives "/Shop?brand=ID". */
+  shopWith: (params: ShopFilters & { sort?: string }) => {
+    const query = new URLSearchParams();
+    for (const [name, value] of Object.entries(params)) {
+      if (value) query.set(name, value);
+    }
+    return query.size > 0 ? `/Shop?${query}` : "/Shop";
+  },
   search: (query: string) => `/Search?q=${encodeURIComponent(query)}`,
   categories: "/Categories",
   category: (id: string) => `/Categories/${id}`,

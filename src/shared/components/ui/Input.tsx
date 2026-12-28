@@ -2,6 +2,8 @@ import { useId, type ComponentProps, type ReactNode } from "react";
 
 type Props = ComponentProps<"input"> & {
   label: string;
+  /** Keeps the label for screen readers only. */
+  hideLabel?: boolean;
   icon?: ReactNode;
   error?: string;
 };
@@ -9,6 +11,7 @@ type Props = ComponentProps<"input"> & {
 /** Works with React Hook Form: <Input label="Email" {...register("email")} /> */
 export default function Input({
   label,
+  hideLabel = false,
   icon,
   error,
   id,
@@ -23,7 +26,9 @@ export default function Input({
     <div>
       <label
         htmlFor={inputId}
-        className="text-body mb-2 block text-sm font-semibold"
+        className={
+          hideLabel ? "sr-only" : "text-body mb-2 block text-sm font-semibold"
+        }
       >
         {label}
       </label>

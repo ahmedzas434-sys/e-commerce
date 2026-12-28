@@ -1,0 +1,103 @@
+"use client";
+
+import { IconPackage, IconShoppingBag } from "@tabler/icons-react";
+import EmptyState from "@/shared/components/ui/EmptyState";
+import ErrorState from "@/shared/components/ui/ErrorState";
+import PageBanner from "@/shared/components/ui/PageBanner";
+import ProductCard from "@/shared/components/ui/ProductCard";
+import ProductCardSkeleton from "@/shared/components/ui/ProductCardSkeleton";
+import { useProducts } from "@/shared/hooks/useProducts";
+import { ROUTES } from "@/shared/utils/routes";
+import FilterChips from "../components/FilterChips";
+import SortSelect from "../components/SortSelect";
+import { useFilterNames } from "../hooks/useFilterNames";
+import { useShopFilters } from "../hooks/useShopFilters";
+import { sortProducts } from "../utils/sortProducts";
+
+const SKELETON_COUNT = 10;
+const grid = "grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-5";
+
+export default function ShopScreen() {
+  const { filters, sort, setSort } = useShopFilters();
+  const { category, subcategory, brand } = filters;
+  const names = useFilterNames(filters);
+  const products = useProducts({ category, brand });
+
+  // The API cannot filter by subcategory, so we do it on the loaded products.
+  const matching = products.data?.filter(
+    (product) =>
+      !subcategory ||
+      product.subcategory.some(({ _id }) => _id === subcategory),
+  );
+  const visible = matching && sortProducts(matching, sort);
+
+  const isFiltered = Boolean(category || subcategory || brand);
+  // "Products" shows until the name arrives, or when the id is unknown.
+  const filterName =
+    names.subcategory ?? names.category ?? names.brand ?? "Products";
+
+  return (
+    <main className="bg-page">
+      <PageBanner
+        title={isFiltered ? filterName : "All Products"}
+        subtitle={
+          isFiltered
+            ? "Browse the products of your selection"
+            : "Explore our complete product collection"
+        }
+        icon={<IconPackage size={36} />}
+        parents={
+          isFiltered ? [{ label: "All Products", href: ROUTES.shop }] : []
+        }
+      />
+
+      <div className="container py-8">
+        <FilterChips filters={filters} names={names} sort={sort} />
+
+        {!products.isError && (
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <p role="status" className="text-muted text-sm">
+              {visible
+                ? `Showing ${visible.length} ${visible.length === 1 ? "product" : "products"}`
+                : "Loading products..."}
+            </p>
+            <SortSelect value={sort} onChange={setSort} />
+          </div>
+        )}
+
+        {products.isPending && (
+          <div className={grid}>
+            {Array.from({ length: SKELETON_COUNT }, (_, index) => (
+              <ProductCardSkeleton key={index} />
+            ))}
+          </div>
+        )}
+
+        {products.isError && (
+          <ErrorState
+            message={products.error.message}
+            onRetry={() => products.refetch()}
+            isRetrying={products.isFetching}
+          />
+        )}
+
+        {visible?.length === 0 && (
+          <EmptyState
+            icon={<IconShoppingBag size={36} />}
+            title="No products found"
+            text="There are no products here yet. Take a look at the rest of the store."
+            action={{ label: "View all products", href: ROUTES.shop }}
+          />
+        )}
+
+        {visible && visible.length > 0 && (
+          <div className={grid}>
+            {visible.map((product) => (
+              <ProductCard key={product._id} product={product} />
+            ))}
+          </div>
+        )}
+      </div>
+    </main>
+  );
+}
