@@ -4,7 +4,7 @@ import {
   DEFAULT_SORT,
   SORT_OPTIONS,
   type SortValue,
-} from "../utils/sortProducts";
+} from "../utils/sortOptions";
 
 // An id of this API is 24 hexadecimal characters. It answers any other text
 // with a server error, so we ignore it.

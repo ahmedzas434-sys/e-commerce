@@ -4,19 +4,27 @@ export type ShopFilters = {
   brand?: string;
 };
 
+/** Adds the values that are not empty: withQuery("/Shop", { brand: id }). */
+function withQuery(path: string, params: Record<string, string | undefined>) {
+  const query = new URLSearchParams();
+  for (const [name, value] of Object.entries(params)) {
+    if (value) query.set(name, value);
+  }
+  // Commas are allowed here, and lists of ids are easier to read with them.
+  const text = query.toString().replaceAll("%2C", ",");
+  return text ? `${path}?${text}` : path;
+}
+
 // Vercel is case-sensitive, so these must match the folder names exactly.
 export const ROUTES = {
   home: "/",
   shop: "/Shop",
   /** Shop with filters: shopWith({ brand: id }) gives "/Shop?brand=ID". */
-  shopWith: (params: ShopFilters & { sort?: string }) => {
-    const query = new URLSearchParams();
-    for (const [name, value] of Object.entries(params)) {
-      if (value) query.set(name, value);
-    }
-    return query.size > 0 ? `/Shop?${query}` : "/Shop";
-  },
-  search: (query: string) => `/Search?q=${encodeURIComponent(query)}`,
+  shopWith: (params: ShopFilters & { sort?: string }) =>
+    withQuery("/Shop", params),
+  /** Search with a word, and maybe filters. */
+  search: (query: string, filters: Record<string, string> = {}) =>
+    withQuery("/Search", { q: query, ...filters }),
   categories: "/Categories",
   category: (id: string) => `/Categories/${id}`,
   brands: "/Brands",

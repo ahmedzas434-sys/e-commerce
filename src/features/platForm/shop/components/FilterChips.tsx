@@ -1,7 +1,7 @@
 import { IconX } from "@tabler/icons-react";
 import Link from "next/link";
 import { ROUTES, type ShopFilters } from "@/shared/utils/routes";
-import type { SortValue } from "../utils/sortProducts";
+import type { SortValue } from "../utils/sortOptions";
 
 const labels = {
   category: "Category",

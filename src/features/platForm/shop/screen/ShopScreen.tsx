@@ -6,13 +6,14 @@ import ErrorState from "@/shared/components/ui/ErrorState";
 import PageBanner from "@/shared/components/ui/PageBanner";
 import ProductCard from "@/shared/components/ui/ProductCard";
 import ProductCardSkeleton from "@/shared/components/ui/ProductCardSkeleton";
+import SortSelect from "@/shared/components/ui/SortSelect";
 import { useProducts } from "@/shared/hooks/useProducts";
 import { ROUTES } from "@/shared/utils/routes";
+import { sortProducts } from "@/shared/utils/sortProducts";
 import FilterChips from "../components/FilterChips";
-import SortSelect from "../components/SortSelect";
 import { useFilterNames } from "../hooks/useFilterNames";
 import { useShopFilters } from "../hooks/useShopFilters";
-import { sortProducts } from "../utils/sortProducts";
+import { SORT_OPTIONS } from "../utils/sortOptions";
 
 const SKELETON_COUNT = 10;
 const grid = "grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-5";
@@ -61,7 +62,11 @@ export default function ShopScreen() {
                 ? `Showing ${visible.length} ${visible.length === 1 ? "product" : "products"}`
                 : "Loading products..."}
             </p>
-            <SortSelect value={sort} onChange={setSort} />
+            <SortSelect
+              options={SORT_OPTIONS}
+              value={sort}
+              onChange={setSort}
+            />
           </div>
         )}
 

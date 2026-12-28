@@ -12,22 +12,29 @@ import StarRating from "./StarRating";
 const roundButton =
   "flex size-8 items-center justify-center rounded-full bg-white text-body shadow-md transition-colors hover:text-primary-600";
 
-type Props = { product: Product };
+type Props = {
+  product: Product;
+  /** "list" puts the image on the left and the details on the right. */
+  view?: "grid" | "list";
+};
 
-export default function ProductCard({ product }: Props) {
+export default function ProductCard({ product, view = "grid" }: Props) {
+  const isList = view === "list";
   const { title, category, imageCover, ratingsAverage, ratingsQuantity } =
     product;
   const { current, old, percentOff } = getPrice(product);
   const productUrl = ROUTES.product(product._id);
 
   return (
-    <article className="border-line relative rounded-lg border bg-white transition-shadow hover:shadow-md">
+    <article
+      className={`border-line relative rounded-lg border bg-white transition-shadow hover:shadow-md ${isList ? "flex" : ""}`}
+    >
       {/* The title below is the same link, so keyboards skip this one. */}
       <Link
         href={productUrl}
         tabIndex={-1}
         aria-hidden
-        className="relative block h-60 overflow-hidden rounded-t-lg"
+        className={`relative block overflow-hidden ${isList ? "min-h-48 w-32 shrink-0 rounded-l-lg sm:w-56" : "h-60 rounded-t-lg"}`}
       >
         <Image
           src={imageCover}
@@ -70,7 +77,14 @@ export default function ProductCard({ product }: Props) {
         </Link>
       </div>
 
-      <div className="p-4">
+      {/* In the list, the padding on the right is for the round buttons. */}
+      <div
+        className={
+          isList
+            ? "flex min-w-0 grow flex-col justify-center p-4 pr-14 sm:pr-16"
+            : "p-4"
+        }
+      >
         <p className="text-muted text-xs">{category.name}</p>
         <h3 className="text-body mt-1 font-medium">
           <Link
