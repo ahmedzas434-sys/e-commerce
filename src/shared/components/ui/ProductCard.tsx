@@ -1,0 +1,114 @@
+"use client";
+
+import { IconEye, IconHeart, IconPlus, IconRefresh } from "@tabler/icons-react";
+import Image from "next/image";
+import Link from "next/link";
+import { toast } from "sonner";
+import type { Product } from "@/shared/types/product";
+import { formatPrice, getPrice } from "@/shared/utils/price";
+import { ROUTES } from "@/shared/utils/routes";
+import StarRating from "./StarRating";
+
+const roundButton =
+  "flex size-8 items-center justify-center rounded-full bg-white text-body shadow-md transition-colors hover:text-primary-600";
+
+type Props = { product: Product };
+
+export default function ProductCard({ product }: Props) {
+  const { title, category, imageCover, ratingsAverage, ratingsQuantity } =
+    product;
+  const { current, old, percentOff } = getPrice(product);
+  const productUrl = ROUTES.product(product._id);
+
+  return (
+    <article className="border-line relative rounded-lg border bg-white transition-shadow hover:shadow-md">
+      {/* The title below is the same link, so keyboards skip this one. */}
+      <Link
+        href={productUrl}
+        tabIndex={-1}
+        aria-hidden
+        className="relative block h-60 overflow-hidden rounded-t-lg"
+      >
+        <Image
+          src={imageCover}
+          alt=""
+          fill
+          sizes="(min-width: 1280px) 240px, (min-width: 768px) 33vw, 50vw"
+          className="object-contain"
+        />
+      </Link>
+
+      {old !== null && (
+        <span className="bg-sale absolute top-3 left-3 rounded px-2 py-1 text-xs font-medium text-white">
+          -{percentOff}%
+        </span>
+      )}
+
+      <div className="absolute top-3 right-3 flex flex-col gap-2">
+        <button
+          type="button"
+          aria-label={`Add ${title} to wishlist`}
+          onClick={() => toast.info("Wishlist: coming soon")}
+          className={roundButton}
+        >
+          <IconHeart size={20} />
+        </button>
+        <button
+          type="button"
+          aria-label={`Compare ${title}`}
+          onClick={() => toast.info("Compare: coming soon")}
+          className={roundButton}
+        >
+          <IconRefresh size={20} />
+        </button>
+        <Link
+          href={productUrl}
+          aria-label={`View ${title}`}
+          className={roundButton}
+        >
+          <IconEye size={20} />
+        </Link>
+      </div>
+
+      <div className="p-4">
+        <p className="text-muted text-xs">{category.name}</p>
+        <h3 className="text-body mt-1 font-medium">
+          <Link
+            href={productUrl}
+            className="hover:text-primary-600 line-clamp-2"
+          >
+            {title}
+          </Link>
+        </h3>
+
+        <div className="mt-2 flex flex-wrap items-center gap-x-2">
+          <StarRating rating={ratingsAverage} />
+          <span className="text-muted text-xs">
+            {ratingsAverage} ({ratingsQuantity})
+          </span>
+        </div>
+
+        <div className="mt-2 flex items-center justify-between gap-2">
+          <p className="flex flex-wrap items-baseline gap-x-2">
+            <span
+              className={`text-lg font-bold ${old === null ? "text-navy" : "text-primary-600"}`}
+            >
+              {formatPrice(current)}
+            </span>
+            {old !== null && (
+              <del className="text-muted text-sm">{formatPrice(old)}</del>
+            )}
+          </p>
+          <button
+            type="button"
+            aria-label={`Add ${title} to cart`}
+            onClick={() => toast.info("Cart: coming soon")}
+            className="bg-primary-600 hover:bg-primary-700 flex size-10 shrink-0 items-center justify-center rounded-full text-white transition-colors"
+          >
+            <IconPlus size={20} />
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+}

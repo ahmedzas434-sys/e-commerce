@@ -1,35 +1,50 @@
 import z from "zod";
 
+/** Used by the schema below and by the strength bar, so they always agree. */
+export const PASSWORD_RULES = {
+  length: /.{8,}/,
+  uppercase: /[A-Z]/,
+  lowercase: /[a-z]/,
+  number: /[0-9]/,
+  symbol: /[@$#!%&_-]/,
+};
+
 export const schema = z
   .object({
-    name: z.string().min(3, {
+    name: z.string().trim().min(3, {
       error: "Name must be at least 3 characters",
     }),
 
     email: z
-      .email({
-        error: "Please enter a valid email",
-      })
+      .string()
       .min(1, {
         error: "Email is required",
-      }),
+      })
+      .pipe(
+        z.email({
+          error: "Please enter a valid email",
+        }),
+      ),
 
     password: z
       .string()
       .min(1, {
         error: "Password is required",
       })
-      .regex(/[A-Z]/, {
+      .regex(PASSWORD_RULES.length, {
+        error: "Password must be at least 8 characters",
+      })
+      .regex(PASSWORD_RULES.uppercase, {
         error: "Password must contain at least one uppercase letter",
       })
-      .regex(/[a-z]/, {
+      .regex(PASSWORD_RULES.lowercase, {
         error: "Password must contain at least one lowercase letter",
       })
-      .regex(/[0-9]/, {
+      .regex(PASSWORD_RULES.number, {
         error: "Password must contain at least one number",
       })
-      .regex(/[@$#!%&_-]/, {
-        error: "Password must contain at least one special character",
+      .regex(PASSWORD_RULES.symbol, {
+        error: "Password must contain at least one symbol: @ $ # ! % & _ -",
       }),
 
     rePassword: z.string().min(1, {
@@ -45,9 +60,13 @@ export const schema = z
         error: "Please enter a valid Egyptian phone number",
       }),
 
-    root: z.string().optional(),
+    terms: z.boolean().refine((accepted) => accepted, {
+      error: "Please accept the terms to continue",
+    }),
   })
   .refine((data) => data.rePassword === data.password, {
     error: "Passwords do not match",
     path: ["rePassword"],
+    // Without this, Zod compares them only once the other fields are correct.
+    when: () => true,
   });

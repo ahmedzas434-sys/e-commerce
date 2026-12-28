@@ -2,21 +2,20 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { IconUserPlus } from "@tabler/icons-react";
 import Link from "next/link";
-import { useForm, type SubmitHandler } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { schema } from "../schema/signUpSchema";
-import type { signUpSchemaType } from "../types/signUpTypes";
-import { signUpAction } from "../services/SignUpActions";
-import { useRouter } from "next/navigation";
-import { toast } from "sonner";
-import { error } from "console";
+import SocialAuthButtons from "@/shared/components/ui/SocialAuthButtons";
+import { ROUTES } from "@/shared/utils/routes";
+import { useSignUp } from "../hooks/useSignUp";
+import PasswordStrength from "./PasswordStrength";
 
 export default function SignupForm() {
-  const router = useRouter();
+  const signUp = useSignUp();
   const {
     handleSubmit,
     register,
-    setError,
-    formState: { errors, isSubmitting },
+    control,
+    formState: { errors },
   } = useForm({
     defaultValues: {
       name: "",
@@ -24,30 +23,12 @@ export default function SignupForm() {
       password: "",
       rePassword: "",
       phone: "",
+      terms: false,
     },
     resolver: zodResolver(schema),
   });
 
-  console.log(errors);
-
-  const onSubmit: SubmitHandler<signUpSchemaType> = async (values) => {
-    const response = await signUpAction(values);
-
-    if (response.success) {
-      router.push("/Login");
-      toast.success(response.message);
-    }
-
-    if (!response.success) {
-      if (response.fieldErrors) {
-        for (const [key, values] of Object.entries(response.fieldErrors)) {
-          setError(key as keyof signUpSchemaType, { message: values[0] });
-        }
-      }
-
-      setError("root", { message: response.message });
-    }
-  };
+  const password = useWatch({ control, name: "password" });
 
   return (
     <>
@@ -59,7 +40,14 @@ export default function SignupForm() {
           <p className="text-center">Start your fresh journey with us today</p>
         </div>
 
-        <form className="space-y-7" onSubmit={handleSubmit(onSubmit)}>
+        <SocialAuthButtons variant="signUp" />
+
+        <form
+          className="space-y-7"
+          // Our Zod messages, not the pop-ups of the browser.
+          noValidate
+          onSubmit={handleSubmit((values) => signUp.mutate(values))}
+        >
           <div className="flex flex-col gap-2">
             <label htmlFor="name">Name*</label>
             <input
@@ -98,7 +86,8 @@ export default function SignupForm() {
               placeholder="create a strong password"
               autoComplete="off"
               id="password"
-              {...register("password")}
+              // Changing the password checks the confirmation again too.
+              {...register("password", { deps: ["rePassword"] })}
             />
 
             {errors.password && (
@@ -106,14 +95,7 @@ export default function SignupForm() {
                 {errors.password.message}
               </p>
             )}
-            <div className="password-requirements">
-              <div className="flex items-center gap-2">
-                <div className="bar h-1 grow overflow-hidden rounded-md bg-gray-200">
-                  <div className={`progress h-full w-50 bg-orange-500`}></div>
-                </div>
-                <span>Fair</span>
-              </div>
-            </div>
+            <PasswordStrength password={password} />
           </div>
 
           <div className="flex flex-col gap-2">
@@ -138,7 +120,7 @@ export default function SignupForm() {
             <input
               type="tel"
               className="form-control"
-              placeholder="+1 234 567 8900"
+              placeholder="01012345678"
               id="phone"
               {...register("phone")}
             />
@@ -156,32 +138,46 @@ export default function SignupForm() {
                 type="checkbox"
                 id="terms"
                 className="accent-primary-600 size-4"
+                {...register("terms")}
               />
               <label htmlFor="terms" className="ms-2">
                 I agree to the{" "}
-                <Link href={`/terms`} className="text-primary-600">
+                <Link href={ROUTES.terms} className="text-primary-600">
                   Terms of Service
                 </Link>{" "}
                 and{" "}
-                <Link href={`/privacy-policy`} className="text-primary-600">
+                <Link href={ROUTES.privacyPolicy} className="text-primary-600">
                   Privacy Policy
                 </Link>{" "}
                 *
               </label>
             </div>
 
-            {errors.root && (
-              <p className="mt-1 text-sm text-red-500">{errors.root.message}</p>
+            {errors.terms && (
+              <p className="mt-1 text-sm text-red-500">
+                {errors.terms.message}
+              </p>
             )}
           </div>
 
+          {signUp.isError && (
+            <p role="alert" className="text-sm text-red-500">
+              {signUp.error.message}
+            </p>
+          )}
+
           <button
             type="submit"
-            disabled={isSubmitting}
+            disabled={signUp.isPending}
+            aria-busy={signUp.isPending}
             className="btn bg-primary-600 hover:bg-primary-700 flex w-full cursor-pointer justify-center text-white disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {isSubmitting ? (
-              <div className="size-8 animate-spin rounded-full border-4 border-white border-b-transparent"></div>
+            {signUp.isPending ? (
+              <div
+                role="status"
+                aria-label="Creating your account"
+                className="size-8 animate-spin rounded-full border-4 border-white border-b-transparent"
+              ></div>
             ) : (
               <div className="flex justify-center gap-2">
                 <IconUserPlus stroke={2} />
@@ -194,7 +190,7 @@ export default function SignupForm() {
 
         <p className="my-4 border-t border-gray-300/30 pt-10 text-center">
           Already have an account?{" "}
-          <Link href={`/login`} className="text-primary-600">
+          <Link href={ROUTES.login} className="text-primary-600">
             Sign In
           </Link>
         </p>

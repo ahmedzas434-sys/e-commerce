@@ -1,0 +1,45 @@
+import { IconLoader2 } from "@tabler/icons-react";
+import type { ComponentProps } from "react";
+
+const variants = {
+  green: "bg-primary-600 text-white hover:bg-primary-700",
+  navy: "bg-navy text-white hover:bg-gray-800",
+  outline: "border border-line bg-white text-body hover:bg-soft",
+};
+
+type Variant = keyof typeof variants;
+
+/** The button look alone, for links that should look like buttons. */
+export function buttonStyles(variant: Variant = "green") {
+  return `inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${variants[variant]}`;
+}
+
+type Props = ComponentProps<"button"> & {
+  variant?: Variant;
+  isLoading?: boolean;
+};
+
+export default function Button({
+  variant,
+  isLoading = false,
+  type = "button",
+  disabled,
+  className = "",
+  children,
+  ...props
+}: Props) {
+  return (
+    <button
+      type={type}
+      disabled={disabled || isLoading}
+      aria-busy={isLoading}
+      className={`${buttonStyles(variant)} ${className}`}
+      {...props}
+    >
+      {isLoading && (
+        <IconLoader2 size={20} className="animate-spin" aria-hidden />
+      )}
+      {children}
+    </button>
+  );
+}

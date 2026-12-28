@@ -1,36 +1,52 @@
 "use client";
-
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
-  IconBrandFacebook,
-  IconBrandGoogleFilled,
   IconEye,
+  IconEyeOff,
   IconLockFilled,
   IconMail,
   IconStarFilled,
   IconUsers,
 } from "@tabler/icons-react";
+import { useForm } from "react-hook-form";
+import { schema } from "../schema/loginSchema";
 import Link from "next/link";
-import { SubmitHandler, useForm } from "react-hook-form";
-import { LoginFormValues, loginSchema } from "../../schemas/login.schema";
-import { loginAction } from "../../server/login.actions";
-import { useRouter } from "next/navigation";
-import { toast } from "sonner";
+import { useState } from "react";
+import SocialAuthButtons from "@/shared/components/ui/SocialAuthButtons";
+import { ROUTES } from "@/shared/utils/routes";
+import { useLogin } from "../hooks/useLogin";
 
-export default function LoginForm() {
+type Props = { returnTo: string };
 
+export default function LoginForm({ returnTo }: Props) {
+  const [isShow, setIsShow] = useState(false);
+
+  const login = useLogin(returnTo);
+
+  const {
+    formState: { errors },
+    register,
+    handleSubmit,
+  } = useForm({
+    defaultValues: {
+      email: "",
+      password: "",
+      keepSignedIn: false,
+    },
+    resolver: zodResolver(schema),
+  });
 
   return (
     <div className="w-full">
-      <div className="bg-white rounded-2xl shadow-xl p-8 lg:p-12">
+      <div className="rounded-2xl bg-white p-8 shadow-xl lg:p-12">
         {/* Header */}
-        <div className="text-center mb-8">
-          <div className="flex items-center justify-center mb-4">
-            <span className="text-3xl font-bold text-primary-600">
+        <div className="mb-8 text-center">
+          <div className="mb-4 flex items-center justify-center">
+            <span className="text-primary-600 text-3xl font-bold">
               Fresh<span className="text-gray-800">Cart</span>
             </span>
           </div>
-          <h1 className="text-2xl font-bold text-gray-800 mb-2">
+          <h1 className="mb-2 text-2xl font-bold text-gray-800">
             Welcome Back!
           </h1>
           <p className="text-gray-600">
@@ -38,69 +54,45 @@ export default function LoginForm() {
           </p>
         </div>
 
-        {/* Social Login */}
-        <div className="space-y-3 mb-6">
-          <button
-            type="button"
-            className="w-full flex items-center justify-center gap-3 py-3 px-4 border-2 border-gray-200 rounded-xl hover:border-primary-300 hover:bg-primary-50 transition-all duration-200"
-          >
-            <IconBrandGoogleFilled className="text-red-500 text-lg" />
-
-            <span className="font-medium text-gray-700">
-              Continue with Google
-            </span>
-          </button>
-          <button
-            type="button"
-            className="w-full flex items-center justify-center gap-3 py-3 px-4 border-2 border-gray-200 rounded-xl hover:border-primary-300 hover:bg-primary-50 transition-all duration-200"
-          >
-            <IconBrandFacebook stroke={2} className="text-blue-600 text-lg" />
-
-            <span className="font-medium text-gray-700">
-              Continue with Facebook
-            </span>
-          </button>
-        </div>
-
-        {/* Divider */}
-        <div className="relative my-6">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-gray-200"></div>
-          </div>
-          <div className="relative flex justify-center text-sm">
-            <span className="px-4 bg-white text-gray-500 font-medium">
-              OR CONTINUE WITH EMAIL
-            </span>
-          </div>
-        </div>
+        <SocialAuthButtons variant="login" />
 
         {/* Login Form */}
-        <form className="space-y-6" >
+        <form
+          className="space-y-6"
+          // Our Zod messages, not the pop-ups of the browser.
+          noValidate
+          onSubmit={handleSubmit((values) => login.mutate(values))}
+        >
           <div>
             <label
               htmlFor="email"
-              className="block text-sm font-semibold text-gray-700 mb-2"
+              className="mb-2 block text-sm font-semibold text-gray-700"
             >
               Email Address
             </label>
             <div className="relative">
               <input
                 type="email"
-                className="w-full px-4 py-3 pl-12 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100 transition-all"
+                className="focus:border-primary-500 focus:ring-primary-100 w-full rounded-xl border-2 border-gray-200 px-4 py-3 pl-12 transition-all focus:ring-2 focus:outline-none"
                 placeholder="Enter your email"
                 id="email"
+                {...register("email")}
               />
               <IconMail
                 stroke={2}
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+                className="absolute top-1/2 left-4 -translate-y-1/2 text-gray-400"
               />
             </div>
 
-           
+            {errors.email && (
+              <p className="mt-1 text-sm text-red-500">
+                {errors.email.message}
+              </p>
+            )}
           </div>
 
           <div>
-            <div className="flex items-center justify-between mb-2">
+            <div className="mb-2 flex items-center justify-between">
               <label
                 htmlFor="password"
                 className="block text-sm font-semibold text-gray-700"
@@ -108,39 +100,47 @@ export default function LoginForm() {
                 Password
               </label>
               <Link
-                href="/forget-password"
-                className="text-sm text-primary-600 hover:text-primary-700 cursor-pointer font-medium"
+                href={ROUTES.forgotPassword}
+                className="text-primary-600 hover:text-primary-700 cursor-pointer text-sm font-medium"
               >
                 Forgot Password?
               </Link>
             </div>
             <div className="relative">
               <input
-                type={"password"}
+                type={isShow ? "text" : "password"}
                 id="password"
-                className="w-full px-4 py-3 pl-12 pr-12 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100 transition-all"
+                className="focus:border-primary-500 focus:ring-primary-100 w-full rounded-xl border-2 border-gray-200 px-4 py-3 pr-12 pl-12 transition-all focus:ring-2 focus:outline-none"
                 placeholder="Enter your password"
+                {...register("password")}
               />
-              <IconLockFilled className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
+              <IconLockFilled className="absolute top-1/2 left-4 -translate-y-1/2 text-gray-400" />
 
               <button
+                onClick={() => {
+                  setIsShow((prev) => !prev);
+                }}
                 type="button"
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                aria-label={isShow ? "Hide password" : "Show password"}
+                className="absolute top-1/2 right-4 -translate-y-1/2 text-gray-400 hover:text-gray-600"
               >
-                <IconEye stroke={2} />
+                {isShow ? <IconEye stroke={2} /> : <IconEyeOff stroke={2} />}
               </button>
             </div>
 
-           
-
-         
+            {errors.password && (
+              <p className="mt-1 text-sm text-red-500">
+                {errors.password.message}
+              </p>
+            )}
           </div>
 
           <div className="flex items-center justify-between">
             <label className="flex items-center">
               <input
                 type="checkbox"
-                className="h-4 w-4 text-primary-600 accent-primary-600 border-2 border-gray-300 rounded focus:ring-primary-500"
+                className="text-primary-600 accent-primary-600 focus:ring-primary-500 h-4 w-4 rounded border-2 border-gray-300"
+                {...register("keepSignedIn")}
               />
               <span className="ml-3 text-sm text-gray-700">
                 Keep me signed in
@@ -148,21 +148,37 @@ export default function LoginForm() {
             </label>
           </div>
 
+          {login.isError && (
+            <p role="alert" className="mt-1 text-sm text-red-500">
+              {login.error.message}
+            </p>
+          )}
+
           <button
             type="submit"
-            className="w-full bg-primary-600 text-white py-3 px-4 rounded-xl hover:bg-primary-700 transition-all duration-200 font-semibold text-lg shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
+            disabled={login.isPending}
+            aria-busy={login.isPending}
+            className="bg-primary-600 hover:bg-primary-700 flex w-full justify-center rounded-xl px-4 py-3 text-lg font-semibold text-white shadow-lg transition-all duration-200 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Sign In
+            {login.isPending ? (
+              <div
+                role="status"
+                aria-label="Signing in"
+                className="size-8 animate-spin rounded-full border-4 border-white border-b-transparent"
+              ></div>
+            ) : (
+              <div>Sign In</div>
+            )}
           </button>
         </form>
 
         {/* Footer */}
-        <div className="text-center mt-8 pt-6 border-t border-gray-100">
+        <div className="mt-8 border-t border-gray-100 pt-6 text-center">
           <p className="text-gray-600">
             New to FreshCart?
             <Link
-              href="/signup"
-              className="text-primary-600 hover:text-primary-700 ms-2 font-semibold cursor-pointer"
+              href={ROUTES.signUp}
+              className="text-primary-600 hover:text-primary-700 ms-2 cursor-pointer font-semibold"
             >
               Create an account
             </Link>
@@ -170,7 +186,7 @@ export default function LoginForm() {
         </div>
 
         {/* Trust Badges */}
-        <div className="flex items-center justify-center space-x-6 mt-6 text-xs text-gray-500">
+        <div className="mt-6 flex items-center justify-center space-x-6 text-xs text-gray-500">
           <div className="flex items-center">
             <IconLockFilled className="mr-1" />
             SSL Secured

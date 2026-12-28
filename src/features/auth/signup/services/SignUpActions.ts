@@ -1,50 +1,38 @@
 "use server";
 
-import z from "zod";
-import { schema } from "../schema/signUpSchema";
-import type { signUpActionType, signUpSchemaType } from "../types/signUpTypes";
+import { isAxiosError } from "axios";
 import { apiClient } from "@/shared/services/apiClient";
-import { isAxiosError, type AxiosRequestConfig } from "axios";
+import type { ActionResult } from "@/shared/types/api";
+import { schema } from "../schema/signUpSchema";
+import type { signUpSchemaType } from "../types/signUpTypes";
 
 export async function signUpAction(
   values: signUpSchemaType,
-): Promise<signUpActionType> {
-  const { success, error, data } = schema.safeParse(values);
-
-  if (!success) {
-    const { fieldErrors } = z.flattenError(error);
-    return {
-      success,
-      message: "Please review the highlighted fields and correct any errors.",
-      fieldErrors,
-    };
+): Promise<ActionResult<null>> {
+  // The form checks this too, but anyone can call a server action directly.
+  const input = schema.safeParse(values);
+  if (!input.success) {
+    return { ok: false, message: "Please check your input and try again." };
   }
 
+  const { name, email, password, rePassword, phone } = input.data;
+
   try {
-    const options: AxiosRequestConfig = {
-      url: "/auth/signup",
-      method: "POST",
-      data: data,
-    };
-    await apiClient.request(options);
-
-    return {
-      success: true,
-      message: "Your account has been created successfully!",
-    };
+    await apiClient.post("/auth/signup", {
+      name,
+      email,
+      password,
+      rePassword,
+      phone,
+    });
+    return { ok: true, data: null };
   } catch (error) {
-    if (isAxiosError(error)) {
-      return {
-        success: false,
-        message: error.response?.data.message ??
-          "We couldn't create your account. Please check your information and try again.",
-      };
-    }
-
+    // apiClient already made the message of API errors readable.
     return {
-      success: false,
-      message:
-        "Something went wrong while creating your account. Please try again later.",
+      ok: false,
+      message: isAxiosError(error)
+        ? error.message
+        : "Something went wrong. Please try again later.",
     };
   }
 }
