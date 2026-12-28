@@ -3,7 +3,8 @@ import { apiClient } from "@/shared/services/apiClient";
 import type { Product } from "@/shared/types/product";
 import { CATALOG_STALE_TIME, queryKeys } from "@/shared/utils/queryKeys";
 
-export function useProduct(id: string) {
+/** Pass the product as initialData when the server has already read it. */
+export function useProduct(id: string, initialData?: Product) {
   return useQuery({
     queryKey: queryKeys.product(id),
     queryFn: async ({ signal }) => {
@@ -14,5 +15,6 @@ export function useProduct(id: string) {
       return data.data;
     },
     staleTime: CATALOG_STALE_TIME,
+    initialData,
   });
 }

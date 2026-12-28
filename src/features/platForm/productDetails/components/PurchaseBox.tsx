@@ -1,0 +1,154 @@
+import {
+  IconBoltFilled,
+  IconHeart,
+  IconMinus,
+  IconPlus,
+  IconShare,
+  IconShoppingCartFilled,
+} from "@tabler/icons-react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { toast } from "sonner";
+import Button from "@/shared/components/ui/Button";
+import type { Product } from "@/shared/types/product";
+import { formatPrice, getPrice } from "@/shared/utils/price";
+import { ROUTES } from "@/shared/utils/routes";
+import { addToCart, addToWishlist } from "../utils/placeholders";
+
+const stepButton =
+  "hover:text-primary-600 flex h-12 w-12 items-center justify-center transition-colors disabled:cursor-not-allowed disabled:opacity-40";
+
+/** Opens the share menu of the device, or copies the link without one. */
+async function shareProduct(title: string) {
+  const url = window.location.href;
+
+  try {
+    if (navigator.share) {
+      await navigator.share({ title, url });
+    } else {
+      await navigator.clipboard.writeText(url);
+      toast.success("Link copied.");
+    }
+  } catch (error) {
+    // The user closed the share menu. That is not a problem.
+    if (error instanceof DOMException && error.name === "AbortError") return;
+    toast.error("We couldn't share this product.");
+  }
+}
+
+type Props = { product: Product };
+
+export default function PurchaseBox({ product }: Props) {
+  const { title, quantity: stock } = product;
+  const router = useRouter();
+  // The text of the input, so the user can empty it while typing.
+  const [quantityText, setQuantityText] = useState("1");
+
+  const isInStock = stock > 0;
+  const quantity = Math.min(Math.max(Number(quantityText), 1), stock);
+  const total = getPrice(product).current * quantity;
+
+  function buyNow() {
+    addToCart(title, quantity);
+    router.push(ROUTES.cart);
+  }
+
+  return (
+    <div className="mt-6">
+      {isInStock && (
+        <>
+          <label
+            htmlFor="quantity"
+            className="mb-2 inline-block text-sm font-medium"
+          >
+            Quantity
+          </label>
+          <div className="flex flex-wrap items-center gap-4">
+            <div className="flex rounded-lg border-2 border-gray-200">
+              <button
+                type="button"
+                aria-label="Decrease quantity"
+                disabled={quantity <= 1}
+                onClick={() => setQuantityText(String(quantity - 1))}
+                className={stepButton}
+              >
+                <IconMinus size={20} />
+              </button>
+              <input
+                id="quantity"
+                type="text"
+                inputMode="numeric"
+                autoComplete="off"
+                value={quantityText}
+                onChange={(event) =>
+                  setQuantityText(event.target.value.replace(/\D/g, ""))
+                }
+                // Shows the number we really use, between 1 and the stock.
+                onBlur={() => setQuantityText(String(quantity))}
+                className="text-navy w-16 text-center text-lg font-medium"
+              />
+              <button
+                type="button"
+                aria-label="Increase quantity"
+                disabled={quantity >= stock}
+                onClick={() => setQuantityText(String(quantity + 1))}
+                className={stepButton}
+              >
+                <IconPlus size={20} />
+              </button>
+            </div>
+            <p className="text-muted text-sm">{stock} available</p>
+          </div>
+
+          <div className="bg-soft mt-6 flex flex-wrap items-center justify-between gap-x-4 rounded-lg p-4">
+            <p>Total Price:</p>
+            <p
+              aria-live="polite"
+              className="text-primary-600 text-2xl font-bold"
+            >
+              {formatPrice(total, 2)}
+            </p>
+          </div>
+        </>
+      )}
+
+      <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        <Button
+          disabled={!isInStock}
+          onClick={() => addToCart(title, quantity)}
+          className="shadow-primary-600/25 h-13 shadow-lg"
+        >
+          <IconShoppingCartFilled size={20} />
+          Add to Cart
+        </Button>
+        <Button
+          variant="navy"
+          disabled={!isInStock}
+          onClick={buyNow}
+          className="h-13"
+        >
+          <IconBoltFilled size={20} />
+          Buy Now
+        </Button>
+      </div>
+      <div className="mt-6 flex gap-3">
+        <Button
+          variant="outline"
+          onClick={() => addToWishlist(title)}
+          className="h-13 grow"
+        >
+          <IconHeart size={20} />
+          Add to Wishlist
+        </Button>
+        <Button
+          variant="outline"
+          aria-label="Share this product"
+          onClick={() => shareProduct(title)}
+          className="h-13"
+        >
+          <IconShare size={20} />
+        </Button>
+      </div>
+    </div>
+  );
+}

@@ -6,6 +6,7 @@ export const CATALOG_STALE_TIME = 5 * 60 * 1000;
 export const queryKeys = {
   products: (filters: ProductFilters) => ["products", "list", filters] as const,
   product: (id: string) => ["products", "detail", id] as const,
+  reviews: (productId: string) => ["products", "reviews", productId] as const,
   categories: ["categories"] as const,
   subcategories: ["subcategories"] as const,
   brands: ["brands"] as const,

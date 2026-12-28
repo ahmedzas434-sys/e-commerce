@@ -18,6 +18,7 @@ export function getPrice({
   };
 }
 
-export function formatPrice(amount: number) {
-  return `${amount.toLocaleString("en-US")} EGP`;
+/** formatPrice(349) gives "349 EGP", formatPrice(349, 2) "349.00 EGP". */
+export function formatPrice(amount: number, minimumFractionDigits = 0) {
+  return `${amount.toLocaleString("en-US", { minimumFractionDigits })} EGP`;
 }

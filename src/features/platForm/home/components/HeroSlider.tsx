@@ -36,10 +36,8 @@ const slideLink =
   "rounded-lg border-2 px-6 py-2 font-semibold transition-colors focus-visible:outline-white";
 
 export default function HeroSlider() {
-  const { trackRef, current, goTo, handleScroll, setIsPaused } = useSlider(
-    slides.length,
-    AUTOPLAY_MS,
-  );
+  const { trackRef, current, goTo, handleScroll, setIsPaused } =
+    useSlider(AUTOPLAY_MS);
 
   return (
     <section
