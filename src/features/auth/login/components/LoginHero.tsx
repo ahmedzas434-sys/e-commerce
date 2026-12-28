@@ -1,20 +1,26 @@
 import {
-  IconClock,
+  IconClockFilled,
   IconShieldHalfFilled,
-  IconTruck,
+  IconTruckFilled,
 } from "@tabler/icons-react";
+import Image from "next/image";
+import cartImage from "@/assets/images/login-cart.png";
 
 export default function LoginHero() {
   return (
     <>
       {/* <!-- Left Side - Image/Branding --> */}
       <div className="hidden lg:block">
-        <div className="text-center space-y-6">
-          <img
-            className="w-full h-96 object-cover rounded-2xl shadow-lg"
-            src="https://storage.googleapis.com/uxpilot-auth.appspot.com/2e5810ff3e-e750761ebcd4ae5907db.png"
-            alt="fresh vegetables and fruits shopping cart illustration, modern clean style, green theme"
-          />
+        <div className="space-y-6 text-center">
+          <div className="relative h-96 overflow-hidden rounded-2xl shadow-lg">
+            <Image
+              fill
+              sizes="(min-width: 1024px) 600px, 1px"
+              className="object-cover"
+              src={cartImage}
+              alt="A shopping cart full of fresh vegetables"
+            />
+          </div>
           <div className="space-y-4">
             <h2 className="text-3xl font-bold text-gray-800">
               FreshCart - Your One-Stop Shop for Fresh Products
@@ -25,15 +31,18 @@ export default function LoginHero() {
             </p>
             <div className="flex items-center justify-center space-x-8 text-sm text-gray-500">
               <div className="flex items-center">
-                <IconTruck className="text-primary-600 mr-2" stroke={2} />
+                <IconTruckFilled size={18} className="text-primary-600 mr-2" />
                 Free Delivery
               </div>
               <div className="flex items-center">
-                <IconShieldHalfFilled className="text-primary-600 mr-2" />
+                <IconShieldHalfFilled
+                  size={18}
+                  className="text-primary-600 mr-2"
+                />
                 Secure Payment
               </div>
               <div className="flex items-center">
-                <IconClock stroke={2} className="text-primary-600 mr-2" />
+                <IconClockFilled size={18} className="text-primary-600 mr-2" />
                 24/7 Support
               </div>
             </div>

@@ -1,10 +1,10 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
-  IconEye,
+  IconEyeFilled,
   IconEyeOff,
   IconLockFilled,
-  IconMail,
+  IconMailFilled,
   IconStarFilled,
   IconUsers,
 } from "@tabler/icons-react";
@@ -76,16 +76,19 @@ export default function LoginForm({ returnTo }: Props) {
                 className="focus:border-primary-500 focus:ring-primary-100 w-full rounded-xl border-2 border-gray-200 px-4 py-3 pl-12 transition-all focus:ring-2 focus:outline-none"
                 placeholder="Enter your email"
                 id="email"
+                autoComplete="email"
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email && "email-error"}
                 {...register("email")}
               />
-              <IconMail
-                stroke={2}
+              <IconMailFilled
+                size={20}
                 className="absolute top-1/2 left-4 -translate-y-1/2 text-gray-400"
               />
             </div>
 
             {errors.email && (
-              <p className="mt-1 text-sm text-red-500">
+              <p id="email-error" className="mt-1 text-sm text-red-500">
                 {errors.email.message}
               </p>
             )}
@@ -112,9 +115,15 @@ export default function LoginForm({ returnTo }: Props) {
                 id="password"
                 className="focus:border-primary-500 focus:ring-primary-100 w-full rounded-xl border-2 border-gray-200 px-4 py-3 pr-12 pl-12 transition-all focus:ring-2 focus:outline-none"
                 placeholder="Enter your password"
+                autoComplete="current-password"
+                aria-invalid={Boolean(errors.password)}
+                aria-describedby={errors.password && "password-error"}
                 {...register("password")}
               />
-              <IconLockFilled className="absolute top-1/2 left-4 -translate-y-1/2 text-gray-400" />
+              <IconLockFilled
+                size={20}
+                className="absolute top-1/2 left-4 -translate-y-1/2 text-gray-400"
+              />
 
               <button
                 onClick={() => {
@@ -124,12 +133,16 @@ export default function LoginForm({ returnTo }: Props) {
                 aria-label={isShow ? "Hide password" : "Show password"}
                 className="absolute top-1/2 right-4 -translate-y-1/2 text-gray-400 hover:text-gray-600"
               >
-                {isShow ? <IconEye stroke={2} /> : <IconEyeOff stroke={2} />}
+                {isShow ? (
+                  <IconEyeOff size={20} />
+                ) : (
+                  <IconEyeFilled size={20} />
+                )}
               </button>
             </div>
 
             {errors.password && (
-              <p className="mt-1 text-sm text-red-500">
+              <p id="password-error" className="mt-1 text-sm text-red-500">
                 {errors.password.message}
               </p>
             )}
@@ -188,15 +201,15 @@ export default function LoginForm({ returnTo }: Props) {
         {/* Trust Badges */}
         <div className="mt-6 flex items-center justify-center space-x-6 text-xs text-gray-500">
           <div className="flex items-center">
-            <IconLockFilled className="mr-1" />
+            <IconLockFilled size={14} className="mr-1" />
             SSL Secured
           </div>
           <div className="flex items-center">
-            <IconUsers stroke={2} className="mr-1" />
+            <IconUsers size={14} className="mr-1" />
             50K+ Users
           </div>
           <div className="flex items-center">
-            <IconStarFilled className="mr-1" />
+            <IconStarFilled size={14} className="mr-1" />
             4.9 Rating
           </div>
         </div>
