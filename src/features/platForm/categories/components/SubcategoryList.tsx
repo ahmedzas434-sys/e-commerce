@@ -5,11 +5,11 @@ import Link from "next/link";
 import { buttonStyles } from "@/shared/components/ui/Button";
 import EmptyState from "@/shared/components/ui/EmptyState";
 import ErrorState from "@/shared/components/ui/ErrorState";
+import HoverHint from "@/shared/components/ui/HoverHint";
 import Skeleton from "@/shared/components/ui/Skeleton";
 import { useSubcategories } from "@/shared/hooks/useSubcategories";
 import type { Category } from "@/shared/types/category";
 import { ROUTES } from "@/shared/utils/routes";
-import HoverHint from "./HoverHint";
 
 const SKELETON_COUNT = 8;
 const grid = "grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4";

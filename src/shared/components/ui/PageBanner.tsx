@@ -4,7 +4,7 @@ import { ROUTES } from "@/shared/utils/routes";
 
 const colors = {
   green: "from-primary-600 via-primary-500 to-primary-400",
-  purple: "from-purple-700 via-purple-600 to-purple-400",
+  purple: "from-violet-600 via-violet-500 to-purple-400",
 };
 
 type Props = {
