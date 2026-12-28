@@ -1,5 +1,5 @@
+import ResetHero from "../../components/ResetHero";
 import ForgotPasswordCard from "../components/ForgotPasswordCard";
-import ResetHero from "../components/ResetHero";
 
 export default function ForgotPasswordScreen() {
   return (

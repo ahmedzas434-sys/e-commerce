@@ -2,9 +2,10 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ROUTES } from "@/shared/utils/routes";
 
+// The purple banner of the design is a little taller than the green ones.
 const colors = {
-  green: "from-primary-600 via-primary-500 to-primary-400",
-  purple: "from-violet-600 via-violet-500 to-purple-400",
+  green: "min-h-57.5 from-primary-600 via-primary-500 to-primary-400",
+  purple: "min-h-60 from-violet-600 via-violet-500 to-purple-400",
 };
 
 type Props = {
@@ -30,7 +31,7 @@ export default function PageBanner({
 
   return (
     <section
-      className={`flex min-h-57.5 items-center bg-linear-to-br py-8 text-white ${colors[color]}`}
+      className={`flex items-center bg-linear-to-br py-8 text-white ${colors[color]}`}
     >
       <div className="container">
         <nav aria-label="Breadcrumb">

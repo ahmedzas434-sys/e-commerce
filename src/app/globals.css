@@ -13,6 +13,11 @@
   --color-primary-900: #134e28;
   --color-primary-950: #052f21;
 
+  /* The gradient of the purple PageBanner. */
+  --color-violet-600: #7f22fe;
+  --color-violet-500: #8e51ff;
+  --color-purple-400: #c27aff;
+
   --color-emerald-600: #059669;
   --color-navy: #101828;
   --color-body: #364153;
