@@ -3,11 +3,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { IconUserPlus } from "@tabler/icons-react";
 import Link from "next/link";
 import { useForm, useWatch } from "react-hook-form";
-import { schema } from "../schema/signUpSchema";
+import PasswordStrength from "@/shared/components/ui/PasswordStrength";
 import SocialAuthButtons from "@/shared/components/ui/SocialAuthButtons";
+import { signUpSchema } from "@/shared/schemas/auth";
 import { ROUTES } from "@/shared/utils/routes";
 import { useSignUp } from "../hooks/useSignUp";
-import PasswordStrength from "./PasswordStrength";
 
 export default function SignupForm() {
   const signUp = useSignUp();
@@ -25,7 +25,7 @@ export default function SignupForm() {
       phone: "",
       terms: false,
     },
-    resolver: zodResolver(schema),
+    resolver: zodResolver(signUpSchema),
   });
 
   const password = useWatch({ control, name: "password" });
@@ -55,10 +55,15 @@ export default function SignupForm() {
               className="form-control"
               placeholder="Ali"
               id="name"
+              autoComplete="name"
+              aria-invalid={Boolean(errors.name)}
+              aria-describedby={errors.name && "name-error"}
               {...register("name")}
             />
             {errors.name && (
-              <p className="mt-1 text-sm text-red-500">{errors.name.message}</p>
+              <p id="name-error" className="mt-1 text-sm text-red-500">
+                {errors.name.message}
+              </p>
             )}
           </div>
 
@@ -69,10 +74,13 @@ export default function SignupForm() {
               className="form-control"
               placeholder="ali@example.com"
               id="email"
+              autoComplete="email"
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email && "email-error"}
               {...register("email")}
             />
             {errors.email && (
-              <p className="mt-1 text-sm text-red-500">
+              <p id="email-error" className="mt-1 text-sm text-red-500">
                 {errors.email.message}
               </p>
             )}
@@ -84,14 +92,16 @@ export default function SignupForm() {
               type="password"
               className="form-control"
               placeholder="create a strong password"
-              autoComplete="off"
               id="password"
+              autoComplete="new-password"
+              aria-invalid={Boolean(errors.password)}
+              aria-describedby={errors.password && "password-error"}
               // Changing the password checks the confirmation again too.
               {...register("password", { deps: ["rePassword"] })}
             />
 
             {errors.password && (
-              <p className="mt-1 text-sm text-red-500">
+              <p id="password-error" className="mt-1 text-sm text-red-500">
                 {errors.password.message}
               </p>
             )}
@@ -104,12 +114,14 @@ export default function SignupForm() {
               type="password"
               className="form-control"
               placeholder="confirm your password"
-              autoComplete="off"
               id="rePassword"
+              autoComplete="new-password"
+              aria-invalid={Boolean(errors.rePassword)}
+              aria-describedby={errors.rePassword && "rePassword-error"}
               {...register("rePassword")}
             />
             {errors.rePassword && (
-              <p className="mt-1 text-sm text-red-500">
+              <p id="rePassword-error" className="mt-1 text-sm text-red-500">
                 {errors.rePassword.message}
               </p>
             )}
@@ -122,11 +134,14 @@ export default function SignupForm() {
               className="form-control"
               placeholder="01012345678"
               id="phone"
+              autoComplete="tel-national"
+              aria-invalid={Boolean(errors.phone)}
+              aria-describedby={errors.phone && "phone-error"}
               {...register("phone")}
             />
 
             {errors.phone && (
-              <p className="mt-1 text-sm text-red-500">
+              <p id="phone-error" className="mt-1 text-sm text-red-500">
                 {errors.phone.message}
               </p>
             )}
@@ -137,6 +152,8 @@ export default function SignupForm() {
               <input
                 type="checkbox"
                 id="terms"
+                aria-invalid={Boolean(errors.terms)}
+                aria-describedby={errors.terms && "terms-error"}
                 className="accent-primary-600 size-4"
                 {...register("terms")}
               />
@@ -154,7 +171,7 @@ export default function SignupForm() {
             </div>
 
             {errors.terms && (
-              <p className="mt-1 text-sm text-red-500">
+              <p id="terms-error" className="mt-1 text-sm text-red-500">
                 {errors.terms.message}
               </p>
             )}

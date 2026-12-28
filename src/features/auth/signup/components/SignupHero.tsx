@@ -18,7 +18,7 @@ export default function SignupHero() {
       </p>
       <ul className="my-8 space-y-6 *:flex *:items-start *:gap-4">
         <li>
-          <div className="icon bg-primary-200 text-primary-600 flex size-12 items-center justify-center rounded-full text-lg">
+          <div className="icon bg-primary-200 text-primary-600 flex size-12 shrink-0 items-center justify-center rounded-full text-lg">
             <IconStarFilled />
           </div>
           <div className="content">
@@ -30,7 +30,7 @@ export default function SignupHero() {
         </li>
 
         <li>
-          <div className="icon bg-primary-200 text-primary-600 flex size-12 items-center justify-center rounded-full text-lg">
+          <div className="icon bg-primary-200 text-primary-600 flex size-12 shrink-0 items-center justify-center rounded-full text-lg">
             <IconTruckFilled />
           </div>
           <div className="content">
@@ -42,7 +42,7 @@ export default function SignupHero() {
         </li>
 
         <li>
-          <div className="icon bg-primary-200 text-primary-600 flex size-12 items-center justify-center rounded-full text-lg">
+          <div className="icon bg-primary-200 text-primary-600 flex size-12 shrink-0 items-center justify-center rounded-full text-lg">
             <IconShieldHalfFilled />
           </div>
           <div className="content">

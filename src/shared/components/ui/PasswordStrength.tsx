@@ -1,4 +1,4 @@
-import { PASSWORD_RULES } from "../schema/signUpSchema";
+import { PASSWORD_RULES } from "@/shared/schemas/auth";
 
 // One entry for each number of rules the password follows, from 0 to 5.
 const levels = [

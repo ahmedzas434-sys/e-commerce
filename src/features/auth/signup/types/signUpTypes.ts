@@ -1,4 +1,4 @@
 import type z from "zod";
-import type { schema } from "../schema/signUpSchema";
+import type { signUpSchema } from "@/shared/schemas/auth";
 
-export type signUpSchemaType = z.infer<typeof schema>;
+export type signUpSchemaType = z.infer<typeof signUpSchema>;
