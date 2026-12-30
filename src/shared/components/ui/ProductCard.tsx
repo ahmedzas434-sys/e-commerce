@@ -1,10 +1,17 @@
 "use client";
 
-import { IconEye, IconHeart, IconPlus, IconRefresh } from "@tabler/icons-react";
+import {
+  IconEye,
+  IconHeart,
+  IconHeartFilled,
+  IconPlus,
+  IconRefresh,
+} from "@tabler/icons-react";
 import Image from "next/image";
 import Link from "next/link";
 import { toast } from "sonner";
 import { useAddToCart } from "@/shared/hooks/useAddToCart";
+import { useToggleWishlist } from "@/shared/hooks/useToggleWishlist";
 import type { Product } from "@/shared/types/product";
 import { formatPrice, getPrice } from "@/shared/utils/price";
 import { ROUTES } from "@/shared/utils/routes";
@@ -26,6 +33,7 @@ export default function ProductCard({ product, view = "grid" }: Props) {
   const { current, old, percentOff } = getPrice(product);
   const productUrl = ROUTES.product(product._id);
   const { addToCart, isAdding } = useAddToCart(product._id);
+  const { isSaved, toggle } = useToggleWishlist(product);
 
   return (
     <article
@@ -56,11 +64,19 @@ export default function ProductCard({ product, view = "grid" }: Props) {
       <div className="absolute top-3 right-3 flex flex-col gap-2">
         <button
           type="button"
-          aria-label={`Add ${title} to wishlist`}
-          onClick={() => toast.info("Wishlist: coming soon")}
+          aria-label={
+            isSaved
+              ? `Remove ${title} from wishlist`
+              : `Add ${title} to wishlist`
+          }
+          onClick={toggle}
           className={roundButton}
         >
-          <IconHeart size={20} />
+          {isSaved ? (
+            <IconHeartFilled size={20} className="text-red-500" />
+          ) : (
+            <IconHeart size={20} />
+          )}
         </button>
         <button
           type="button"

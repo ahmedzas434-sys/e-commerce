@@ -8,7 +8,7 @@ export default function EmptyCart({ isSignedIn }: Props) {
   return (
     <main>
       <EmptyState
-        isFullPage
+        look="cart"
         icon={<OpenBoxIcon />}
         title="Your cart is empty"
         text={

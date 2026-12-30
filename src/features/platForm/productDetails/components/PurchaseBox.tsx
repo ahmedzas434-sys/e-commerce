@@ -1,6 +1,7 @@
 import {
   IconBoltFilled,
   IconHeart,
+  IconHeartFilled,
   IconMinus,
   IconPlus,
   IconShare,
@@ -11,10 +12,10 @@ import { useState } from "react";
 import { toast } from "sonner";
 import Button from "@/shared/components/ui/Button";
 import { useAddToCart } from "@/shared/hooks/useAddToCart";
+import { useToggleWishlist } from "@/shared/hooks/useToggleWishlist";
 import type { Product } from "@/shared/types/product";
 import { formatPrice, getPrice } from "@/shared/utils/price";
 import { ROUTES } from "@/shared/utils/routes";
-import { addToWishlist } from "../utils/placeholders";
 
 const stepButton =
   "hover:text-primary-600 flex h-12 w-12 items-center justify-center transition-colors disabled:cursor-not-allowed disabled:opacity-40";
@@ -43,6 +44,7 @@ export default function PurchaseBox({ product }: Props) {
   const { title, quantity: stock } = product;
   const router = useRouter();
   const { addToCart, isAdding } = useAddToCart(product._id);
+  const { isSaved, toggle } = useToggleWishlist(product);
   // The text of the input, so the user can empty it while typing.
   const [quantityText, setQuantityText] = useState("1");
 
@@ -135,13 +137,13 @@ export default function PurchaseBox({ product }: Props) {
         </Button>
       </div>
       <div className="mt-6 flex gap-3">
-        <Button
-          variant="outline"
-          onClick={() => addToWishlist(title)}
-          className="h-13 grow"
-        >
-          <IconHeart size={20} />
-          Add to Wishlist
+        <Button variant="outline" onClick={toggle} className="h-13 grow">
+          {isSaved ? (
+            <IconHeartFilled size={20} className="text-red-500" />
+          ) : (
+            <IconHeart size={20} />
+          )}
+          {isSaved ? "Remove from Wishlist" : "Add to Wishlist"}
         </Button>
         <Button
           variant="outline"

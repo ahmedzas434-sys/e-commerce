@@ -6,3 +6,10 @@ export type WishlistResponse = {
   count: number;
   data: Product[];
 };
+
+/** After a change, the API sends only the ids of the saved products. */
+export type WishlistChangeResponse = {
+  status: string;
+  message: string;
+  data: string[];
+};
