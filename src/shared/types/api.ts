@@ -13,4 +13,10 @@ export type ApiErrorBody = {
 /** What every server action returns. */
 export type ActionResult<T> =
   | { ok: true; data: T }
-  | { ok: false; message: string; sessionExpired?: boolean };
+  | {
+      ok: false;
+      message: string;
+      /** HTTP status of the API, when it answered. */
+      status?: number;
+      sessionExpired?: boolean;
+    };

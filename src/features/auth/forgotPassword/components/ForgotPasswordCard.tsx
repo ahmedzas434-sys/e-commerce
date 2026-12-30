@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { toast } from "sonner";
 import ResetCard from "../../components/ResetCard";
 import { useCountdown } from "../hooks/useCountdown";
 import { useSendResetCode } from "../hooks/useSendResetCode";
@@ -35,10 +34,7 @@ export default function ForgotPasswordCard() {
 
   function handleResend() {
     sendCode.mutate(email, {
-      onSuccess: () => {
-        countdown.start();
-        toast.success("We sent you a new code.");
-      },
+      onSuccess: () => countdown.start(),
     });
   }
 

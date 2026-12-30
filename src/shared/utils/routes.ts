@@ -33,6 +33,7 @@ export const ROUTES = {
   checkout: "/Checkout",
   wishlist: "/Wishlist",
   orders: "/MyOrders",
+  profile: "/Profile",
   profileSettings: "/Profile/settings",
   profileAddresses: "/Profile/my-addresses",
   contact: "/Contact",

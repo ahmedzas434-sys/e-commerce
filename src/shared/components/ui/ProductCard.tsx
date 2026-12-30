@@ -4,6 +4,7 @@ import { IconEye, IconHeart, IconPlus, IconRefresh } from "@tabler/icons-react";
 import Image from "next/image";
 import Link from "next/link";
 import { toast } from "sonner";
+import { useAddToCart } from "@/shared/hooks/useAddToCart";
 import type { Product } from "@/shared/types/product";
 import { formatPrice, getPrice } from "@/shared/utils/price";
 import { ROUTES } from "@/shared/utils/routes";
@@ -24,6 +25,7 @@ export default function ProductCard({ product, view = "grid" }: Props) {
     product;
   const { current, old, percentOff } = getPrice(product);
   const productUrl = ROUTES.product(product._id);
+  const { addToCart, isAdding } = useAddToCart(product._id);
 
   return (
     <article
@@ -116,8 +118,10 @@ export default function ProductCard({ product, view = "grid" }: Props) {
           <button
             type="button"
             aria-label={`Add ${title} to cart`}
-            onClick={() => toast.info("Cart: coming soon")}
-            className="bg-primary-600 hover:bg-primary-700 flex size-10 shrink-0 items-center justify-center rounded-full text-white transition-colors"
+            disabled={isAdding || product.quantity < 1}
+            aria-busy={isAdding}
+            onClick={() => addToCart()}
+            className={`bg-primary-600 hover:bg-primary-700 flex size-10 shrink-0 items-center justify-center rounded-full text-white transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${isAdding ? "animate-pulse" : ""}`}
           >
             <IconPlus size={20} />
           </button>

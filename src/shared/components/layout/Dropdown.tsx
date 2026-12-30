@@ -5,16 +5,20 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 type Props = {
   /** What the button shows. */
   label: ReactNode;
+  /** For screen readers, when the button shows only an icon. */
+  buttonLabel?: string;
   buttonClassName: string;
-  panelClassName?: string;
+  /** Position, size, border and corners of the panel. */
+  panelClassName: string;
   children: ReactNode;
 };
 
 /** A button that opens a panel. Used for the categories and the user menu. */
 export default function Dropdown({
   label,
+  buttonLabel,
   buttonClassName,
-  panelClassName = "",
+  panelClassName,
   children,
 }: Props) {
   const [isOpen, setIsOpen] = useState(false);
@@ -51,6 +55,7 @@ export default function Dropdown({
       <button
         ref={buttonRef}
         type="button"
+        aria-label={buttonLabel}
         aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
         className={buttonClassName}
@@ -60,8 +65,11 @@ export default function Dropdown({
       {isOpen && (
         // Choosing a link or button inside also closes the panel.
         <div
-          onClick={() => setIsOpen(false)}
-          className={`border-line absolute top-full z-50 mt-3 w-56 rounded-xl border bg-white py-2 shadow-lg ${panelClassName}`}
+          onClick={(event) => {
+            if ((event.target as Element).closest("a, button"))
+              setIsOpen(false);
+          }}
+          className={`border-line absolute top-full z-50 bg-white ${panelClassName}`}
         >
           {children}
         </div>

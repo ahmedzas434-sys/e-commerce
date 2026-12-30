@@ -140,7 +140,7 @@ export default function MobileMenu() {
                   onClick={() => logout.mutate(undefined, { onSettled: close })}
                   className="mt-3 w-full"
                 >
-                  Log out
+                  Sign Out
                 </Button>
               </>
             ) : (

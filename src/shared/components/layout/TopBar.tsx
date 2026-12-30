@@ -2,7 +2,6 @@
 
 import {
   IconGiftFilled,
-  IconLogout,
   IconMail,
   IconPhoneFilled,
   IconTruckFilled,
@@ -14,6 +13,7 @@ import { useLogout } from "@/shared/hooks/useLogout";
 import { useAppSelector } from "@/shared/store/hooks";
 import { ROUTES } from "@/shared/utils/routes";
 import { STORE } from "@/shared/utils/storeInfo";
+import { SignOutIcon } from "./headerIcons";
 
 const item = "flex items-center gap-2";
 const link = `${item} hover:text-primary-600 transition-colors`;
@@ -24,7 +24,7 @@ export default function TopBar() {
 
   return (
     <div className="border-line text-muted hidden border-b bg-white text-sm lg:block">
-      <div className="container flex h-10 items-center justify-between">
+      <div className="container flex h-10 items-center justify-between gap-4 whitespace-nowrap">
         <div className="flex gap-6">
           <p className={item}>
             <IconTruckFilled size={16} className="text-primary-600" />
@@ -36,7 +36,9 @@ export default function TopBar() {
           </p>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div
+          className={`flex min-w-0 items-center ${user ? "gap-2 xl:gap-4" : "gap-4"}`}
+        >
           <a href={STORE.phoneLink} className={link}>
             <IconPhoneFilled size={14} />
             {STORE.phone}
@@ -49,7 +51,7 @@ export default function TopBar() {
 
           {user ? (
             <>
-              <span className={`${item} text-body max-w-48`}>
+              <span className={`${item} text-body max-w-48 min-w-0`}>
                 <IconUser size={16} className="shrink-0" />
                 <span className="truncate">{user.name}</span>
               </span>
@@ -59,8 +61,8 @@ export default function TopBar() {
                 disabled={logout.isPending}
                 className={`${link} text-body disabled:opacity-60`}
               >
-                <IconLogout size={16} />
-                {logout.isPending ? "Logging out..." : "Log out"}
+                <SignOutIcon size={14} />
+                {logout.isPending ? "Signing out..." : "Sign Out"}
               </button>
             </>
           ) : (

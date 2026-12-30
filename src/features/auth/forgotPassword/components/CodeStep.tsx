@@ -5,6 +5,7 @@ import Button from "@/shared/components/ui/Button";
 import Input from "@/shared/components/ui/Input";
 import { useVerifyResetCode } from "../hooks/useVerifyResetCode";
 import { codeFormSchema } from "../schema/forgotPasswordSchema";
+import SpamNote from "./SpamNote";
 
 const textButton =
   "text-primary-600 hover:text-primary-700 disabled:text-muted text-sm font-medium disabled:cursor-not-allowed";
@@ -52,18 +53,26 @@ export default function CodeStep({
         noValidate
         onSubmit={handleSubmit(({ code }) => verify.mutate(code))}
       >
-        <Input
-          label="Reset Code"
-          type="text"
-          inputMode="numeric"
-          autoComplete="one-time-code"
-          placeholder="Enter the code"
-          icon={<IconKeyFilled size={20} />}
-          className="border-2"
-          autoFocus
-          error={errors.code?.message}
-          {...register("code")}
-        />
+        <div className="space-y-3">
+          <Input
+            id="code"
+            label="Reset Code"
+            type="text"
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            placeholder="Enter the code"
+            icon={<IconKeyFilled size={20} />}
+            className="border-2"
+            autoFocus
+            error={errors.code?.message}
+            // "code-error" is the id Input gives to its error.
+            aria-describedby={
+              errors.code ? "code-error spam-note" : "spam-note"
+            }
+            {...register("code")}
+          />
+          <SpamNote id="spam-note" />
+        </div>
 
         {errorMessage && (
           <p role="alert" className="text-sm text-red-600">

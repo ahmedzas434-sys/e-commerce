@@ -10,10 +10,11 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import Button from "@/shared/components/ui/Button";
+import { useAddToCart } from "@/shared/hooks/useAddToCart";
 import type { Product } from "@/shared/types/product";
 import { formatPrice, getPrice } from "@/shared/utils/price";
 import { ROUTES } from "@/shared/utils/routes";
-import { addToCart, addToWishlist } from "../utils/placeholders";
+import { addToWishlist } from "../utils/placeholders";
 
 const stepButton =
   "hover:text-primary-600 flex h-12 w-12 items-center justify-center transition-colors disabled:cursor-not-allowed disabled:opacity-40";
@@ -41,6 +42,7 @@ type Props = { product: Product };
 export default function PurchaseBox({ product }: Props) {
   const { title, quantity: stock } = product;
   const router = useRouter();
+  const { addToCart, isAdding } = useAddToCart(product._id);
   // The text of the input, so the user can empty it while typing.
   const [quantityText, setQuantityText] = useState("1");
 
@@ -49,8 +51,8 @@ export default function PurchaseBox({ product }: Props) {
   const total = getPrice(product).current * quantity;
 
   function buyNow() {
-    addToCart(title, quantity);
-    router.push(ROUTES.cart);
+    // Opens the cart only after the product is really in it.
+    addToCart(quantity, () => router.push(ROUTES.cart));
   }
 
   return (
@@ -114,16 +116,17 @@ export default function PurchaseBox({ product }: Props) {
 
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
         <Button
-          disabled={!isInStock}
-          onClick={() => addToCart(title, quantity)}
+          disabled={!isInStock || isAdding}
+          aria-busy={isAdding}
+          onClick={() => addToCart(quantity)}
           className="shadow-primary-600/25 h-13 shadow-lg"
         >
           <IconShoppingCartFilled size={20} />
-          Add to Cart
+          {isAdding ? "Adding..." : "Add to Cart"}
         </Button>
         <Button
           variant="navy"
-          disabled={!isInStock}
+          disabled={!isInStock || isAdding}
           onClick={buyNow}
           className="h-13"
         >

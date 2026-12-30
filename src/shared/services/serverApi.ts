@@ -37,6 +37,7 @@ export async function serverApi<T>(
       message: isAxiosError(error)
         ? error.message
         : "Something went wrong. Please try again later.",
+      status: isAxiosError(error) ? error.response?.status : undefined,
     };
   }
 }

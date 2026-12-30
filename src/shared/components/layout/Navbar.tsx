@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  IconChevronDown,
   IconHeadsetFilled,
   IconHeart,
   IconMenu2,
@@ -12,20 +11,19 @@ import Image from "next/image";
 import Link from "next/link";
 import logo from "@/assets/images/freshcart-logo.svg";
 import { useCart } from "@/shared/hooks/useCart";
-import { useCategories } from "@/shared/hooks/useCategories";
-import { useLogout } from "@/shared/hooks/useLogout";
 import { useWishlist } from "@/shared/hooks/useWishlist";
 import { useAppDispatch, useAppSelector } from "@/shared/store/hooks";
 import { uiActions } from "@/shared/store/slices/uiSlice";
+import { getCartCount } from "@/shared/utils/getCartCount";
 import { ROUTES } from "@/shared/utils/routes";
-import Dropdown from "./Dropdown";
+import CategoriesMenu from "./CategoriesMenu";
+import { CartIcon } from "./headerIcons";
 import IconLinkWithCount from "./IconLinkWithCount";
 import MobileMenu from "./MobileMenu";
 import SearchForm from "./SearchForm";
+import UserMenu from "./UserMenu";
 
 const navLink = "hover:text-primary-600 font-medium transition-colors";
-const panelItem =
-  "hover:bg-primary-50 hover:text-primary-600 block w-full px-4 py-2 text-left text-sm transition-colors";
 const greenPill =
   "bg-primary-600 hover:bg-primary-700 flex h-10 items-center gap-2 rounded-full px-5 text-sm font-semibold text-white shadow-sm transition-colors";
 
@@ -33,14 +31,14 @@ export default function Navbar() {
   const dispatch = useAppDispatch();
   const user = useAppSelector((state) => state.auth.user);
   const isMenuOpen = useAppSelector((state) => state.ui.isMobileMenuOpen);
-  const categories = useCategories();
   const cart = useCart();
   const wishlist = useWishlist();
-  const logout = useLogout();
 
   return (
     <header className="sticky top-0 z-40 bg-white shadow-sm">
-      <div className="container flex h-16 items-center gap-6 lg:h-18">
+      <div
+        className={`container flex h-16 items-center gap-6 lg:h-18 ${user ? "xl:gap-8" : ""}`}
+      >
         <Link href={ROUTES.home} className="shrink-0">
           <Image
             src={logo}
@@ -67,33 +65,7 @@ export default function Navbar() {
           <Link href={ROUTES.shop} className={navLink}>
             Shop
           </Link>
-          <Dropdown
-            buttonClassName={`${navLink} flex items-center gap-1.5`}
-            panelClassName="left-0"
-            label={
-              <>
-                Categories
-                <IconChevronDown size={16} />
-              </>
-            }
-          >
-            <Link href={ROUTES.categories} className={panelItem}>
-              All Categories
-            </Link>
-            {categories.isPending && (
-              <p className="text-muted px-4 py-2 text-sm">Loading...</p>
-            )}
-            {categories.isError && (
-              <p className="px-4 py-2 text-sm text-red-600">
-                {categories.error.message}
-              </p>
-            )}
-            {categories.data?.map(({ _id, name }) => (
-              <Link key={_id} href={ROUTES.category(_id)} className={panelItem}>
-                {name}
-              </Link>
-            ))}
-          </Dropdown>
+          <CategoriesMenu buttonClassName={navLink} />
           <Link href={ROUTES.brands} className={navLink}>
             Brands
           </Link>
@@ -124,40 +96,19 @@ export default function Navbar() {
           <IconLinkWithCount
             href={ROUTES.cart}
             label="Cart"
-            count={cart.data?.numOfCartItems ?? 0}
-            icon={<IconShoppingCartFilled size={24} />}
+            count={cart.data ? getCartCount(cart.data) : 0}
+            icon={
+              user ? (
+                <CartIcon size={24} />
+              ) : (
+                <IconShoppingCartFilled size={24} />
+              )
+            }
           />
 
           <div className="hidden lg:block">
             {user ? (
-              <Dropdown
-                buttonClassName={greenPill}
-                panelClassName="right-0"
-                label={
-                  <>
-                    <IconUser size={16} />
-                    <span className="max-w-24 truncate">
-                      {user.name.split(" ")[0]}
-                    </span>
-                    <IconChevronDown size={16} />
-                  </>
-                }
-              >
-                <Link href={ROUTES.profileSettings} className={panelItem}>
-                  Profile
-                </Link>
-                <Link href={ROUTES.orders} className={panelItem}>
-                  My Orders
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => logout.mutate()}
-                  disabled={logout.isPending}
-                  className={`${panelItem} disabled:opacity-60`}
-                >
-                  {logout.isPending ? "Logging out..." : "Log out"}
-                </button>
-              </Dropdown>
+              <UserMenu user={user} />
             ) : (
               <Link href={ROUTES.login} className={greenPill}>
                 <IconUser size={16} />
