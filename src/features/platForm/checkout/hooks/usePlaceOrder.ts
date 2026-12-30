@@ -23,12 +23,13 @@ export function usePlaceOrder() {
         return;
       }
       // replace: the Back button must not lead to a finished checkout.
+      // My Orders shows the success message.
       router.replace(ROUTES.ordersPlaced);
-      toast.success("Your order is placed. Thank you!");
       if (!isAddressSaved) toast.error("We couldn't save your address.");
       // The API emptied the cart. Read it again, so the badge follows.
       queryClient.invalidateQueries({ queryKey: queryKeys.cart });
-      queryClient.invalidateQueries({ queryKey: queryKeys.orders });
+      // Forget the old list, so My Orders never shows it without this order.
+      queryClient.removeQueries({ queryKey: queryKeys.orders });
       queryClient.invalidateQueries({ queryKey: queryKeys.addresses });
     },
     // The cart may be the reason, so show the newest one.
