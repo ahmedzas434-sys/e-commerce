@@ -32,6 +32,15 @@ export const passwordSchema = z
     error: "Password must contain at least one symbol, like @ # * or ?",
   });
 
+export const phoneSchema = z
+  .string()
+  .min(1, {
+    error: "Phone number is required",
+  })
+  .regex(/^01[0125][0-9]{8}$/, {
+    error: "Please enter a valid Egyptian phone number",
+  });
+
 export const signUpSchema = z
   .object({
     name: z.string().trim().min(3, {
@@ -55,14 +64,7 @@ export const signUpSchema = z
       error: "Please confirm your password",
     }),
 
-    phone: z
-      .string()
-      .min(1, {
-        error: "Phone number is required",
-      })
-      .regex(/^01[0125][0-9]{8}$/, {
-        error: "Please enter a valid Egyptian phone number",
-      }),
+    phone: phoneSchema,
 
     terms: z.boolean().refine((accepted) => accepted, {
       error: "Please accept the terms to continue",

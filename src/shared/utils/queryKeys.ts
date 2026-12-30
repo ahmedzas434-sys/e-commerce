@@ -18,4 +18,6 @@ export const queryKeys = {
   /** Names the "add to cart" of one product, to notice a double click. */
   addToCart: (productId: string) => ["private", "cart", productId] as const,
   wishlist: ["private", "wishlist"] as const,
+  addresses: ["private", "addresses"] as const,
+  orders: ["private", "orders"] as const,
 };

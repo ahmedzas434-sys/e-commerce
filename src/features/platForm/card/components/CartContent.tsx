@@ -14,9 +14,7 @@ type Props = { cart: CartResponse };
 export default function CartContent({ cart }: Props) {
   // True while any change of the cart is being saved.
   const isSaving = useIsMutating({ mutationKey: queryKeys.cart }) > 0;
-  const { products, totalCartPrice } = cart.data;
   const count = getCartCount(cart);
-  const countText = `${count} ${count === 1 ? "item" : "items"}`;
 
   return (
     <main className="bg-soft py-8">
@@ -44,7 +42,7 @@ export default function CartContent({ cart }: Props) {
         <p role="status" className="text-muted mt-2">
           You have{" "}
           <strong className="text-primary-600 font-semibold">
-            {countText}
+            {count} {count === 1 ? "item" : "items"}
           </strong>{" "}
           in your cart
         </p>
@@ -52,7 +50,7 @@ export default function CartContent({ cart }: Props) {
         <div className="mt-8 grid items-start gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2">
             <ul className="space-y-4">
-              {products.map((item) => (
+              {cart.data.products.map((item) => (
                 <CartRow key={item._id} item={item} isSaving={isSaving} />
               ))}
             </ul>
@@ -60,7 +58,7 @@ export default function CartContent({ cart }: Props) {
               <ClearCartButton isSaving={isSaving} />
             </div>
           </div>
-          <OrderSummary countText={countText} total={totalCartPrice} />
+          <OrderSummary cart={cart} />
         </div>
       </div>
     </main>

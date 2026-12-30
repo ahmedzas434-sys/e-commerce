@@ -33,6 +33,8 @@ export const ROUTES = {
   checkout: "/Checkout",
   wishlist: "/Wishlist",
   orders: "/MyOrders",
+  /** My Orders, right after a new order. */
+  ordersPlaced: "/MyOrders?placed=1",
   profile: "/Profile",
   profileSettings: "/Profile/settings",
   profileAddresses: "/Profile/my-addresses",
