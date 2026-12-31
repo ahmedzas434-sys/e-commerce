@@ -1,6 +1,9 @@
 "use server";
 
-import { getAddressesAction } from "@/shared/services/addressActions";
+import {
+  addAddressAction,
+  getAddressesAction,
+} from "@/shared/services/addressActions";
 import { getCartAction } from "@/shared/services/cartActions";
 import { serverApi } from "@/shared/services/serverApi";
 import type { ActionResult } from "@/shared/types/api";
@@ -64,12 +67,8 @@ async function saveNewAddress(address: ShippingAddress) {
   );
   if (isKnown) return true;
 
-  const added = await serverApi<unknown>({
-    method: "POST",
-    url: "/addresses",
-    // The API wants a name too. Our form has none, so we use the city.
-    data: { ...address, name: address.city },
-  });
+  // The API wants a name too. Our form has none, so we use the city.
+  const added = await addAddressAction({ ...address, name: address.city });
   return added.ok;
 }
 

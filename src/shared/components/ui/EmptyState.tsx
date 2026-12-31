@@ -43,6 +43,8 @@ type Props = {
   text: string;
   /** Optional link under the text, for example back to the shop. */
   action?: Action;
+  /** Something else under the text, for example a button. */
+  children?: ReactNode;
   /** A second, white link under the first one. */
   secondAction?: Action;
 };
@@ -54,6 +56,7 @@ export default function EmptyState({
   text,
   action,
   secondAction,
+  children,
 }: Props) {
   const styles = looks[look];
   const isFullPage = look !== "section";
@@ -86,6 +89,7 @@ export default function EmptyState({
           {secondAction.label}
         </Link>
       )}
+      {children && <div className={styles.action}>{children}</div>}
     </div>
   );
 }

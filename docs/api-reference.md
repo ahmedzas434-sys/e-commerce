@@ -87,10 +87,19 @@ Reviews of one product.
 | `POST /api/v1/auth/forgotPasswords` | `{ "email" }` |
 | `POST /api/v1/auth/verifyResetCode` | `{ "resetCode" }` |
 | `PUT /api/v1/auth/resetPassword` | `{ "email", "newPassword" }` |
+| `GET /api/v1/users/getMe` 🔒 (not in the original docs) | |
 | `PUT /api/v1/users/updateMe/` 🔒 | `{ "name", "email", "phone" }` |
 | `PUT /api/v1/users/changeMyPassword` 🔒 | `{ "currentPassword", "password", "rePassword" }` |
 
 Sign in returns `user` (name, email) and `token`. The user id is inside the token.
+
+**`GET /api/v1/users/getMe` is not listed in the original docs.** We found it by testing with a demo account on 31 December 2026, so it could change without notice. It returns the signed-in user:
+
+```json
+{ "data": { "_id": "USER_ID", "name": "...", "email": "...", "phone": "01012345678", "role": "user", "password": "HASH", "wishlist": [], "addresses": [], "active": true } }
+```
+
+It also sends the password hash. Call it only on the server, and pass on only the fields the page shows.
 
 ## Cart 🔒
 
@@ -132,9 +141,14 @@ Expected shape:
 | `GET /api/v1/addresses` | |
 | `GET /api/v1/addresses/:addressId` | |
 | `POST /api/v1/addresses` | `{ "name", "details", "phone", "city" }` |
+| `PUT /api/v1/addresses/:addressId` (not in the original docs) | `{ "details", "phone", "city" }` |
 | `DELETE /api/v1/addresses/:addressId` | |
 
-There is no request for editing an address.
+**`PUT /api/v1/addresses/:addressId` is not listed in the original docs.** We found it by testing with a demo account on 31 December 2026, so it could change without notice.
+
+- It saves `details`, `phone` and `city`. It ignores `name`, but still answers "Address updated successfully".
+- `data` in the answer is the one address, not the whole list. `POST` and `DELETE` answer with the whole list.
+- For an address that no longer exists it answers 500 with `Cannot read properties of null (reading 'alias')`.
 
 ## Orders 🔒
 

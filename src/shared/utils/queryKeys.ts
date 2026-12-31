@@ -19,5 +19,8 @@ export const queryKeys = {
   addToCart: (productId: string) => ["private", "cart", productId] as const,
   wishlist: ["private", "wishlist"] as const,
   addresses: ["private", "addresses"] as const,
+  /** Names the saving of the address form, to notice a double click. */
+  saveAddress: ["private", "addresses", "save"] as const,
   orders: ["private", "orders"] as const,
+  account: ["private", "account"] as const,
 };

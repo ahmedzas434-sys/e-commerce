@@ -5,6 +5,7 @@ const variants = {
   green: "bg-primary-600 text-white hover:bg-primary-700",
   navy: "bg-navy text-white hover:bg-gray-800",
   red: "bg-red-600 text-white hover:bg-red-700",
+  orange: "bg-amber-600 text-white hover:bg-amber-700",
   outline: "border border-line bg-white text-body hover:bg-soft",
 };
 

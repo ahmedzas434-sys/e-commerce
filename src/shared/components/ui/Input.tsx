@@ -5,6 +5,10 @@ type Props = ComponentProps<"input"> & {
   /** Keeps the label for screen readers only. */
   hideLabel?: boolean;
   icon?: ReactNode;
+  /** A button at the end of the field, for example "Show password". */
+  endButton?: ReactNode;
+  /** A small line under the field. */
+  hint?: string;
   error?: string;
 };
 
@@ -13,6 +17,8 @@ export default function Input({
   label,
   hideLabel = false,
   icon,
+  endButton,
+  hint,
   error,
   id,
   className = "",
@@ -21,6 +27,8 @@ export default function Input({
   const generatedId = useId();
   const inputId = id ?? generatedId;
   const errorId = `${inputId}-error`;
+  const hintId = `${inputId}-hint`;
+  const describedBy = [error && errorId, hint && hintId].filter(Boolean);
 
   return (
     <div>
@@ -41,11 +49,21 @@ export default function Input({
         <input
           id={inputId}
           aria-invalid={Boolean(error)}
-          aria-describedby={error ? errorId : undefined}
-          className={`text-navy placeholder:text-muted focus:ring-primary-100 w-full rounded-xl border bg-white py-3 pr-4 transition-colors focus:ring-2 focus:outline-none ${icon ? "pl-12" : "pl-4"} ${error ? "border-red-500" : "border-line focus:border-primary-600"} ${className}`}
+          aria-describedby={describedBy.join(" ") || undefined}
+          className={`text-navy placeholder:text-muted focus:ring-primary-100 w-full rounded-xl border bg-white py-3 transition-colors focus:ring-2 focus:outline-none ${icon ? "pl-12" : "pl-4"} ${endButton ? "pr-12" : "pr-4"} ${error ? "border-red-500" : "border-line focus:border-primary-600"} ${className}`}
           {...props}
         />
+        {endButton && (
+          <span className="absolute top-1/2 right-4 flex -translate-y-1/2">
+            {endButton}
+          </span>
+        )}
       </div>
+      {hint && (
+        <p id={hintId} className="text-muted mt-1 text-xs">
+          {hint}
+        </p>
+      )}
       {error && (
         <p id={errorId} className="mt-1 text-sm text-red-600">
           {error}
