@@ -148,6 +148,7 @@ export default function SignupForm() {
           </div>
 
           <div>
+            {/* The two links open a new tab, so the filled form stays here. */}
             <div className="mb-2 flex items-center gap-2">
               <input
                 type="checkbox"
@@ -159,12 +160,22 @@ export default function SignupForm() {
               />
               <label htmlFor="terms" className="ms-2">
                 I agree to the{" "}
-                <Link href={ROUTES.terms} className="text-primary-600">
+                <Link
+                  href={ROUTES.terms}
+                  target="_blank"
+                  className="text-primary-600"
+                >
                   Terms of Service
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </Link>{" "}
                 and{" "}
-                <Link href={ROUTES.privacyPolicy} className="text-primary-600">
+                <Link
+                  href={ROUTES.privacyPolicy}
+                  target="_blank"
+                  className="text-primary-600"
+                >
                   Privacy Policy
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </Link>{" "}
                 *
               </label>
