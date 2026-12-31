@@ -10,6 +10,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import logo from "@/assets/images/freshcart-logo.svg";
+import { PressButton, PressLink } from "@/shared/components/motion/Press";
 import { useCart } from "@/shared/hooks/useCart";
 import { useWishlist } from "@/shared/hooks/useWishlist";
 import { useAppDispatch, useAppSelector } from "@/shared/store/hooks";
@@ -90,13 +91,13 @@ export default function Navbar() {
           <IconLinkWithCount
             href={ROUTES.wishlist}
             label="Wishlist"
-            count={wishlist.data?.data.length ?? 0}
+            count={wishlist.data?.data.length}
             icon={<IconHeart size={24} />}
           />
           <IconLinkWithCount
             href={ROUTES.cart}
             label="Cart"
-            count={cart.data ? getCartCount(cart.data) : 0}
+            count={cart.data && getCartCount(cart.data)}
             icon={
               user ? (
                 <CartIcon size={24} />
@@ -110,14 +111,14 @@ export default function Navbar() {
             {user ? (
               <UserMenu user={user} />
             ) : (
-              <Link href={ROUTES.login} className={greenPill}>
+              <PressLink href={ROUTES.login} className={greenPill}>
                 <IconUser size={16} />
                 Sign In
-              </Link>
+              </PressLink>
             )}
           </div>
 
-          <button
+          <PressButton
             type="button"
             aria-label="Open menu"
             aria-haspopup="dialog"
@@ -126,7 +127,7 @@ export default function Navbar() {
             className="bg-primary-600 hover:bg-primary-700 ml-1 flex size-10 items-center justify-center rounded-full text-white transition-colors lg:hidden"
           >
             <IconMenu2 size={20} />
-          </button>
+          </PressButton>
         </div>
       </div>
       <MobileMenu />

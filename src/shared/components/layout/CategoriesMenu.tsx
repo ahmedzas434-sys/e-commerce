@@ -37,7 +37,7 @@ export default function CategoriesMenu({ buttonClassName }: Props) {
           Categories
           <IconChevronDown
             size={16}
-            className="transition-transform group-aria-expanded:rotate-180"
+            className="transition-transform duration-200 group-aria-expanded:rotate-180"
           />
         </>
       }

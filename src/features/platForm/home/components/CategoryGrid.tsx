@@ -3,6 +3,9 @@
 import { IconArrowRight, IconCategory } from "@tabler/icons-react";
 import Image from "next/image";
 import Link from "next/link";
+import { HoverCard, HoverPicture } from "@/shared/components/motion/HoverCard";
+import Reveal from "@/shared/components/motion/Reveal";
+import { RevealItem, RevealList } from "@/shared/components/motion/RevealList";
 import EmptyState from "@/shared/components/ui/EmptyState";
 import ErrorState from "@/shared/components/ui/ErrorState";
 import SectionHeading from "@/shared/components/ui/SectionHeading";
@@ -18,7 +21,7 @@ export default function CategoryGrid() {
 
   return (
     <section className="container pt-18 pb-10">
-      <div className="mb-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-6">
+      <Reveal className="mb-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-6">
         <SectionHeading title="Shop By Category" />
         <Link
           href={ROUTES.categories}
@@ -27,7 +30,7 @@ export default function CategoryGrid() {
           View All Categories
           <IconArrowRight size={20} />
         </Link>
-      </div>
+      </Reveal>
 
       {categories.isPending && (
         <div className={grid}>
@@ -54,25 +57,29 @@ export default function CategoryGrid() {
       )}
 
       {categories.data && categories.data.length > 0 && (
-        <ul className={grid}>
-          {categories.data.map(({ _id, name, image }) => (
-            <li key={_id}>
-              <Link
-                href={ROUTES.category(_id)}
-                className="hover:text-primary-600 block h-full rounded-lg bg-white p-4 text-center font-medium shadow-sm transition hover:shadow-md"
-              >
-                <Image
-                  src={image}
-                  alt=""
-                  width={80}
-                  height={80}
-                  className="mx-auto mb-3 size-20 rounded-full object-cover"
-                />
-                {name}
-              </Link>
-            </li>
+        <RevealList className={grid}>
+          {categories.data.map(({ _id, name, image }, index) => (
+            <RevealItem key={_id} index={index}>
+              <HoverCard className="h-full">
+                <Link
+                  href={ROUTES.category(_id)}
+                  className="hover:text-primary-600 block h-full rounded-lg bg-white p-4 text-center font-medium shadow-sm transition-[color,box-shadow] hover:shadow-md"
+                >
+                  <HoverPicture className="mx-auto mb-3 block size-20">
+                    <Image
+                      src={image}
+                      alt=""
+                      width={80}
+                      height={80}
+                      className="size-20 rounded-full object-cover"
+                    />
+                  </HoverPicture>
+                  {name}
+                </Link>
+              </HoverCard>
+            </RevealItem>
           ))}
-        </ul>
+        </RevealList>
       )}
     </section>
   );

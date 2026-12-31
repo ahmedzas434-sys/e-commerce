@@ -1,4 +1,5 @@
 "use client";
+import MotionProvider from "@/shared/components/motion/MotionProvider";
 import type { User } from "@/shared/schemas/userSchema";
 import { makeStore } from "@/shared/store/store";
 import { authActions } from "@/shared/store/slices/authSlice";
@@ -71,7 +72,7 @@ export default function Providers({ user, children }: Props) {
   return (
     <Provider store={store}>
       <QueryClientProvider client={queryClient}>
-        {children}
+        <MotionProvider>{children}</MotionProvider>
         {process.env.NODE_ENV === "development" && (
           <ReactQueryDevtools initialIsOpen={false} />
         )}

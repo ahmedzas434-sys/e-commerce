@@ -10,6 +10,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import logo from "@/assets/images/freshcart-logo.svg";
+import { PressButton, PressLink } from "@/shared/components/motion/Press";
+import { mobileMenuMotion } from "@/shared/components/motion/timings";
 import Button, { buttonStyles } from "@/shared/components/ui/Button";
 import { useLogout } from "@/shared/hooks/useLogout";
 import { useAppDispatch, useAppSelector } from "@/shared/store/hooks";
@@ -56,21 +58,21 @@ export default function MobileMenu() {
       onClick={(event) => {
         if (event.target === event.currentTarget) close();
       }}
-      className="text-body m-0 ml-auto h-dvh max-h-none w-80 max-w-[88vw] translate-x-full bg-white shadow-xl transition-[translate,display,overlay] transition-discrete duration-300 backdrop:bg-black/50 open:translate-x-0 motion-reduce:transition-none starting:open:translate-x-full"
+      className={`text-body m-0 ml-auto h-dvh max-h-none w-80 max-w-[88vw] bg-white shadow-xl backdrop:bg-black/50 ${mobileMenuMotion}`}
     >
       <div className="min-h-full">
         <div className="border-line flex items-center justify-between border-b p-4">
           <Link href={ROUTES.home} onClick={close}>
             <Image src={logo} alt="FreshCart home" />
           </Link>
-          <button
+          <PressButton
             type="button"
             aria-label="Close menu"
             onClick={close}
             className="flex size-9 items-center justify-center rounded-full bg-gray-100 transition-colors hover:bg-gray-200"
           >
             <IconX size={20} />
-          </button>
+          </PressButton>
         </div>
 
         <div className="border-line border-b p-4">
@@ -145,20 +147,20 @@ export default function MobileMenu() {
               </>
             ) : (
               <div className="grid grid-cols-2 gap-3">
-                <Link
+                <PressLink
                   href={ROUTES.login}
                   onClick={close}
                   className={buttonStyles()}
                 >
                   Sign In
-                </Link>
-                <Link
+                </PressLink>
+                <PressLink
                   href={ROUTES.signUp}
                   onClick={close}
                   className="border-primary-600 text-primary-600 hover:bg-primary-50 flex items-center justify-center rounded-xl border-2 font-semibold transition-colors"
                 >
                   Sign Up
-                </Link>
+                </PressLink>
               </div>
             )}
 

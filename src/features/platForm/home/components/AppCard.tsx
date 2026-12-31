@@ -2,6 +2,7 @@
 
 import { IconBrandAppleFilled, IconBrandGooglePlay } from "@tabler/icons-react";
 import { toast } from "sonner";
+import { PressButton } from "@/shared/components/motion/Press";
 
 const stores = [
   { name: "App Store", text: "DOWNLOAD ON", Icon: IconBrandAppleFilled },
@@ -25,7 +26,7 @@ export default function AppCard() {
 
         <div className="mt-7 space-y-3">
           {stores.map(({ name, text, Icon }) => (
-            <button
+            <PressButton
               key={name}
               type="button"
               onClick={() => toast.info(`${name}: coming soon`)}
@@ -36,7 +37,7 @@ export default function AppCard() {
                 <span className="block text-[10px] text-gray-400">{text}</span>
                 <span className="block text-sm font-semibold">{name}</span>
               </span>
-            </button>
+            </PressButton>
           ))}
         </div>
 

@@ -1,7 +1,8 @@
-import { IconChevronDown, IconHelpCircleFilled } from "@tabler/icons-react";
+import { IconHelpCircleFilled } from "@tabler/icons-react";
 import Link from "next/link";
 import { ROUTES } from "@/shared/utils/routes";
 import { STORE } from "@/shared/utils/storeInfo";
+import Question from "./Question";
 
 const link = "text-primary-700 font-medium underline";
 
@@ -41,7 +42,7 @@ const questions = [
   },
 ];
 
-/** A short FAQ. Each question is a native <details>, so it needs no code. */
+/** A short FAQ. */
 export default function QuickAnswers() {
   return (
     <section className="border-primary-100 bg-primary-50 flex items-start gap-4 rounded-2xl border p-6">
@@ -56,17 +57,9 @@ export default function QuickAnswers() {
         </p>
         <div className="divide-primary-100 mt-2 divide-y text-sm">
           {questions.map(({ question, answer }) => (
-            <details key={question} className="group">
-              <summary className="text-primary-700 hover:text-primary-800 flex cursor-pointer list-none items-center justify-between gap-3 py-3 font-medium -outline-offset-2 [&::-webkit-details-marker]:hidden">
-                {question}
-                <IconChevronDown
-                  size={18}
-                  aria-hidden
-                  className="shrink-0 transition-transform group-open:rotate-180"
-                />
-              </summary>
-              <p className="pb-3 wrap-break-word">{answer}</p>
-            </details>
+            <Question key={question} question={question}>
+              {answer}
+            </Question>
           ))}
         </div>
       </div>

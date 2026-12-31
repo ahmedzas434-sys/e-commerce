@@ -1,5 +1,5 @@
+import Reveal from "@/shared/components/motion/Reveal";
 import CategoryGrid from "../components/CategoryGrid";
-import FadeIn from "../components/FadeIn";
 import FeatureCards from "../components/FeatureCards";
 import FeaturedProducts from "../components/FeaturedProducts";
 import HeroSlider from "../components/HeroSlider";
@@ -12,22 +12,17 @@ export default function HomeScreen() {
       <h1 className="sr-only">FreshCart online store</h1>
       <HeroSlider />
       <div className="bg-soft py-8">
-        <FadeIn>
+        <Reveal>
           <FeatureCards />
-        </FadeIn>
+        </Reveal>
       </div>
-      <FadeIn>
-        <CategoryGrid />
-      </FadeIn>
-      <FadeIn>
-        <PromoBanners />
-      </FadeIn>
-      <FadeIn>
-        <FeaturedProducts />
-      </FadeIn>
-      <FadeIn>
+      {/* These three move their own parts, so they don't move as a whole. */}
+      <CategoryGrid />
+      <PromoBanners />
+      <FeaturedProducts />
+      <Reveal>
         <Newsletter />
-      </FadeIn>
+      </Reveal>
     </main>
   );
 }

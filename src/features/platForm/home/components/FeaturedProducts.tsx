@@ -1,7 +1,9 @@
 "use client";
 
 import { IconShoppingBag } from "@tabler/icons-react";
-import Link from "next/link";
+import { PressLink } from "@/shared/components/motion/Press";
+import Reveal from "@/shared/components/motion/Reveal";
+import { RevealItem, RevealList } from "@/shared/components/motion/RevealList";
 import { buttonStyles } from "@/shared/components/ui/Button";
 import EmptyState from "@/shared/components/ui/EmptyState";
 import ErrorState from "@/shared/components/ui/ErrorState";
@@ -19,9 +21,9 @@ export default function FeaturedProducts() {
 
   return (
     <section className="container py-18">
-      <div className="mb-8">
+      <Reveal className="mb-8">
         <SectionHeading title="Featured Products" />
-      </div>
+      </Reveal>
 
       {products.isPending && (
         <div className={grid}>
@@ -49,15 +51,22 @@ export default function FeaturedProducts() {
 
       {products.data && products.data.length > 0 && (
         <>
-          <div className={grid}>
-            {products.data.slice(0, PRODUCT_COUNT).map((product) => (
-              <ProductCard key={product._id} product={product} />
+          <RevealList className={grid}>
+            {products.data.slice(0, PRODUCT_COUNT).map((product, index) => (
+              // The grid makes the card as tall as the others in its row.
+              <RevealItem
+                key={product._id}
+                index={index}
+                className="grid min-w-0 grid-cols-1"
+              >
+                <ProductCard product={product} />
+              </RevealItem>
             ))}
-          </div>
+          </RevealList>
           <div className="mt-10 text-center">
-            <Link href={ROUTES.shop} className={buttonStyles()}>
+            <PressLink href={ROUTES.shop} className={buttonStyles()}>
               View all products
-            </Link>
+            </PressLink>
           </div>
         </>
       )}

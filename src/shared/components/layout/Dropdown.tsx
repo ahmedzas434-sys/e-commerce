@@ -1,6 +1,9 @@
 "use client";
 
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { panel } from "@/shared/components/motion/timings";
 
 type Props = {
   /** What the button shows. */
@@ -62,18 +65,22 @@ export default function Dropdown({
       >
         {label}
       </button>
-      {isOpen && (
-        // Choosing a link or button inside also closes the panel.
-        <div
-          onClick={(event) => {
-            if ((event.target as Element).closest("a, button"))
-              setIsOpen(false);
-          }}
-          className={`border-line absolute top-full z-50 bg-white ${panelClassName}`}
-        >
-          {children}
-        </div>
-      )}
+      {/* Keeps the closing panel on the screen until it has faded out. */}
+      <AnimatePresence>
+        {isOpen && (
+          // Choosing a link or button inside also closes the panel.
+          <m.div
+            {...panel}
+            onClick={(event) => {
+              if ((event.target as Element).closest("a, button"))
+                setIsOpen(false);
+            }}
+            className={`border-line absolute top-full z-50 bg-white ${panelClassName}`}
+          >
+            {children}
+          </m.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

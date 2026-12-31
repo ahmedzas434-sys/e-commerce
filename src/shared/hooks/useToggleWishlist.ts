@@ -69,5 +69,8 @@ export function useToggleWishlist(product: Product) {
     mutate(!isSaved);
   }
 
-  return { isSaved, toggle };
+  // False until we know the answer: an empty heart can still become full.
+  const isLoaded = isHydrated && wishlist.data !== undefined;
+
+  return { isSaved, isLoaded, toggle };
 }

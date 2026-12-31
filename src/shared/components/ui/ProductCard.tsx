@@ -10,6 +10,9 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { toast } from "sonner";
+import { HoverCard, HoverPicture } from "@/shared/components/motion/HoverCard";
+import Pop from "@/shared/components/motion/Pop";
+import { PressButton, PressLink } from "@/shared/components/motion/Press";
 import { useAddToCart } from "@/shared/hooks/useAddToCart";
 import { useToggleWishlist } from "@/shared/hooks/useToggleWishlist";
 import type { Product } from "@/shared/types/product";
@@ -33,11 +36,12 @@ export default function ProductCard({ product, view = "grid" }: Props) {
   const { current, old, percentOff } = getPrice(product);
   const productUrl = ROUTES.product(product._id);
   const { addToCart, isAdding } = useAddToCart(product._id);
-  const { isSaved, toggle } = useToggleWishlist(product);
+  const { isSaved, isLoaded, toggle } = useToggleWishlist(product);
 
   return (
-    <article
-      className={`border-line relative rounded-lg border bg-white transition-shadow hover:shadow-md ${isList ? "flex" : ""}`}
+    <HoverCard
+      as="article"
+      className={`border-line rounded-lg border bg-white transition-shadow hover:shadow-md ${isList ? "flex" : ""}`}
     >
       {/* The title below is the same link, so keyboards skip this one. */}
       <Link
@@ -46,13 +50,15 @@ export default function ProductCard({ product, view = "grid" }: Props) {
         aria-hidden
         className={`relative block overflow-hidden ${isList ? "min-h-48 w-32 shrink-0 rounded-l-lg sm:w-56" : "h-60 rounded-t-lg"}`}
       >
-        <Image
-          src={imageCover}
-          alt=""
-          fill
-          sizes="(min-width: 1280px) 240px, (min-width: 768px) 33vw, 50vw"
-          className="object-contain"
-        />
+        <HoverPicture className="absolute inset-0 block">
+          <Image
+            src={imageCover}
+            alt=""
+            fill
+            sizes="(min-width: 1280px) 240px, (min-width: 768px) 33vw, 50vw"
+            className="object-contain"
+          />
+        </HoverPicture>
       </Link>
 
       {old !== null && (
@@ -62,7 +68,7 @@ export default function ProductCard({ product, view = "grid" }: Props) {
       )}
 
       <div className="absolute top-3 right-3 flex flex-col gap-2">
-        <button
+        <PressButton
           type="button"
           aria-label={
             isSaved
@@ -72,27 +78,29 @@ export default function ProductCard({ product, view = "grid" }: Props) {
           onClick={toggle}
           className={roundButton}
         >
-          {isSaved ? (
-            <IconHeartFilled size={20} className="text-red-500" />
-          ) : (
-            <IconHeart size={20} />
-          )}
-        </button>
-        <button
+          <Pop value={isLoaded ? isSaved : undefined}>
+            {isSaved ? (
+              <IconHeartFilled size={20} className="text-red-500" />
+            ) : (
+              <IconHeart size={20} />
+            )}
+          </Pop>
+        </PressButton>
+        <PressButton
           type="button"
           aria-label={`Compare ${title}`}
           onClick={() => toast.info("Compare: coming soon")}
           className={roundButton}
         >
           <IconRefresh size={20} />
-        </button>
-        <Link
+        </PressButton>
+        <PressLink
           href={productUrl}
           aria-label={`View ${title}`}
           className={roundButton}
         >
           <IconEye size={20} />
-        </Link>
+        </PressLink>
       </div>
 
       {/* In the list, the padding on the right is for the round buttons. */}
@@ -131,7 +139,7 @@ export default function ProductCard({ product, view = "grid" }: Props) {
               <del className="text-muted text-sm">{formatPrice(old)}</del>
             )}
           </p>
-          <button
+          <PressButton
             type="button"
             aria-label={`Add ${title} to cart`}
             disabled={isAdding || product.quantity < 1}
@@ -140,9 +148,9 @@ export default function ProductCard({ product, view = "grid" }: Props) {
             className={`bg-primary-600 hover:bg-primary-700 flex size-10 shrink-0 items-center justify-center rounded-full text-white transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${isAdding ? "animate-pulse" : ""}`}
           >
             <IconPlus size={20} />
-          </button>
+          </PressButton>
         </div>
       </div>
-    </article>
+    </HoverCard>
   );
 }

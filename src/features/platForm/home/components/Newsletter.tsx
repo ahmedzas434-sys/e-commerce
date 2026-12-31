@@ -10,6 +10,7 @@ import {
 } from "@tabler/icons-react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
+import { PressButton } from "@/shared/components/motion/Press";
 import Input from "@/shared/components/ui/Input";
 import { newsletterSchema } from "../schema/newsletterSchema";
 import AppCard from "./AppCard";
@@ -90,13 +91,13 @@ export default function Newsletter() {
                   {...register("email")}
                 />
               </div>
-              <button
+              <PressButton
                 type="submit"
-                className="flex h-14 items-center justify-center gap-3 rounded-xl bg-linear-to-r from-emerald-600 to-emerald-500 px-8 font-semibold text-white shadow-lg shadow-emerald-500/25 transition hover:brightness-95"
+                className="flex h-14 items-center justify-center gap-3 rounded-xl bg-linear-to-r from-emerald-600 to-emerald-500 px-8 font-semibold text-white shadow-lg shadow-emerald-500/25 transition-[filter] hover:brightness-95"
               >
                 Subscribe
                 <IconArrowRight size={18} />
-              </button>
+              </PressButton>
             </form>
             <p className="text-muted mt-3 text-xs">
               <span aria-hidden>✨</span> Unsubscribe anytime. No spam, ever.
