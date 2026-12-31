@@ -26,45 +26,47 @@ export default function MyOrdersScreen() {
         icon={<IconPackage size={36} />}
       />
 
-      <div className="container space-y-4 py-8">
+      <div className="animate-enter container space-y-4 py-8">
         <NewOrderMessage {...newOrder} />
 
         {orders.isPending && (
-          <>
-            <p role="status" className="sr-only">
-              Loading your orders
-            </p>
-            {Array.from({ length: SKELETON_COUNT }, (_, index) => (
+          <p role="status" className="sr-only">
+            Loading your orders
+          </p>
+        )}
+
+        <div className="*:first:enter-up-3 space-y-4">
+          {orders.isPending &&
+            Array.from({ length: SKELETON_COUNT }, (_, index) => (
               <OrderCardSkeleton key={index} />
             ))}
-          </>
-        )}
 
-        {orders.isError && !orders.data && (
-          <ErrorState
-            message={orders.error.message}
-            onRetry={() => orders.refetch()}
-            isRetrying={orders.isFetching}
-          />
-        )}
-
-        {/* The place of a card order that is still on its way. */}
-        {orders.data && newOrder.isWaiting && <OrderCardSkeleton />}
-
-        {orders.data?.map((order) => (
-          <OrderCard key={order._id} order={order} />
-        ))}
-
-        {orders.data?.length === 0 &&
-          !newOrder.isWaiting &&
-          !newOrder.isLate && (
-            <EmptyState
-              icon={<IconPackage size={36} />}
-              title="No orders yet"
-              text="When you place an order, you will find it here."
-              action={{ label: "Start Shopping", href: ROUTES.shop }}
+          {orders.isError && !orders.data && (
+            <ErrorState
+              message={orders.error.message}
+              onRetry={() => orders.refetch()}
+              isRetrying={orders.isFetching}
             />
           )}
+
+          {/* The place of a card order that is still on its way. */}
+          {orders.data && newOrder.isWaiting && <OrderCardSkeleton />}
+
+          {orders.data?.map((order) => (
+            <OrderCard key={order._id} order={order} />
+          ))}
+
+          {orders.data?.length === 0 &&
+            !newOrder.isWaiting &&
+            !newOrder.isLate && (
+              <EmptyState
+                icon={<IconPackage size={36} />}
+                title="No orders yet"
+                text="When you place an order, you will find it here."
+                action={{ label: "Start Shopping", href: ROUTES.shop }}
+              />
+            )}
+        </div>
       </div>
     </main>
   );

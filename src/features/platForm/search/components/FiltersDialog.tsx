@@ -1,5 +1,6 @@
 import { IconFilterFilled, IconX } from "@tabler/icons-react";
 import { useRef, type ReactNode } from "react";
+import { filtersMotion } from "@/shared/components/motion/timings";
 import Button from "@/shared/components/ui/Button";
 
 type Props = {
@@ -36,7 +37,7 @@ export default function FiltersDialog({ closeLabel, children }: Props) {
         onClick={(event) => {
           if (event.target === event.currentTarget) close();
         }}
-        className="text-body m-0 h-dvh max-h-none w-80 max-w-[88vw] bg-white shadow-xl backdrop:bg-black/50"
+        className={`text-body m-0 h-dvh max-h-none w-80 max-w-[88vw] bg-white shadow-xl backdrop:bg-black/50 ${filtersMotion}`}
       >
         <div className="min-h-full p-5">
           <div className="mb-6 flex items-center justify-between">

@@ -12,7 +12,8 @@ import { useBrands } from "@/shared/hooks/useBrands";
 import { ROUTES } from "@/shared/utils/routes";
 
 const SKELETON_COUNT = 18;
-const grid = "grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4 lg:grid-cols-6";
+const grid =
+  "grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4 lg:grid-cols-6 *:nth-[-n+2]:enter-up-3 md:*:nth-[-n+4]:enter-up-3 lg:*:nth-[-n+6]:enter-up-3";
 const card =
   "border-line block h-full rounded-2xl border bg-white p-3 text-center shadow-sm sm:p-5";
 const picture = "aspect-square w-full rounded-xl";
@@ -45,7 +46,7 @@ export default function BrandsScreen() {
         icon={<IconTagsFilled size={36} />}
       />
 
-      <div className="container py-10">
+      <div className="animate-enter container py-10">
         {brands.isPending && (
           <>
             <p role="status" className="sr-only">

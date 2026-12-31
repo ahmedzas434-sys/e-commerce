@@ -1,4 +1,5 @@
 import type { ReactNode, Ref } from "react";
+import { confirmMotion } from "@/shared/components/motion/timings";
 import Button from "./Button";
 
 type Props = {
@@ -31,7 +32,7 @@ export default function ConfirmDialog({
       onClick={(event) => {
         if (event.target === event.currentTarget) event.currentTarget.close();
       }}
-      className="text-body m-auto w-md max-w-[calc(100vw-2rem)] rounded-2xl bg-white shadow-2xl backdrop:bg-black/50"
+      className={`text-body m-auto w-md max-w-[calc(100vw-2rem)] rounded-2xl bg-white shadow-2xl backdrop:bg-black/50 ${confirmMotion}`}
     >
       {/* method="dialog": the browser closes the dialog after both buttons. */}
       <form method="dialog" className="p-6 text-center">
@@ -44,7 +45,15 @@ export default function ConfirmDialog({
           <Button type="submit" variant="outline">
             {cancelLabel}
           </Button>
-          <Button type="submit" variant="red" onClick={onConfirm}>
+          <Button
+            type="submit"
+            variant="red"
+            onClick={(event) => {
+              // While it fades out it is already closed, so the second click
+              // of a double click must not confirm again.
+              if (event.currentTarget.closest("dialog")?.open) onConfirm();
+            }}
+          >
             {confirmLabel}
           </Button>
         </div>

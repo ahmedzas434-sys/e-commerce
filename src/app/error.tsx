@@ -1,8 +1,8 @@
 "use client";
 
 import { IconHomeFilled, IconRefresh } from "@tabler/icons-react";
-import Link from "next/link";
 import { useTransition } from "react";
+import { PressLink } from "@/shared/components/motion/Press";
 import Button, { buttonStyles } from "@/shared/components/ui/Button";
 import StatusPage, { statusButton } from "@/shared/components/ui/StatusPage";
 import { ROUTES } from "@/shared/utils/routes";
@@ -28,13 +28,13 @@ export default function ErrorPage({ retry }: Props) {
         <IconRefresh size={22} aria-hidden />
         Try again
       </Button>
-      <Link
+      <PressLink
         href={ROUTES.home}
         className={`${buttonStyles("outline")} ${statusButton}`}
       >
         <IconHomeFilled size={22} aria-hidden />
         Go to Homepage
-      </Link>
+      </PressLink>
     </StatusPage>
   );
 }

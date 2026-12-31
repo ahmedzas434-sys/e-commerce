@@ -1,9 +1,13 @@
-import type { Metadata } from "next";
 import ResetPasswordScreen from "@/features/auth/restPassword/screen/ResetPasswordScreen";
+import { pageMetadata } from "@/shared/utils/pageMetadata";
+import { ROUTES } from "@/shared/utils/routes";
 
-export const metadata: Metadata = {
-  title: "Reset Password | FreshCart",
-};
+export const metadata = pageMetadata({
+  title: "Reset Password",
+  description: "Choose a new password for your FreshCart account.",
+  path: ROUTES.resetPassword,
+  isHidden: true,
+});
 
 export default function RestPasswordPage() {
   return <ResetPasswordScreen />;

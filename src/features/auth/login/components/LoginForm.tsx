@@ -12,6 +12,7 @@ import { useForm } from "react-hook-form";
 import { schema } from "../schema/loginSchema";
 import Link from "next/link";
 import { useState } from "react";
+import { PressButton } from "@/shared/components/motion/Press";
 import ButtonText from "@/shared/components/ui/ButtonText";
 import SocialAuthButtons from "@/shared/components/ui/SocialAuthButtons";
 import { ROUTES } from "@/shared/utils/routes";
@@ -132,7 +133,7 @@ export default function LoginForm({ returnTo }: Props) {
                 }}
                 type="button"
                 aria-label={isShow ? "Hide password" : "Show password"}
-                className="absolute top-1/2 right-4 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                className="absolute top-1/2 right-1.5 -translate-y-1/2 p-2.5 text-gray-400 hover:text-gray-600"
               >
                 {isShow ? (
                   <IconEyeOff size={20} />
@@ -168,16 +169,16 @@ export default function LoginForm({ returnTo }: Props) {
             </p>
           )}
 
-          <button
+          <PressButton
             type="submit"
             disabled={login.isPending}
             aria-busy={login.isPending}
-            className="bg-primary-600 hover:bg-primary-700 flex w-full justify-center rounded-xl px-4 py-3 text-lg font-semibold text-white shadow-lg transition-all duration-200 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50"
+            className="bg-primary-600 hover:bg-primary-700 flex w-full justify-center rounded-xl px-4 py-3 text-lg font-semibold text-white shadow-lg transition-[background-color,box-shadow] duration-200 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50"
           >
             <ButtonText isPending={login.isPending} pendingText="Signing in...">
               Sign In
             </ButtonText>
-          </button>
+          </PressButton>
         </form>
 
         {/* Footer */}

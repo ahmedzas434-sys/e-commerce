@@ -3,6 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { IconUserPlus } from "@tabler/icons-react";
 import Link from "next/link";
 import { useForm, useWatch } from "react-hook-form";
+import { PressButton } from "@/shared/components/motion/Press";
 import ButtonText from "@/shared/components/ui/ButtonText";
 import PasswordStrength from "@/shared/components/ui/PasswordStrength";
 import SocialAuthButtons from "@/shared/components/ui/SocialAuthButtons";
@@ -195,7 +196,7 @@ export default function SignupForm() {
             </p>
           )}
 
-          <button
+          <PressButton
             type="submit"
             disabled={signUp.isPending}
             aria-busy={signUp.isPending}
@@ -208,7 +209,7 @@ export default function SignupForm() {
               <IconUserPlus stroke={2} />
               Create My Account
             </ButtonText>
-          </button>
+          </PressButton>
         </form>
 
         <p className="my-4 border-t border-gray-300/30 pt-10 text-center">

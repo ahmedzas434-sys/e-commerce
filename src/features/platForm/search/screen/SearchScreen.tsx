@@ -35,7 +35,7 @@ export default function SearchScreen() {
         onSearch={(query) => updateFilters(() => ({ query }))}
       />
 
-      <div className="container gap-8 py-8 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:items-start">
+      <div className="animate-enter container gap-8 py-8 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:items-start">
         <aside
           aria-label="Filters"
           className="border-line hidden rounded-2xl border bg-white p-6 lg:block"

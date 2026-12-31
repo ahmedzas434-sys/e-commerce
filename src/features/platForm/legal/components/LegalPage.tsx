@@ -1,5 +1,5 @@
 import type { Icon } from "@tabler/icons-react";
-import Link from "next/link";
+import { PressLink } from "@/shared/components/motion/Press";
 import { buttonStyles } from "@/shared/components/ui/Button";
 import PageBanner from "@/shared/components/ui/PageBanner";
 import { ROUTES } from "@/shared/utils/routes";
@@ -84,12 +84,15 @@ export default function LegalPage({
             advice.
           </p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-            <Link href={ROUTES.home} className={buttonStyles()}>
+            <PressLink href={ROUTES.home} className={buttonStyles()}>
               Back to Home
-            </Link>
-            <Link href={otherPage.href} className={buttonStyles("outline")}>
+            </PressLink>
+            <PressLink
+              href={otherPage.href}
+              className={buttonStyles("outline")}
+            >
               {otherPage.label}
-            </Link>
+            </PressLink>
           </div>
         </div>
       </div>

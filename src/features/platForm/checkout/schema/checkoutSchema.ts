@@ -1,4 +1,4 @@
-import z from "zod";
+import * as z from "zod";
 import { addressSchema } from "@/shared/schemas/addressSchema";
 
 /** The fields of the "new address" form. */

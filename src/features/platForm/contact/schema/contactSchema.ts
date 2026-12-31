@@ -1,4 +1,4 @@
-import z from "zod";
+import * as z from "zod";
 import { signUpSchema } from "@/shared/schemas/auth";
 
 export const SUBJECTS = [

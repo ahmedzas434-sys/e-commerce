@@ -12,7 +12,8 @@ import { useCategories } from "@/shared/hooks/useCategories";
 import { ROUTES } from "@/shared/utils/routes";
 
 const SKELETON_COUNT = 10;
-const grid = "grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-5";
+const grid =
+  "grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-5 *:nth-[-n+2]:enter-up-3 md:*:nth-[-n+3]:enter-up-3 lg:*:nth-[-n+5]:enter-up-3";
 const card =
   "border-line block h-full rounded-2xl border bg-white p-3 text-center shadow-sm sm:p-6";
 const picture = "aspect-square w-full rounded-xl";
@@ -43,7 +44,7 @@ export default function CategoriesScreen() {
         icon={<IconStack2Filled size={36} />}
       />
 
-      <div className="container py-10">
+      <div className="animate-enter container py-10">
         {categories.isPending && (
           <>
             <p role="status" className="sr-only">

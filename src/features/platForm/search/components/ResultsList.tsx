@@ -8,8 +8,8 @@ import type { SearchFilters } from "../utils/searchFilters";
 // About one screen. A row of the list is lower than a row of the grid.
 const skeletonCounts = { grid: 12, list: 5 };
 const layouts = {
-  grid: "grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 xl:grid-cols-4",
-  list: "space-y-4",
+  grid: "grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 xl:grid-cols-4 *:nth-[-n+2]:enter-up-3 md:*:nth-[-n+3]:enter-up-3 xl:*:nth-[-n+4]:enter-up-3",
+  list: "space-y-4 *:first:enter-up-3",
 };
 
 type Props = {

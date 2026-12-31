@@ -19,5 +19,7 @@ export default async function ProductLayout({
     if (product === null) notFound();
   }
 
-  return children;
+  // loading.tsx and page.tsx both show inside this box, so the columns come in
+  // only once. The clip hides the few pixels that start outside the screen.
+  return <div className="animate-enter-slow overflow-x-clip">{children}</div>;
 }

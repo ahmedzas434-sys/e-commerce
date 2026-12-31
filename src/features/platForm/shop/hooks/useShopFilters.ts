@@ -1,29 +1,16 @@
 import { useSearchParams } from "next/navigation";
-import { ROUTES, type ShopFilters } from "@/shared/utils/routes";
+import { ROUTES } from "@/shared/utils/routes";
+import { readFilters } from "../utils/readFilters";
 import {
   DEFAULT_SORT,
   SORT_OPTIONS,
   type SortValue,
 } from "../utils/sortOptions";
 
-// An id of this API is 24 hexadecimal characters. It answers any other text
-// with a server error, so we ignore it.
-const ID_PATTERN = /^[0-9a-f]{24}$/i;
-
 /** The URL is the only place that holds the filters and the sorting. */
 export function useShopFilters() {
   const searchParams = useSearchParams();
-
-  function readId(name: string) {
-    const id = searchParams.get(name);
-    return id && ID_PATTERN.test(id) ? id : undefined;
-  }
-
-  const filters: ShopFilters = {
-    category: readId("category"),
-    subcategory: readId("subcategory"),
-    brand: readId("brand"),
-  };
+  const filters = readFilters((name) => searchParams.get(name));
   const sort =
     SORT_OPTIONS.find(({ value }) => value === searchParams.get("sort"))
       ?.value ?? DEFAULT_SORT;

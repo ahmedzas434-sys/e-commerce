@@ -2,6 +2,7 @@
 
 import { IconFolderFilled, IconFolderOpenFilled } from "@tabler/icons-react";
 import Link from "next/link";
+import { PressLink } from "@/shared/components/motion/Press";
 import { buttonStyles } from "@/shared/components/ui/Button";
 import EmptyState from "@/shared/components/ui/EmptyState";
 import ErrorState from "@/shared/components/ui/ErrorState";
@@ -12,7 +13,8 @@ import type { Category } from "@/shared/types/category";
 import { ROUTES } from "@/shared/utils/routes";
 
 const SKELETON_COUNT = 12;
-const grid = "grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4";
+const grid =
+  "grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4 *:nth-[-n+2]:enter-up-3 md:*:nth-[-n+3]:enter-up-3 lg:*:nth-[-n+4]:enter-up-3";
 const section = "mt-6";
 const header = "mb-6 flex flex-wrap items-center justify-between gap-4";
 const heading = "text-navy text-lg font-bold";
@@ -96,9 +98,9 @@ export default function SubcategoryList({ category }: Props) {
           {count} {count === 1 ? "Subcategory" : "Subcategories"} in{" "}
           {category.name}
         </h2>
-        <Link href={productsLink.href} className={buttonStyles()}>
+        <PressLink href={productsLink.href} className={buttonStyles()}>
           {productsLink.label}
-        </Link>
+        </PressLink>
       </div>
 
       {subcategories.isPending && <SubcategoryCardsSkeleton />}

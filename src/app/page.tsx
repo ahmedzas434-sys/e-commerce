@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
 import HomeScreen from "@/features/platForm/home/screen/HomeScreen";
 
-export const metadata: Metadata = {
-  title: "FreshCart | Online Shopping",
-};
+import ServerData from "@/shared/components/ServerData";
+import { getHomeLists } from "@/shared/services/serverLists";
 
-export default function HomePage() {
-  return <HomeScreen />;
+// Its title, description and link preview are the defaults of layout.tsx.
+export default async function HomePage() {
+  return (
+    <ServerData lists={await getHomeLists()}>
+      <HomeScreen />
+    </ServerData>
+  );
 }

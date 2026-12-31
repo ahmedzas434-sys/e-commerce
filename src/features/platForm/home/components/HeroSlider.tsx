@@ -118,14 +118,14 @@ export default function HeroSlider() {
 
       <div className="absolute bottom-1 left-1/2 flex -translate-x-1/2">
         {slides.map(({ title }, index) => (
-          // The padding makes the small dot easier to tap.
+          // The dot is small, but the button around it is 24px wide or more.
           <button
             key={title}
             type="button"
             aria-label={`Go to slide ${index + 1}`}
             aria-current={index === current}
             onClick={() => goTo(index)}
-            className="px-1 py-3 focus-visible:outline-white"
+            className="px-1.5 py-3 focus-visible:outline-white"
           >
             <span
               className={`block h-3 rounded-full transition-all ${index === current ? "w-8 bg-white" : "w-3 bg-white/50"}`}

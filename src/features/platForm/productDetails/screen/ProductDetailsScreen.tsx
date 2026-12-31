@@ -11,7 +11,10 @@ import RelatedProducts from "../components/RelatedProducts";
 /** The boxes of the page. ProductSkeleton uses them too. */
 export const productPage = {
   main: "container pt-4 pb-16",
-  columns: "mt-10 grid items-start gap-8 lg:grid-cols-[19.25rem_minmax(0,1fr)]",
+  // Each column comes in from its own side. On small screens they are below
+  // each other, so there they come from below.
+  columns:
+    "mt-10 grid items-start gap-8 lg:grid-cols-[19.25rem_minmax(0,1fr)] max-lg:*:enter-up-6 lg:*:first:enter-from-left-6 lg:*:last:enter-from-right-6",
 };
 
 type Props = {

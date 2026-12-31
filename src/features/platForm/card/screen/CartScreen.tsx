@@ -1,5 +1,6 @@
 "use client";
 
+import { FadeToEmpty } from "@/shared/components/motion/Removable";
 import ErrorState from "@/shared/components/ui/ErrorState";
 import { useCart } from "@/shared/hooks/useCart";
 import { useAppSelector } from "@/shared/store/hooks";
@@ -13,15 +14,7 @@ export default function CartScreen() {
   // useCart does not run for visitors, so this comes before its states.
   if (!isSignedIn) return <EmptyCart isSignedIn={false} />;
 
-  if (cart.data) {
-    return cart.data.data.products.length > 0 ? (
-      <CartContent cart={cart.data} />
-    ) : (
-      <EmptyCart isSignedIn />
-    );
-  }
-
-  if (cart.isError) {
+  if (cart.isError && !cart.data) {
     return (
       <main className="container">
         <h1 className="sr-only">Shopping Cart</h1>
@@ -34,6 +27,14 @@ export default function CartScreen() {
     );
   }
 
-  // Without a cart it shows gray blocks.
-  return <CartContent />;
+  return (
+    <FadeToEmpty
+      isEmpty={cart.data?.data.products.length === 0}
+      isLoading={cart.isPending}
+      empty={<EmptyCart isSignedIn />}
+    >
+      {/* Without a cart it shows gray blocks. */}
+      <CartContent cart={cart.data} />
+    </FadeToEmpty>
+  );
 }

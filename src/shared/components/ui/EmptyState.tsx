@@ -1,6 +1,6 @@
 import { IconArrowRight } from "@tabler/icons-react";
-import Link from "next/link";
 import type { ReactNode } from "react";
+import { PressLink } from "@/shared/components/motion/Press";
 import { buttonStyles } from "./Button";
 
 const looks = {
@@ -73,21 +73,21 @@ export default function EmptyState({
       <Title className={`text-navy font-bold ${styles.title}`}>{title}</Title>
       <p className={`text-muted whitespace-pre-line ${styles.text}`}>{text}</p>
       {action && (
-        <Link
+        <PressLink
           href={action.href}
           className={`${buttonStyles()} ${styles.action}`}
         >
           {action.label}
           {isFullPage && <IconArrowRight size={18} aria-hidden />}
-        </Link>
+        </PressLink>
       )}
       {secondAction && (
-        <Link
+        <PressLink
           href={secondAction.href}
           className={`${buttonStyles("outline")} ${styles.secondAction}`}
         >
           {secondAction.label}
-        </Link>
+        </PressLink>
       )}
       {children && <div className={styles.action}>{children}</div>}
     </div>

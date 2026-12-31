@@ -1,7 +1,7 @@
 import "server-only";
 
 import { cookies } from "next/headers";
-import z from "zod";
+import * as z from "zod";
 import { userSchema, type User } from "@/shared/schemas/userSchema";
 
 const TOKEN_COOKIE = "token";

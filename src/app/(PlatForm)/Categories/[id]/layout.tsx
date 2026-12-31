@@ -14,5 +14,7 @@ export default async function CategoryLayout({
     if (category === null) notFound();
   }
 
-  return children;
+  // loading.tsx and page.tsx both show inside this box, so the first row comes
+  // in only once.
+  return <div className="animate-enter">{children}</div>;
 }

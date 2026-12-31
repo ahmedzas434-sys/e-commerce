@@ -1,4 +1,4 @@
-import z from "zod";
+import * as z from "zod";
 
 /** What we remember about the signed-in user. Never the token. */
 export const userSchema = z.object({

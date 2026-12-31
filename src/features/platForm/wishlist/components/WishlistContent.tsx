@@ -1,5 +1,9 @@
 import { IconHeartFilled } from "@tabler/icons-react";
 import Link from "next/link";
+import {
+  RemovableCard,
+  RemovableGrid,
+} from "@/shared/components/motion/Removable";
 import ProductCard from "@/shared/components/ui/ProductCard";
 import ProductCardSkeleton from "@/shared/components/ui/ProductCardSkeleton";
 import { SkeletonText } from "@/shared/components/ui/Skeleton";
@@ -7,6 +11,10 @@ import type { Product } from "@/shared/types/product";
 import { ROUTES } from "@/shared/utils/routes";
 
 const SKELETON_COUNT = 10;
+const grid =
+  "grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-5 *:nth-[-n+2]:enter-up-3 md:*:nth-[-n+3]:enter-up-3 lg:*:nth-[-n+5]:enter-up-3";
+// The grid makes the card as tall as the others in its row.
+const cell = "grid min-w-0 grid-cols-1";
 
 type Props = {
   /** Undefined while loading. Then its places are gray. */
@@ -15,7 +23,7 @@ type Props = {
 
 export default function WishlistContent({ products }: Props) {
   return (
-    <main className="bg-page min-h-screen">
+    <main className="bg-page animate-enter min-h-screen">
       <div className="border-b border-gray-100 bg-white">
         <div className="container py-8">
           <nav aria-label="Breadcrumb" className="text-muted text-sm">
@@ -54,14 +62,24 @@ export default function WishlistContent({ products }: Props) {
       </div>
 
       {/* The heart of a card removes it from here, like on every page. */}
-      <div className="container grid grid-cols-2 gap-3 py-8 sm:gap-6 md:grid-cols-3 lg:grid-cols-5">
-        {products
-          ? products.map((product) => (
-              <ProductCard key={product._id} product={product} />
-            ))
-          : Array.from({ length: SKELETON_COUNT }, (_, index) => (
-              <ProductCardSkeleton key={index} />
+      <div className="container py-8">
+        {products ? (
+          <RemovableGrid className={grid}>
+            {products.map((product) => (
+              <RemovableCard key={product._id} className={cell}>
+                <ProductCard product={product} />
+              </RemovableCard>
             ))}
+          </RemovableGrid>
+        ) : (
+          <ul className={grid}>
+            {Array.from({ length: SKELETON_COUNT }, (_, index) => (
+              <li key={index} className={cell}>
+                <ProductCardSkeleton />
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </main>
   );

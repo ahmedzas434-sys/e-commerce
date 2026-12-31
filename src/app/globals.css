@@ -27,6 +27,29 @@
   --color-page: #fcfcfc;
   --color-star: #facc15;
   --color-sale: #fb2c36;
+
+  /* The entrance of a page. See "enter" below. */
+  --animate-enter: enter 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-enter-slow: enter 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/*
+ * The entrance of a page. A box that stays on the page (animate-enter) counts
+ * once from 0 to 1. The parts inside it (enter-up-3) read that number for their
+ * place and fade. So when real data replaces a skeleton nothing starts again:
+ * the new cards read the same number, which is already 1.
+ * It is CSS, so it starts with the first picture, before the JavaScript.
+ */
+@property --entered {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@keyframes enter {
+  from {
+    --entered: 0;
+  }
 }
 
 /* "inline" because next/font sets --font-exo on <html>, not in the theme. */
@@ -66,4 +89,29 @@
 
 @utility container {
   @apply mx-auto max-w-7xl! px-4;
+}
+
+/* The numbers are those of Tailwind: 3 is 12px, 6 is 24px. */
+@utility enter-up-* {
+  opacity: var(--entered);
+  translate: 0 calc((1 - var(--entered)) * --spacing(--value(integer)));
+  @media (prefers-reduced-motion: reduce) {
+    translate: none;
+  }
+}
+
+@utility enter-from-left-* {
+  opacity: var(--entered);
+  translate: calc((var(--entered) - 1) * --spacing(--value(integer))) 0;
+  @media (prefers-reduced-motion: reduce) {
+    translate: none;
+  }
+}
+
+@utility enter-from-right-* {
+  opacity: var(--entered);
+  translate: calc((1 - var(--entered)) * --spacing(--value(integer))) 0;
+  @media (prefers-reduced-motion: reduce) {
+    translate: none;
+  }
 }

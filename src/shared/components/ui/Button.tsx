@@ -1,4 +1,5 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
+import { PressButton } from "@/shared/components/motion/Press";
 import ButtonText from "./ButtonText";
 
 const variants = {
@@ -16,7 +17,8 @@ export function buttonStyles(variant: Variant = "green") {
   return `inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${variants[variant]}`;
 }
 
-type Props = ComponentProps<"button"> & {
+type Props = Omit<ComponentProps<typeof PressButton>, "children"> & {
+  children?: ReactNode;
   variant?: Variant;
   isLoading?: boolean;
   /** The text while isLoading is true. */
@@ -34,7 +36,7 @@ export default function Button({
   ...props
 }: Props) {
   return (
-    <button
+    <PressButton
       type={type}
       disabled={disabled || isLoading}
       aria-busy={isLoading}
@@ -44,6 +46,6 @@ export default function Button({
       <ButtonText isPending={isLoading} pendingText={loadingText}>
         {children}
       </ButtonText>
-    </button>
+    </PressButton>
   );
 }

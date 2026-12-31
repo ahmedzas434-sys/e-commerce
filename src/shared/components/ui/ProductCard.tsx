@@ -45,9 +45,15 @@ type Props = {
   product: Product;
   /** "list" puts the image on the left and the details on the right. */
   view?: "grid" | "list";
+  /** Loads the picture at once, for cards that are on the screen first. */
+  isPictureUrgent?: boolean;
 };
 
-export default function ProductCard({ product, view = "grid" }: Props) {
+export default function ProductCard({
+  product,
+  view = "grid",
+  isPictureUrgent = false,
+}: Props) {
   const layout = productCard[view];
   const { title, category, imageCover, ratingsAverage, ratingsQuantity } =
     product;
@@ -73,6 +79,7 @@ export default function ProductCard({ product, view = "grid" }: Props) {
             src={imageCover}
             alt=""
             fill
+            loading={isPictureUrgent ? "eager" : "lazy"}
             sizes="(min-width: 1280px) 240px, (min-width: 768px) 33vw, 50vw"
             className="object-contain"
           />

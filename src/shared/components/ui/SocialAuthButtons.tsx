@@ -5,6 +5,7 @@ import {
   IconBrandGoogleFilled,
 } from "@tabler/icons-react";
 import { toast } from "sonner";
+import { PressButton } from "@/shared/components/motion/Press";
 
 const networks = [
   { name: "Google", Icon: IconBrandGoogleFilled, color: "text-red-500" },
@@ -39,7 +40,7 @@ export default function SocialAuthButtons({ variant }: Props) {
     <>
       <div className={styles.list}>
         {networks.map(({ name, Icon, color }) => (
-          <button
+          <PressButton
             key={name}
             type="button"
             onClick={() => toast.info(`${name}: coming soon`)}
@@ -48,7 +49,7 @@ export default function SocialAuthButtons({ variant }: Props) {
             <Icon size={20} className={color} />
             {styles.prefix}
             {name}
-          </button>
+          </PressButton>
         ))}
       </div>
       <div className={`my-6 flex items-center gap-4 ${styles.divider}`}>

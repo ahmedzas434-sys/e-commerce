@@ -1,6 +1,7 @@
 import { IconTrashFilled } from "@tabler/icons-react";
 import Image from "next/image";
 import Link from "next/link";
+import { PressButton } from "@/shared/components/motion/Press";
 import { useRemoveCartItem } from "@/shared/hooks/useRemoveCartItem";
 import { useUpdateCartItem } from "@/shared/hooks/useUpdateCartItem";
 import type { CartItem } from "@/shared/types/cart";
@@ -42,7 +43,7 @@ export default function CartRow({ item, isSaving }: Props) {
   const productUrl = ROUTES.product(productId);
 
   return (
-    <li
+    <div
       aria-busy={isThisRowSaving}
       className={`${cartRow.card} ${isThisRowSaving ? "motion-safe:animate-pulse" : ""}`}
     >
@@ -105,7 +106,7 @@ export default function CartRow({ item, isSaving }: Props) {
               </span>
               {formatPrice(price * count)}
             </p>
-            <button
+            <PressButton
               type="button"
               aria-label={`Remove ${title} from cart`}
               disabled={isSaving}
@@ -113,10 +114,10 @@ export default function CartRow({ item, isSaving }: Props) {
               className={`flex items-center justify-center border border-red-200 bg-red-50 text-red-500 transition-colors hover:bg-red-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 ${cartRow.removeButton}`}
             >
               <IconTrashFilled size={18} />
-            </button>
+            </PressButton>
           </div>
         </div>
       </div>
-    </li>
+    </div>
   );
 }

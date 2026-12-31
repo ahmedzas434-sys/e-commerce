@@ -1,6 +1,8 @@
 import { useIsMutating } from "@tanstack/react-query";
 import { IconShoppingCartFilled } from "@tabler/icons-react";
+import { AnimatePresence } from "motion/react";
 import Link from "next/link";
+import { RemovableRow } from "@/shared/components/motion/Removable";
 import { SkeletonText } from "@/shared/components/ui/Skeleton";
 import type { CartResponse } from "@/shared/types/cart";
 import { getCartCount } from "@/shared/utils/getCartCount";
@@ -12,6 +14,8 @@ import ClearCartButton from "./ClearCartButton";
 import OrderSummary from "./OrderSummary";
 
 const SKELETON_COUNT = 3;
+// The space under a row belongs to the row, so it closes together with it.
+const row = "pb-4";
 
 type Props = {
   /** Undefined while loading. Then its places are gray. */
@@ -24,7 +28,7 @@ export default function CartContent({ cart }: Props) {
   const count = cart && getCartCount(cart);
 
   return (
-    <main className="bg-soft py-8">
+    <main className="bg-soft animate-enter py-8">
       <div className="container">
         <nav aria-label="Breadcrumb" className="text-muted text-sm">
           <ol className="flex gap-2">
@@ -65,14 +69,22 @@ export default function CartContent({ cart }: Props) {
 
         <div className="mt-8 grid items-start gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2">
-            <ul className="space-y-4">
-              {cart
-                ? cart.data.products.map((item) => (
-                    <CartRow key={item._id} item={item} isSaving={isSaving} />
-                  ))
-                : Array.from({ length: SKELETON_COUNT }, (_, index) => (
-                    <CartRowSkeleton key={index} />
+            <ul className="*:first:enter-up-3 -mb-4">
+              {cart ? (
+                <AnimatePresence initial={false}>
+                  {cart.data.products.map((item) => (
+                    <RemovableRow key={item._id} className={row}>
+                      <CartRow item={item} isSaving={isSaving} />
+                    </RemovableRow>
                   ))}
+                </AnimatePresence>
+              ) : (
+                Array.from({ length: SKELETON_COUNT }, (_, index) => (
+                  <li key={index} className={row}>
+                    <CartRowSkeleton />
+                  </li>
+                ))
+              )}
             </ul>
             <div className="border-line mt-6 flex justify-end border-t pt-6">
               <ClearCartButton isDisabled={isSaving || !cart} />

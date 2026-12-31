@@ -16,7 +16,9 @@ export default function PasswordInput(props: ComponentProps<typeof Input>) {
           type="button"
           aria-label={`${isShown ? "Hide" : "Show"} ${props.label.toLowerCase()}`}
           onClick={() => setIsShown(!isShown)}
-          className="text-gray-400 transition-colors hover:text-gray-600"
+          // The padding makes it easier to tap, and the margin takes the same
+          // space back, so nothing moves.
+          className="-m-2.5 p-2.5 text-gray-400 transition-colors hover:text-gray-600"
         >
           <Icon size={20} />
         </button>

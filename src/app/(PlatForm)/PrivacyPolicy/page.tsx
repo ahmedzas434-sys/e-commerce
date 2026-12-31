@@ -1,12 +1,15 @@
 import { IconShieldHalfFilled } from "@tabler/icons-react";
-import type { Metadata } from "next";
 import LegalPage from "@/features/platForm/legal/components/LegalPage";
 import { privacyArticles } from "@/features/platForm/legal/content/privacyArticles";
+import { pageMetadata } from "@/shared/utils/pageMetadata";
 import { ROUTES } from "@/shared/utils/routes";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | FreshCart",
-};
+export const metadata = pageMetadata({
+  title: "Privacy Policy",
+  description:
+    "Which information the FreshCart demo store uses, where it goes and what you can do about it.",
+  path: ROUTES.privacyPolicy,
+});
 
 export default function PrivacyPolicyPage() {
   return (

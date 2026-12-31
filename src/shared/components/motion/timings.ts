@@ -1,6 +1,7 @@
 import { stagger, type Variants } from "motion/react";
 
-// Every timing and distance of the site's animations. Seconds and pixels.
+// The timings and distances of the site's animations. Seconds and pixels.
+// Only the entrance of a page (animate-enter) is in globals.css.
 
 /** Starts fast and lands softly. It never goes too far, so nothing bounces. */
 const softEase = [0.22, 1, 0.36, 1] as const;
@@ -53,9 +54,28 @@ export const panel = {
   transition: { duration: 0.2, ease: softEase },
 };
 
+/** Removed from the cart or the wishlist. */
+export const fadeOut = { opacity: 0, transition: { duration: 0.2 } };
+export const closeRow = {
+  opacity: 0,
+  height: 0,
+  paddingBottom: 0,
+  transition: openClose,
+};
+export const slide = { duration: 0.3, ease: softEase };
+
+/** The same as below for a confirm box, 0.2s: it fades and grows a little. */
+export const confirmMotion =
+  "scale-95 opacity-0 transition-[opacity,scale,display,overlay] transition-discrete duration-200 ease-out open:scale-100 open:opacity-100 starting:open:scale-95 starting:open:opacity-0 backdrop:opacity-0 backdrop:transition-[opacity,display,overlay] backdrop:transition-discrete backdrop:duration-200 open:backdrop:opacity-100 starting:open:backdrop:opacity-0 motion-reduce:scale-100 motion-reduce:starting:open:scale-100";
+
 /**
- * The mobile menu is a native <dialog>, and only the browser can keep a closing
- * one on the screen. So CSS moves it, 0.3s, together with its overlay.
+ * The mobile menu and the Search filters are native <dialog>s, and only the
+ * browser can keep a closing one on the screen. So CSS moves them, 0.3s,
+ * together with their overlay.
  */
-export const mobileMenuMotion =
-  "translate-x-full transition-[translate,display,overlay] transition-discrete duration-300 ease-out open:translate-x-0 starting:open:translate-x-full backdrop:opacity-0 backdrop:transition-[opacity,display,overlay] backdrop:transition-discrete backdrop:duration-300 open:backdrop:opacity-100 starting:open:backdrop:opacity-0 motion-reduce:transition-none motion-reduce:backdrop:transition-none";
+const sidePanelMotion =
+  "transition-[translate,display,overlay] transition-discrete duration-300 ease-out open:translate-x-0 backdrop:opacity-0 backdrop:transition-[opacity,display,overlay] backdrop:transition-discrete backdrop:duration-300 open:backdrop:opacity-100 starting:open:backdrop:opacity-0 motion-reduce:transition-none motion-reduce:backdrop:transition-none";
+/** From the right side of the screen. */
+export const mobileMenuMotion = `translate-x-full starting:open:translate-x-full ${sidePanelMotion}`;
+/** From the left side. */
+export const filtersMotion = `-translate-x-full starting:open:-translate-x-full ${sidePanelMotion}`;

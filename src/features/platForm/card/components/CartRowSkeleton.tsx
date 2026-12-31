@@ -4,7 +4,7 @@ import { cartRow } from "./CartRow";
 /** The boxes come from CartRow, so both always have the same size. */
 export default function CartRowSkeleton() {
   return (
-    <li className={cartRow.card}>
+    <div className={cartRow.card}>
       <Skeleton className={cartRow.picture} />
       <div className={cartRow.details}>
         <SkeletonText className={`w-3/4 ${cartRow.title}`} />
@@ -23,6 +23,6 @@ export default function CartRowSkeleton() {
           </div>
         </div>
       </div>
-    </li>
+    </div>
   );
 }

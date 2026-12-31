@@ -1,4 +1,4 @@
-import z from "zod";
+import * as z from "zod";
 import { signUpSchema } from "@/shared/schemas/auth";
 
 /** The same email rules as Sign Up. */

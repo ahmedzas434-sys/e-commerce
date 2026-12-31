@@ -6,6 +6,7 @@ import {
   IconTrashFilled,
 } from "@tabler/icons-react";
 import { useRef } from "react";
+import { PressButton } from "@/shared/components/motion/Press";
 import ConfirmDialog from "@/shared/components/ui/ConfirmDialog";
 import type { Address } from "@/shared/types/address";
 import { useDeleteAddress } from "../hooks/useAddressMutation";
@@ -62,7 +63,7 @@ export default function AddressCard({ address, onEdit }: Props) {
       </div>
 
       <div className={addressCard.buttons}>
-        <button
+        <PressButton
           type="button"
           aria-haspopup="dialog"
           aria-label={`Edit the address ${label}`}
@@ -71,8 +72,8 @@ export default function AddressCard({ address, onEdit }: Props) {
           className={`${grayButton} hover:bg-primary-50 hover:text-primary-600`}
         >
           <IconPencilFilled size={18} />
-        </button>
-        <button
+        </PressButton>
+        <PressButton
           type="button"
           aria-haspopup="dialog"
           aria-label={`Delete the address ${label}`}
@@ -82,7 +83,7 @@ export default function AddressCard({ address, onEdit }: Props) {
           className={`${grayButton} hover:bg-red-50 hover:text-red-600`}
         >
           <IconTrashFilled size={18} />
-        </button>
+        </PressButton>
       </div>
 
       <ConfirmDialog

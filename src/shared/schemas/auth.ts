@@ -1,4 +1,4 @@
-import z from "zod";
+import * as z from "zod";
 
 /** Used by passwordSchema and by the strength bar, so they always agree. */
 export const PASSWORD_RULES = {

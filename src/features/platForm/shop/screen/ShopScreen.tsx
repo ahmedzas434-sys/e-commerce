@@ -17,7 +17,10 @@ import { useShopFilters } from "../hooks/useShopFilters";
 import { SORT_OPTIONS } from "../utils/sortOptions";
 
 const SKELETON_COUNT = 10;
-const grid = "grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-5";
+// The first row on a computer.
+const FIRST_PICTURES = 5;
+const grid =
+  "grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-5 *:nth-[-n+2]:enter-up-3 md:*:nth-[-n+3]:enter-up-3 lg:*:nth-[-n+5]:enter-up-3";
 
 export default function ShopScreen() {
   const { filters, sort, setSort } = useShopFilters();
@@ -54,7 +57,7 @@ export default function ShopScreen() {
         }
       />
 
-      <div className="container py-8">
+      <div className="animate-enter container py-8">
         <FilterChips
           filters={filters}
           names={names}
@@ -81,6 +84,9 @@ export default function ShopScreen() {
             />
           </div>
         )}
+
+        {/* The names of the products are h3, so they need an h2 above them. */}
+        <h2 className="sr-only">Products</h2>
 
         {products.isPending && (
           <div className={grid}>
@@ -109,8 +115,12 @@ export default function ShopScreen() {
 
         {visible && visible.length > 0 && (
           <div className={grid}>
-            {visible.map((product) => (
-              <ProductCard key={product._id} product={product} />
+            {visible.map((product, index) => (
+              <ProductCard
+                key={product._id}
+                product={product}
+                isPictureUrgent={index < FIRST_PICTURES}
+              />
             ))}
           </div>
         )}
