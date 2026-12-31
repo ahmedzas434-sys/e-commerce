@@ -5,6 +5,9 @@ import PageBanner from "@/shared/components/ui/PageBanner";
 import { ROUTES } from "@/shared/utils/routes";
 import ArticleCard, { type Article } from "./ArticleCard";
 
+/** Change it when the text of Terms or Privacy Policy changes. */
+const LAST_UPDATED = "December 2026";
+
 const noticeColors = {
   amber: {
     box: "border-amber-200 from-amber-50 to-orange-50 text-amber-800",
@@ -37,17 +40,13 @@ export default function LegalPage({
   otherPage,
 }: Props) {
   const colors = noticeColors[notice.color];
-  const month = new Date().toLocaleDateString("en-US", {
-    month: "long",
-    year: "numeric",
-  });
 
   return (
     <main className="bg-page">
       <PageBanner
         size="large"
         title={title}
-        subtitle={`Last updated: ${month}`}
+        subtitle={`Last updated: ${LAST_UPDATED}`}
         icon={<PageIcon className="size-9 sm:size-10" />}
       />
 

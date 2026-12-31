@@ -23,7 +23,7 @@ export default function ContactInfo() {
       </ContactCard>
 
       <ContactCard icon={<IconMailFilled size={20} />} title="Email">
-        <p>We&apos;ll respond within 24 hours</p>
+        <p>A sample address for this demo store</p>
         <a href={STORE.emailLink} className={link}>
           {STORE.email}
         </a>

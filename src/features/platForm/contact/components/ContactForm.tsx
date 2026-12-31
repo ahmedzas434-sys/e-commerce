@@ -51,7 +51,7 @@ export default function ContactForm() {
             Send us a Message
           </h2>
           <p className="text-muted text-sm">
-            Fill out the form and we&apos;ll get back to you
+            This is a demo form. Your message is not sent.
           </p>
         </div>
       </div>
