@@ -12,6 +12,9 @@
 
 # testing
 /coverage
+/.next-e2e/
+/playwright-report/
+/test-results/
 
 # next.js
 /.next/
@@ -40,3 +43,17 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# only on my computer: docs, tests, and files for AI tools
+/docs/
+/tests/
+/vitest.config.*
+/playwright.config.*
+/tsconfig.e2e.json
+AGENTS.md
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+/prompts/
+/*prompt*.md
+/*prompt*.txt

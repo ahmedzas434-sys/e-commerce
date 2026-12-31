@@ -19,6 +19,9 @@ export default function ChangePasswordForm() {
 
   return (
     <form
+      // Before the scripts arrive the browser sends the form itself. With
+      // "post" it does not write the fields in the address.
+      method="post"
       className="space-y-5 [&_label]:font-medium"
       noValidate
       onSubmit={handleSubmit((values) => changePassword.mutate(values))}

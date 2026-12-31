@@ -72,6 +72,9 @@ export default function Newsletter() {
             </ul>
 
             <form
+              // Before the scripts arrive the browser sends the form itself. With
+              // "post" it does not write the fields in the address.
+              method="post"
               // Our Zod messages, not the pop-ups of the browser.
               noValidate
               onSubmit={handleSubmit(() =>

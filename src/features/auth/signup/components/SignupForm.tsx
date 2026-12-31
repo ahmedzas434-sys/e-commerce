@@ -45,6 +45,9 @@ export default function SignupForm() {
         <SocialAuthButtons variant="signUp" />
 
         <form
+          // Before the scripts arrive the browser sends the form itself. With
+          // "post" it does not write the fields in the address.
+          method="post"
           className="space-y-7"
           // Our Zod messages, not the pop-ups of the browser.
           noValidate

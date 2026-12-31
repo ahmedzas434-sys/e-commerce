@@ -57,12 +57,13 @@ export default function ProductInfo({ product }: Props) {
       <div className={productInfo.price}>
         <p className="text-navy text-3xl font-bold">{formatPrice(current)}</p>
         {old !== null && (
-          <>
-            <del className="text-muted text-lg">{formatPrice(old)}</del>
-            <p className="bg-sale rounded-full px-3 py-1 text-sm font-medium text-white">
-              Save {percentOff}%
-            </p>
-          </>
+          <del className="text-muted text-lg">{formatPrice(old)}</del>
+        )}
+        {/* Below 0.5% it rounds to 0, and "Save 0%" says nothing. */}
+        {percentOff > 0 && (
+          <p className="bg-sale rounded-full px-3 py-1 text-sm font-medium text-white">
+            Save {percentOff}%
+          </p>
         )}
       </div>
 

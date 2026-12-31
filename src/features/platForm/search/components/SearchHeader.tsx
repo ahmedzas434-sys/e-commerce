@@ -45,6 +45,8 @@ export default function SearchHeader({ query, status, onSearch }: Props) {
             />
             <input
               type="search"
+              // For a search before the scripts arrive: /Search?q=...
+              name="q"
               aria-label="Search for a product"
               placeholder="Search for products..."
               value={draft}

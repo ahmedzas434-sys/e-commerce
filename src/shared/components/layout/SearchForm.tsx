@@ -26,7 +26,12 @@ export default function SearchForm({ placeholder, shape, onSearch }: Props) {
 
   return (
     <search>
-      <form onSubmit={handleSubmit} className="relative">
+      {/* The action is for a search before the scripts arrive. */}
+      <form
+        action={ROUTES.search("")}
+        onSubmit={handleSubmit}
+        className="relative"
+      >
         <input
           type="search"
           name="q"

@@ -86,7 +86,8 @@ export default function ProductCard({
         </HoverPicture>
       </Link>
 
-      {old !== null && (
+      {/* Below 0.5% it rounds to 0, and "-0%" says nothing. */}
+      {percentOff > 0 && (
         <span className="bg-sale absolute top-3 left-3 rounded px-2 py-1 text-xs font-medium text-white">
           -{percentOff}%
         </span>

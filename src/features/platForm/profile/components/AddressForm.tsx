@@ -43,6 +43,9 @@ export default function AddressForm({ address, onClose }: Props) {
 
   return (
     <form
+      // Before the scripts arrive the browser sends the form itself. With
+      // "post" it does not write the fields in the address.
+      method="post"
       className="space-y-5 [&_label]:font-medium"
       // Our Zod messages, not the pop-ups of the browser.
       noValidate
