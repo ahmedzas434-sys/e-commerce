@@ -13,6 +13,16 @@ import OrderImage from "./OrderImage";
 
 const MAX_IMAGES = 4;
 
+/** The boxes of a closed card. OrderCardSkeleton uses them too. */
+export const orderCard = {
+  card: "rounded-2xl border border-gray-100 bg-white shadow-sm",
+  content: "p-4 sm:p-6",
+  top: "flex items-start justify-between gap-3",
+  badges: "mt-4 flex flex-wrap items-center gap-2 text-sm",
+  bottom: "mt-4 flex flex-wrap items-end justify-between gap-4",
+  images: "flex items-center gap-2",
+};
+
 /** formatDate("2026-12-30T23:44:38.363Z") gives "31 Dec 2026, 1:44 am". */
 function formatDate(date: string) {
   return new Date(date).toLocaleString("en-GB", {
@@ -35,9 +45,11 @@ export default function OrderCard({ order }: Props) {
   const hiddenImages = cartItems.length - MAX_IMAGES;
 
   return (
-    <details className="group rounded-2xl border border-gray-100 bg-white shadow-sm">
-      <summary className="hover:bg-soft block cursor-pointer list-none rounded-2xl p-4 transition-colors sm:p-6 [&::-webkit-details-marker]:hidden">
-        <div className="flex items-start justify-between gap-3">
+    <details className={`group ${orderCard.card}`}>
+      <summary
+        className={`hover:bg-soft block cursor-pointer list-none rounded-2xl transition-colors [&::-webkit-details-marker]:hidden ${orderCard.content}`}
+      >
+        <div className={orderCard.top}>
           <div>
             <h2 className="text-navy text-lg font-bold">Order #{order.id}</h2>
             <p className="text-muted text-sm">
@@ -53,7 +65,7 @@ export default function OrderCard({ order }: Props) {
           />
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+        <div className={orderCard.badges}>
           <p className="mr-2 flex items-center gap-2">
             {isCard ? <IconCreditCard size={18} /> : <IconCash size={18} />}
             {isCard ? "Card" : "Cash on Delivery"}
@@ -65,8 +77,8 @@ export default function OrderCard({ order }: Props) {
           />
         </div>
 
-        <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
-          <div className="flex items-center gap-2">
+        <div className={orderCard.bottom}>
+          <div className={orderCard.images}>
             {cartItems.slice(0, MAX_IMAGES).map(({ _id, product }) => (
               <OrderImage key={_id} src={product?.imageCover} />
             ))}

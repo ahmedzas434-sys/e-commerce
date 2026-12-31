@@ -18,7 +18,8 @@ export default function SearchScreen() {
   const results = products.data && searchProducts(products.data, filters);
 
   const count = `${results?.length} ${results?.length === 1 ? "product" : "products"}`;
-  let status = "Searching products...";
+  // No status yet means a gray line.
+  let status: string | undefined;
   if (results) status = `We found ${count} for you`;
   else if (products.isError) status = "The search did not work.";
 

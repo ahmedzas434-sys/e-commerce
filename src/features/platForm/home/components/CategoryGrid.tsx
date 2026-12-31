@@ -9,12 +9,24 @@ import { RevealItem, RevealList } from "@/shared/components/motion/RevealList";
 import EmptyState from "@/shared/components/ui/EmptyState";
 import ErrorState from "@/shared/components/ui/ErrorState";
 import SectionHeading from "@/shared/components/ui/SectionHeading";
-import Skeleton from "@/shared/components/ui/Skeleton";
+import Skeleton, { SkeletonText } from "@/shared/components/ui/Skeleton";
 import { useCategories } from "@/shared/hooks/useCategories";
 import { ROUTES } from "@/shared/utils/routes";
 
 const grid = "grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6";
+const card = "block h-full rounded-lg bg-white p-4 text-center shadow-sm";
+const picture = "mx-auto mb-3 block size-20";
 const SKELETON_COUNT = 10;
+
+/** One gray card. It has the same boxes as a real one. */
+function CategorySkeleton() {
+  return (
+    <div className={card}>
+      <Skeleton className={`rounded-full ${picture}`} />
+      <SkeletonText className="mx-auto w-20" />
+    </div>
+  );
+}
 
 export default function CategoryGrid() {
   const categories = useCategories();
@@ -33,9 +45,10 @@ export default function CategoryGrid() {
       </Reveal>
 
       {categories.isPending && (
-        <div className={grid}>
+        <div role="status" className={grid}>
+          <span className="sr-only">Loading categories</span>
           {Array.from({ length: SKELETON_COUNT }, (_, index) => (
-            <Skeleton key={index} className="h-37" />
+            <CategorySkeleton key={index} />
           ))}
         </div>
       )}
@@ -63,9 +76,9 @@ export default function CategoryGrid() {
               <HoverCard className="h-full">
                 <Link
                   href={ROUTES.category(_id)}
-                  className="hover:text-primary-600 block h-full rounded-lg bg-white p-4 text-center font-medium shadow-sm transition-[color,box-shadow] hover:shadow-md"
+                  className={`hover:text-primary-600 font-medium transition-[color,box-shadow] hover:shadow-md ${card}`}
                 >
-                  <HoverPicture className="mx-auto mb-3 block size-20">
+                  <HoverPicture className={picture}>
                     <Image
                       src={image}
                       alt=""

@@ -3,6 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { IconUserPlus } from "@tabler/icons-react";
 import Link from "next/link";
 import { useForm, useWatch } from "react-hook-form";
+import ButtonText from "@/shared/components/ui/ButtonText";
 import PasswordStrength from "@/shared/components/ui/PasswordStrength";
 import SocialAuthButtons from "@/shared/components/ui/SocialAuthButtons";
 import { signUpSchema } from "@/shared/schemas/auth";
@@ -200,19 +201,13 @@ export default function SignupForm() {
             aria-busy={signUp.isPending}
             className="btn bg-primary-600 hover:bg-primary-700 flex w-full cursor-pointer justify-center text-white disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {signUp.isPending ? (
-              <div
-                role="status"
-                aria-label="Creating your account"
-                className="size-8 animate-spin rounded-full border-4 border-white border-b-transparent"
-              ></div>
-            ) : (
-              <div className="flex justify-center gap-2">
-                <IconUserPlus stroke={2} />
-
-                <span>Create My Account</span>
-              </div>
-            )}
+            <ButtonText
+              isPending={signUp.isPending}
+              pendingText="Creating your account..."
+            >
+              <IconUserPlus stroke={2} />
+              Create My Account
+            </ButtonText>
           </button>
         </form>
 

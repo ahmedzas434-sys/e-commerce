@@ -2,6 +2,7 @@ import { IconCreditCard, IconLockFilled } from "@tabler/icons-react";
 import Image from "next/image";
 import Button from "@/shared/components/ui/Button";
 import OrderTotals from "@/shared/components/ui/OrderTotals";
+import Skeleton, { SkeletonText } from "@/shared/components/ui/Skeleton";
 import SummaryCard from "@/shared/components/ui/SummaryCard";
 import type { CartResponse } from "@/shared/types/cart";
 import { formatPrice } from "@/shared/utils/price";
@@ -12,8 +13,27 @@ const texts = {
   card: { button: "Pay with Card", pending: "Opening payment page..." },
 };
 
+const list = "max-h-72 space-y-4 overflow-y-auto";
+const row = "flex items-center gap-3";
+const picture = "size-14 shrink-0 rounded-lg";
+
+/** One gray product. It has the same boxes as a real one. */
+function SummaryRowSkeleton() {
+  return (
+    <li className={row}>
+      <Skeleton className={picture} />
+      <div className="min-w-0 grow">
+        <SkeletonText className="w-3/4 text-sm" />
+        <SkeletonText className="w-20 text-xs" />
+      </div>
+      <SkeletonText className="w-16 text-sm" />
+    </li>
+  );
+}
+
 type Props = {
-  cart: CartResponse;
+  /** Undefined while loading. Then its places are gray. */
+  cart?: CartResponse;
   payment: PaymentMethod;
   isDisabled: boolean;
   isPlacing: boolean;
@@ -27,19 +47,23 @@ export default function CheckoutSummary({
   isPlacing,
   error,
 }: Props) {
-  const { products, totalCartPrice } = cart.data;
-
   return (
     <SummaryCard cart={cart}>
-      <ul className="max-h-72 space-y-4 overflow-y-auto">
-        {products.map(({ _id, count, price, product }) => (
-          <li key={_id} className="flex items-center gap-3">
+      <ul className={list}>
+        {!cart && (
+          <>
+            <SummaryRowSkeleton />
+            <SummaryRowSkeleton />
+          </>
+        )}
+        {cart?.data.products.map(({ _id, count, price, product }) => (
+          <li key={_id} className={row}>
             <Image
               src={product.imageCover}
               alt=""
               width={56}
               height={56}
-              className="size-14 shrink-0 rounded-lg border border-gray-100 object-contain p-1"
+              className={`border border-gray-100 object-contain p-1 ${picture}`}
             />
             <div className="min-w-0 grow">
               <p className="text-navy line-clamp-2 text-sm font-medium">
@@ -55,7 +79,7 @@ export default function CheckoutSummary({
           </li>
         ))}
       </ul>
-      <OrderTotals total={totalCartPrice} />
+      <OrderTotals total={cart?.data.totalCartPrice} />
 
       {error && (
         <p

@@ -1,12 +1,13 @@
 import { IconSearch } from "@tabler/icons-react";
 import Link from "next/link";
+import { SkeletonText } from "@/shared/components/ui/Skeleton";
 import { ROUTES } from "@/shared/utils/routes";
 import { useDraft } from "../hooks/useDraft";
 
 type Props = {
   query: string;
-  /** The line under the title. */
-  status: string;
+  /** The line under the title. Undefined while searching. */
+  status?: string;
   onSearch: (query: string) => void;
 };
 
@@ -56,9 +57,14 @@ export default function SearchHeader({ query, status, onSearch }: Props) {
         <h1 className="text-navy mt-4 text-2xl font-bold wrap-break-word">
           {query ? `Search Results for "${query}"` : "Search Results"}
         </h1>
-        <p role="status" className="text-muted mt-1 text-sm">
-          {status}
-        </p>
+        <div role="status" className="text-muted mt-1 text-sm">
+          {status ?? (
+            <>
+              <span className="sr-only">Searching products</span>
+              <SkeletonText className="w-48" />
+            </>
+          )}
+        </div>
       </div>
     </div>
   );

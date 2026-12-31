@@ -1,20 +1,27 @@
 import { useIsMutating } from "@tanstack/react-query";
 import { IconShoppingCartFilled } from "@tabler/icons-react";
 import Link from "next/link";
+import { SkeletonText } from "@/shared/components/ui/Skeleton";
 import type { CartResponse } from "@/shared/types/cart";
 import { getCartCount } from "@/shared/utils/getCartCount";
 import { queryKeys } from "@/shared/utils/queryKeys";
 import { ROUTES } from "@/shared/utils/routes";
 import CartRow from "./CartRow";
+import CartRowSkeleton from "./CartRowSkeleton";
 import ClearCartButton from "./ClearCartButton";
 import OrderSummary from "./OrderSummary";
 
-type Props = { cart: CartResponse };
+const SKELETON_COUNT = 3;
+
+type Props = {
+  /** Undefined while loading. Then its places are gray. */
+  cart?: CartResponse;
+};
 
 export default function CartContent({ cart }: Props) {
   // True while any change of the cart is being saved.
   const isSaving = useIsMutating({ mutationKey: queryKeys.cart }) > 0;
-  const count = getCartCount(cart);
+  const count = cart && getCartCount(cart);
 
   return (
     <main className="bg-soft py-8">
@@ -39,23 +46,36 @@ export default function CartContent({ cart }: Props) {
           </span>
           Shopping Cart
         </h1>
-        <p role="status" className="text-muted mt-2">
-          You have{" "}
-          <strong className="text-primary-600 font-semibold">
-            {count} {count === 1 ? "item" : "items"}
-          </strong>{" "}
-          in your cart
-        </p>
+        <div role="status" className="text-muted mt-2">
+          {count === undefined ? (
+            <>
+              <span className="sr-only">Loading your cart</span>
+              <SkeletonText className="w-52" />
+            </>
+          ) : (
+            <>
+              You have{" "}
+              <strong className="text-primary-600 font-semibold">
+                {count} {count === 1 ? "item" : "items"}
+              </strong>{" "}
+              in your cart
+            </>
+          )}
+        </div>
 
         <div className="mt-8 grid items-start gap-8 lg:grid-cols-3">
           <div className="min-w-0 lg:col-span-2">
             <ul className="space-y-4">
-              {cart.data.products.map((item) => (
-                <CartRow key={item._id} item={item} isSaving={isSaving} />
-              ))}
+              {cart
+                ? cart.data.products.map((item) => (
+                    <CartRow key={item._id} item={item} isSaving={isSaving} />
+                  ))
+                : Array.from({ length: SKELETON_COUNT }, (_, index) => (
+                    <CartRowSkeleton key={index} />
+                  ))}
             </ul>
             <div className="border-line mt-6 flex justify-end border-t pt-6">
-              <ClearCartButton isSaving={isSaving} />
+              <ClearCartButton isDisabled={isSaving || !cart} />
             </div>
           </div>
           <OrderSummary cart={cart} />

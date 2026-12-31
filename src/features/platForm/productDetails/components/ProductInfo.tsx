@@ -1,34 +1,24 @@
-import {
-  IconRotate,
-  IconShieldHalfFilled,
-  IconTruckFilled,
-} from "@tabler/icons-react";
 import Link from "next/link";
 import StarRating from "@/shared/components/ui/StarRating";
 import type { Product } from "@/shared/types/product";
 import { formatPrice, getPrice } from "@/shared/utils/price";
 import { ROUTES } from "@/shared/utils/routes";
-import { STORE } from "@/shared/utils/storeInfo";
+import Guarantees from "./Guarantees";
 import ProductDescription from "./ProductDescription";
 import PurchaseBox from "./PurchaseBox";
 
-const guarantees = [
-  { title: "Free Delivery", text: STORE.freeShipping, Icon: IconTruckFilled },
-  {
-    title: "Easy Returns",
-    text: STORE.returns,
-    Icon: IconRotate,
-    // Half a turn puts the arrow at the top left, so it reads as "back".
-    iconClassName: "rotate-180",
-  },
-  {
-    title: "Secure Payment",
-    text: "100% secure checkout",
-    Icon: IconShieldHalfFilled,
-  },
-];
-
 const pill = "rounded-full px-3 py-1.5 text-xs font-medium transition-colors";
+
+/** The boxes of the card. ProductSkeleton uses them too. */
+export const productInfo = {
+  card: "border-line min-w-0 rounded-xl border bg-white p-4 shadow-sm sm:p-6",
+  pills: "flex flex-wrap gap-2",
+  title: "mt-3 text-2xl font-bold sm:text-3xl",
+  rating: "mt-3 flex flex-wrap items-center gap-x-3 text-sm",
+  price: "mt-4 flex flex-wrap items-center gap-3",
+  stock: "mt-6 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm",
+  line: "border-line my-6",
+};
 
 type Props = { product: Product };
 
@@ -38,11 +28,8 @@ export default function ProductInfo({ product }: Props) {
   const isInStock = product.quantity > 0;
 
   return (
-    <section
-      aria-label="Product information"
-      className="border-line min-w-0 rounded-xl border bg-white p-4 shadow-sm sm:p-6"
-    >
-      <div className="flex flex-wrap gap-2">
+    <section aria-label="Product information" className={productInfo.card}>
+      <div className={productInfo.pills}>
         <Link
           href={ROUTES.shopWith({ category: category._id })}
           className={`bg-primary-50 text-primary-700 hover:bg-primary-100 ${pill}`}
@@ -57,17 +44,17 @@ export default function ProductInfo({ product }: Props) {
         </Link>
       </div>
 
-      <h1 className="text-navy mt-3 text-2xl font-bold wrap-break-word sm:text-3xl">
+      <h1 className={`text-navy wrap-break-word ${productInfo.title}`}>
         {title}
       </h1>
 
-      <div className="mt-3 flex flex-wrap items-center gap-x-3 text-sm">
+      <div className={productInfo.rating}>
         <StarRating rating={ratingsAverage} />
         {ratingsAverage} ({ratingsQuantity}{" "}
         {ratingsQuantity === 1 ? "review" : "reviews"})
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-3">
+      <div className={productInfo.price}>
         <p className="text-navy text-3xl font-bold">{formatPrice(current)}</p>
         {old !== null && (
           <>
@@ -80,7 +67,7 @@ export default function ProductInfo({ product }: Props) {
       </div>
 
       <p
-        className={`mt-6 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-medium ${isInStock ? "bg-primary-50 text-primary-700" : "bg-red-50 text-red-700"}`}
+        className={`font-medium ${productInfo.stock} ${isInStock ? "bg-primary-50 text-primary-700" : "bg-red-50 text-red-700"}`}
       >
         <span
           aria-hidden
@@ -89,25 +76,13 @@ export default function ProductInfo({ product }: Props) {
         {isInStock ? "In Stock" : "Out of Stock"}
       </p>
 
-      <hr className="border-line my-6" />
+      <hr className={productInfo.line} />
       <ProductDescription text={product.description} />
 
       <PurchaseBox product={product} />
 
-      <hr className="border-line my-6" />
-      <ul className="grid gap-4 sm:grid-cols-3">
-        {guarantees.map(({ title, text, Icon, iconClassName }) => (
-          <li key={title} className="flex items-center gap-3">
-            <span className="bg-primary-100 text-primary-600 flex size-10 shrink-0 items-center justify-center rounded-full">
-              <Icon size={20} className={iconClassName} />
-            </span>
-            <div>
-              <p className="text-navy text-sm font-medium">{title}</p>
-              <p className="text-muted text-xs">{text}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <hr className={productInfo.line} />
+      <Guarantees />
     </section>
   );
 }

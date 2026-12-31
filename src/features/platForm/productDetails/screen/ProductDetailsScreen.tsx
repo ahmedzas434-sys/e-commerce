@@ -8,6 +8,12 @@ import ProductInfo from "../components/ProductInfo";
 import ProductTabs from "../components/ProductTabs";
 import RelatedProducts from "../components/RelatedProducts";
 
+/** The boxes of the page. ProductSkeleton uses them too. */
+export const productPage = {
+  main: "container pt-4 pb-16",
+  columns: "mt-10 grid items-start gap-8 lg:grid-cols-[19.25rem_minmax(0,1fr)]",
+};
+
 type Props = {
   /** Read by page.tsx on the server, so the page starts with its data. */
   initialProduct: Product;
@@ -20,9 +26,9 @@ export default function ProductDetailsScreen({ initialProduct }: Props) {
   );
 
   return (
-    <main className="container pt-4 pb-16">
+    <main className={productPage.main}>
       <ProductBreadcrumb product={product} />
-      <div className="mt-10 grid items-start gap-8 lg:grid-cols-[19.25rem_minmax(0,1fr)]">
+      <div className={productPage.columns}>
         <Gallery product={product} />
         <ProductInfo product={product} />
       </div>

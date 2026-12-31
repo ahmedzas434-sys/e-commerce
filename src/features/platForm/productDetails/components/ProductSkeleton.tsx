@@ -1,31 +1,73 @@
-import Skeleton from "@/shared/components/ui/Skeleton";
+"use client";
 
+import Skeleton, { SkeletonText } from "@/shared/components/ui/Skeleton";
+import { productPage } from "../screen/ProductDetailsScreen";
+import { gallery } from "./Gallery";
+import Guarantees from "./Guarantees";
+import { ProductBreadcrumbSkeleton } from "./ProductBreadcrumb";
+import ProductDescription from "./ProductDescription";
+import { productInfo } from "./ProductInfo";
+import ProductTabs from "./ProductTabs";
+import { PurchaseBoxSkeleton } from "./PurchaseBox";
+import { RelatedProductsSkeleton } from "./RelatedProducts";
+
+const THUMBNAIL_COUNT = 4;
+
+/**
+ * The product page while the product is loading. The boxes come from the real
+ * components, so the page does not jump.
+ */
 export default function ProductSkeleton() {
   return (
-    <div role="status" className="container grid gap-8 py-10 lg:grid-cols-2">
-      <span className="sr-only">Loading product</span>
-      <div>
-        <Skeleton className="h-96 rounded-xl" />
-        <div className="mt-4 flex gap-2">
-          {[1, 2, 3, 4].map((thumbnail) => (
-            <Skeleton key={thumbnail} className="size-16 sm:size-20" />
-          ))}
+    <main className={productPage.main}>
+      <p role="status" className="sr-only">
+        Loading product
+      </p>
+      <ProductBreadcrumbSkeleton />
+
+      <div className={productPage.columns}>
+        <div className={gallery.card}>
+          <div className={gallery.content}>
+            <Skeleton className={gallery.picture} />
+            <div className={gallery.thumbnails}>
+              {Array.from({ length: THUMBNAIL_COUNT }, (_, index) => (
+                <Skeleton key={index} className={gallery.thumbnail} />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className={productInfo.card}>
+          <div className={productInfo.pills}>
+            <Skeleton className="h-7 w-28 rounded-full" />
+            <Skeleton className="h-7 w-20 rounded-full" />
+          </div>
+          <div className={productInfo.title}>
+            <SkeletonText className="w-3/4" />
+            {/* On a phone most names have two lines. */}
+            <SkeletonText className="w-1/2 sm:hidden" />
+          </div>
+          <div className={productInfo.rating}>
+            <Skeleton className="h-5 w-25" />
+            <SkeletonText className="w-24" />
+          </div>
+          <div className={productInfo.price}>
+            <SkeletonText className="w-40 text-3xl" />
+          </div>
+          <div className={`bg-gray-100 ${productInfo.stock}`}>
+            <SkeletonText className="w-18" />
+          </div>
+
+          <hr className={productInfo.line} />
+          <ProductDescription />
+          <PurchaseBoxSkeleton />
+          <hr className={productInfo.line} />
+          <Guarantees />
         </div>
       </div>
-      <div className="border-line self-start rounded-xl border p-6 shadow-sm">
-        <div className="flex gap-2">
-          <Skeleton className="h-6 w-24 rounded-full" />
-          <Skeleton className="h-6 w-20 rounded-full" />
-        </div>
-        <Skeleton className="mt-4 h-8 w-3/4" />
-        <Skeleton className="mt-4 h-4 w-1/3" />
-        <Skeleton className="mt-6 h-10 w-1/3" />
-        <Skeleton className="mt-6 h-24" />
-        <div className="mt-6 grid grid-cols-2 gap-4">
-          <Skeleton className="h-14 rounded-xl" />
-          <Skeleton className="h-14 rounded-xl" />
-        </div>
-      </div>
-    </div>
+
+      <ProductTabs />
+      <RelatedProductsSkeleton />
+    </main>
   );
 }

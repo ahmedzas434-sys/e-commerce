@@ -32,7 +32,7 @@ export default function MyOrdersScreen() {
         {orders.isPending && (
           <>
             <p role="status" className="sr-only">
-              Loading your orders...
+              Loading your orders
             </p>
             {Array.from({ length: SKELETON_COUNT }, (_, index) => (
               <OrderCardSkeleton key={index} />

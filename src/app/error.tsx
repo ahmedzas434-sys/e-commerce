@@ -22,9 +22,10 @@ export default function ErrorPage({ retry }: Props) {
       <Button
         onClick={() => startTransition(() => retry())}
         isLoading={isRetrying}
+        loadingText="Retrying..."
         className={statusButton}
       >
-        {!isRetrying && <IconRefresh size={22} aria-hidden />}
+        <IconRefresh size={22} aria-hidden />
         Try again
       </Button>
       <Link

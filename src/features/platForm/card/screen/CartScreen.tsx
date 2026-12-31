@@ -4,7 +4,6 @@ import ErrorState from "@/shared/components/ui/ErrorState";
 import { useCart } from "@/shared/hooks/useCart";
 import { useAppSelector } from "@/shared/store/hooks";
 import CartContent from "../components/CartContent";
-import CartSkeleton from "../components/CartSkeleton";
 import EmptyCart from "../components/EmptyCart";
 
 export default function CartScreen() {
@@ -35,5 +34,6 @@ export default function CartScreen() {
     );
   }
 
-  return <CartSkeleton />;
+  // Without a cart it shows gray blocks.
+  return <CartContent />;
 }

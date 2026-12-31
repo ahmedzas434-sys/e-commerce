@@ -11,11 +11,66 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import Button from "@/shared/components/ui/Button";
+import Skeleton, { SkeletonText } from "@/shared/components/ui/Skeleton";
 import { useAddToCart } from "@/shared/hooks/useAddToCart";
 import { useToggleWishlist } from "@/shared/hooks/useToggleWishlist";
 import type { Product } from "@/shared/types/product";
 import { formatPrice, getPrice } from "@/shared/utils/price";
 import { ROUTES } from "@/shared/utils/routes";
+
+/** The boxes of this part. */
+const box = {
+  section: "mt-6",
+  label: "mb-2 inline-block text-sm font-medium",
+  quantity: "flex flex-wrap items-center gap-4",
+  total:
+    "bg-soft mt-6 flex flex-wrap items-center justify-between gap-x-4 rounded-lg p-4",
+  mainButtons: "mt-6 grid gap-3 sm:grid-cols-2",
+  otherButtons: "mt-6 flex gap-3",
+};
+const cartButton = "shadow-primary-600/25 h-13 shadow-lg";
+const wishlistButton = "h-13 grow";
+
+/** The same part while the product is loading. The buttons don't work yet. */
+export function PurchaseBoxSkeleton() {
+  return (
+    <div className={box.section}>
+      <p className={box.label}>Quantity</p>
+      <div className={box.quantity}>
+        <Skeleton className="h-13 w-41" />
+        <SkeletonText className="w-24 text-sm" />
+      </div>
+      <div className={box.total}>
+        <p>Total Price:</p>
+        <SkeletonText className="w-32 text-2xl" />
+      </div>
+      <div className={box.mainButtons}>
+        <Button disabled className={cartButton}>
+          <IconShoppingCartFilled size={20} />
+          Add to Cart
+        </Button>
+        <Button disabled variant="navy" className="h-13">
+          <IconBoltFilled size={20} />
+          Buy Now
+        </Button>
+      </div>
+      <div className={box.otherButtons}>
+        <Button disabled variant="outline" className={wishlistButton}>
+          <IconHeart size={20} />
+          Add to Wishlist
+        </Button>
+        <Button
+          disabled
+          variant="outline"
+          aria-label="Share this product"
+          className="h-13"
+        >
+          <IconShare size={20} />
+        </Button>
+      </div>
+    </div>
+  );
+}
 
 const stepButton =
   "hover:text-primary-600 flex h-12 w-12 items-center justify-center transition-colors disabled:cursor-not-allowed disabled:opacity-40";
@@ -58,16 +113,13 @@ export default function PurchaseBox({ product }: Props) {
   }
 
   return (
-    <div className="mt-6">
+    <div className={box.section}>
       {isInStock && (
         <>
-          <label
-            htmlFor="quantity"
-            className="mb-2 inline-block text-sm font-medium"
-          >
+          <label htmlFor="quantity" className={box.label}>
             Quantity
           </label>
-          <div className="flex flex-wrap items-center gap-4">
+          <div className={box.quantity}>
             <div className="flex rounded-lg border-2 border-gray-200">
               <button
                 type="button"
@@ -104,7 +156,7 @@ export default function PurchaseBox({ product }: Props) {
             <p className="text-muted text-sm">{stock} available</p>
           </div>
 
-          <div className="bg-soft mt-6 flex flex-wrap items-center justify-between gap-x-4 rounded-lg p-4">
+          <div className={box.total}>
             <p>Total Price:</p>
             <p
               aria-live="polite"
@@ -116,12 +168,12 @@ export default function PurchaseBox({ product }: Props) {
         </>
       )}
 
-      <div className="mt-6 grid gap-3 sm:grid-cols-2">
+      <div className={box.mainButtons}>
         <Button
           disabled={!isInStock || isAdding}
           aria-busy={isAdding}
           onClick={() => addToCart(quantity)}
-          className="shadow-primary-600/25 h-13 shadow-lg"
+          className={cartButton}
         >
           <IconShoppingCartFilled size={20} />
           {isAdding ? "Adding..." : "Add to Cart"}
@@ -136,8 +188,8 @@ export default function PurchaseBox({ product }: Props) {
           Buy Now
         </Button>
       </div>
-      <div className="mt-6 flex gap-3">
-        <Button variant="outline" onClick={toggle} className="h-13 grow">
+      <div className={box.otherButtons}>
+        <Button variant="outline" onClick={toggle} className={wishlistButton}>
           {isSaved ? (
             <IconHeartFilled size={20} className="text-red-500" />
           ) : (

@@ -1,16 +1,27 @@
-import Skeleton from "@/shared/components/ui/Skeleton";
+import Skeleton, { SkeletonText } from "@/shared/components/ui/Skeleton";
+import { addressCard, addressIcon } from "./AddressCard";
 
-/** Same size as AddressCard, so the page does not jump. */
+/** The boxes come from AddressCard, so both always have the same size. */
 export default function AddressCardSkeleton() {
   return (
-    <div className="flex items-start gap-4 rounded-2xl border border-gray-100 bg-white p-5">
-      <Skeleton className="size-11 shrink-0" />
-      <div className="grow">
-        <Skeleton className="h-6 w-24" />
-        <Skeleton className="mt-1 h-5" />
-        <Skeleton className="mt-3 h-5 w-40" />
+    <div className={addressCard.card}>
+      {addressIcon}
+      <div className={addressCard.details}>
+        <SkeletonText className={`w-20 ${addressCard.name}`} />
+        <div className={addressCard.street}>
+          <SkeletonText className="w-3/4" />
+          {/* On a phone most addresses have two lines. */}
+          <SkeletonText className="w-1/2 sm:hidden" />
+        </div>
+        <div className={addressCard.contact}>
+          <SkeletonText className="w-26" />
+          <SkeletonText className="w-16" />
+        </div>
       </div>
-      <Skeleton className="h-9 w-20 shrink-0" />
+      <div className={addressCard.buttons}>
+        <Skeleton className={addressCard.button} />
+        <Skeleton className={addressCard.button} />
+      </div>
     </div>
   );
 }

@@ -1,4 +1,10 @@
-import Skeleton from "@/shared/components/ui/Skeleton";
+import Skeleton, { SkeletonText } from "@/shared/components/ui/Skeleton";
+
+// The small padding leaves room for the focus ring.
+const list = "max-h-52 space-y-2 p-1";
+const row = "flex items-center gap-3 text-sm";
+// More than fit in the list, so it is as high as a long real one.
+const SKELETON_COUNT = 8;
 
 type Props = {
   title: string;
@@ -24,10 +30,13 @@ export default function CheckboxList({
       <legend className="text-navy mb-4 font-bold">{title}</legend>
 
       {!items && !error && (
-        <div className="space-y-3">
-          <Skeleton className="h-4" />
-          <Skeleton className="h-4 w-2/3" />
-          <Skeleton className="h-4 w-3/4" />
+        <div className={`overflow-hidden ${list}`}>
+          {Array.from({ length: SKELETON_COUNT }, (_, index) => (
+            <div key={index} className={row}>
+              <Skeleton className="size-4 shrink-0 rounded" />
+              <SkeletonText className="w-28" />
+            </div>
+          ))}
         </div>
       )}
 
@@ -45,11 +54,10 @@ export default function CheckboxList({
       )}
 
       {items && (
-        // The small padding leaves room for the focus ring.
-        <ul className="max-h-52 space-y-2 overflow-y-auto p-1">
+        <ul className={`overflow-y-auto ${list}`}>
           {items.map(({ _id, name }) => (
             <li key={_id}>
-              <label className="hover:text-primary-600 flex cursor-pointer items-center gap-3 text-sm">
+              <label className={`hover:text-primary-600 cursor-pointer ${row}`}>
                 <input
                   type="checkbox"
                   checked={checkedIds.includes(_id)}

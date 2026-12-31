@@ -1,4 +1,5 @@
 import { IconFilterFilled, IconX } from "@tabler/icons-react";
+import { SkeletonText } from "@/shared/components/ui/Skeleton";
 import { useBrands } from "@/shared/hooks/useBrands";
 import { useCategories } from "@/shared/hooks/useCategories";
 import { formatPrice } from "@/shared/utils/price";
@@ -13,6 +14,8 @@ function getPriceText(min?: number, max?: number) {
 type Chip = {
   key: string;
   label: string;
+  /** The name is still on its way. */
+  isLoading?: boolean;
   /** What changes when the chip is removed. */
   remove: Parameters<UpdateFilters>[0];
 };
@@ -35,6 +38,7 @@ export default function ActiveFilters({ filters, updateFilters }: Props) {
     chips.push({
       key: id,
       label: categories.data?.find(({ _id }) => _id === id)?.name ?? "Category",
+      isLoading: categories.isPending,
       remove: (current) => ({
         categories: current.categories.filter((item) => item !== id),
       }),
@@ -44,6 +48,7 @@ export default function ActiveFilters({ filters, updateFilters }: Props) {
     chips.push({
       key: id,
       label: brands.data?.find(({ _id }) => _id === id)?.name ?? "Brand",
+      isLoading: brands.isPending,
       remove: (current) => ({
         brands: current.brands.filter((item) => item !== id),
       }),
@@ -66,12 +71,16 @@ export default function ActiveFilters({ filters, updateFilters }: Props) {
         Active:
       </p>
       <ul aria-label="Active filters" className="contents">
-        {chips.map(({ key, label, remove }) => (
+        {chips.map(({ key, label, isLoading, remove }) => (
           <li
             key={key}
             className="flex max-w-full items-center gap-1 rounded-full bg-gray-100 pl-3 text-xs font-medium"
           >
-            <span className="truncate">{label}</span>
+            {isLoading ? (
+              <SkeletonText className="w-20" />
+            ) : (
+              <span className="truncate">{label}</span>
+            )}
             <button
               type="button"
               aria-label={`Remove filter ${label}`}

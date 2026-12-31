@@ -1,5 +1,5 @@
-import { IconLoader2 } from "@tabler/icons-react";
 import type { ComponentProps } from "react";
+import ButtonText from "./ButtonText";
 
 const variants = {
   green: "bg-primary-600 text-white hover:bg-primary-700",
@@ -19,11 +19,14 @@ export function buttonStyles(variant: Variant = "green") {
 type Props = ComponentProps<"button"> & {
   variant?: Variant;
   isLoading?: boolean;
+  /** The text while isLoading is true. */
+  loadingText?: string;
 };
 
 export default function Button({
   variant,
   isLoading = false,
+  loadingText = "Saving...",
   type = "button",
   disabled,
   className = "",
@@ -38,10 +41,9 @@ export default function Button({
       className={`${buttonStyles(variant)} ${className}`}
       {...props}
     >
-      {isLoading && (
-        <IconLoader2 size={20} className="animate-spin" aria-hidden />
-      )}
-      {children}
+      <ButtonText isPending={isLoading} pendingText={loadingText}>
+        {children}
+      </ButtonText>
     </button>
   );
 }

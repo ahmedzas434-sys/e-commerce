@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { SkeletonText } from "./Skeleton";
 import { ROUTES } from "@/shared/utils/routes";
 
 // The purple banner of the design is a little taller than the green ones.
@@ -27,7 +28,8 @@ const sizes = {
 };
 
 type Props = {
-  title: string;
+  /** Undefined while its name is loading. */
+  title?: string;
   subtitle: string;
   icon: ReactNode;
   color?: keyof typeof colors;
@@ -69,7 +71,7 @@ export default function PageBanner({
               </li>
             ))}
             <li aria-current="page" className="font-medium">
-              {breadcrumbLabel}
+              {breadcrumbLabel ?? <SkeletonText className="w-24" />}
             </li>
           </ol>
         </nav>
@@ -84,7 +86,7 @@ export default function PageBanner({
             <h1
               className={`font-bold tracking-tight wrap-break-word ${styles.title}`}
             >
-              {title}
+              {title ?? <SkeletonText className="w-48" />}
             </h1>
             <p className={`text-white/90 ${styles.subtitle}`}>{subtitle}</p>
           </div>

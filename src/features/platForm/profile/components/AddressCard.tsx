@@ -10,8 +10,24 @@ import ConfirmDialog from "@/shared/components/ui/ConfirmDialog";
 import type { Address } from "@/shared/types/address";
 import { useDeleteAddress } from "../hooks/useAddressMutation";
 
-const grayButton =
-  "flex size-9 items-center justify-center rounded-lg bg-gray-100 text-gray-600 transition-colors disabled:animate-pulse disabled:cursor-not-allowed";
+/** The boxes of the card. AddressCardSkeleton uses them too. */
+export const addressCard = {
+  card: "flex items-start gap-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm",
+  details: "min-w-0 grow text-sm",
+  name: "text-base font-bold",
+  street: "mt-1",
+  contact: "mt-3 flex flex-wrap gap-x-4 gap-y-1",
+  buttons: "flex shrink-0 gap-2",
+  button: "size-9 rounded-lg",
+};
+
+export const addressIcon = (
+  <span className="bg-primary-50 text-primary-600 flex size-11 shrink-0 items-center justify-center rounded-xl">
+    <IconMapPinFilled size={22} />
+  </span>
+);
+
+const grayButton = `flex items-center justify-center bg-gray-100 text-gray-600 transition-colors motion-safe:disabled:animate-pulse disabled:cursor-not-allowed ${addressCard.button}`;
 
 type Props = { address: Address; onEdit: () => void };
 
@@ -22,15 +38,13 @@ export default function AddressCard({ address, onEdit }: Props) {
   const label = name || city;
 
   return (
-    <li className="flex items-start gap-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-      <span className="bg-primary-50 text-primary-600 flex size-11 shrink-0 items-center justify-center rounded-xl">
-        <IconMapPinFilled size={22} />
-      </span>
+    <li className={addressCard.card}>
+      {addressIcon}
 
-      <div className="min-w-0 grow text-sm wrap-anywhere">
-        <h3 className="text-navy text-base font-bold">{label}</h3>
-        <p className="mt-1 text-gray-600">{details}</p>
-        <div className="text-muted mt-3 flex flex-wrap gap-x-4 gap-y-1">
+      <div className={`wrap-anywhere ${addressCard.details}`}>
+        <h3 className={`text-navy ${addressCard.name}`}>{label}</h3>
+        <p className={`text-gray-600 ${addressCard.street}`}>{details}</p>
+        <div className={`text-muted ${addressCard.contact}`}>
           <p className="flex items-center gap-1.5">
             <IconPhoneFilled size={14} className="shrink-0" />
             {phone}
@@ -47,7 +61,7 @@ export default function AddressCard({ address, onEdit }: Props) {
         )}
       </div>
 
-      <div className="flex shrink-0 gap-2">
+      <div className={addressCard.buttons}>
         <button
           type="button"
           aria-haspopup="dialog"

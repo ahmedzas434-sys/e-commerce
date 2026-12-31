@@ -3,13 +3,43 @@ import { IconDeviceFloppyFilled } from "@tabler/icons-react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import Button from "@/shared/components/ui/Button";
-import Input from "@/shared/components/ui/Input";
+import Input, { InputSkeleton } from "@/shared/components/ui/Input";
 import { useUpdateProfile } from "../hooks/useUpdateProfile";
 import {
   profileSchema,
   type Profile,
   type ProfileChanges,
 } from "../schema/profileSchema";
+
+const labels = {
+  name: "Full Name",
+  email: "Email Address",
+  phone: "Phone Number",
+};
+const saveButton = "shadow-primary-600/25 mt-4 shadow-lg";
+const saveText = (
+  <>
+    <IconDeviceFloppyFilled size={20} />
+    Save Changes
+  </>
+);
+
+/** The same form with gray fields, while the profile is loading. */
+export function ProfileFormSkeleton() {
+  return (
+    <div className="space-y-5 [&_p]:font-medium">
+      <span role="status" className="sr-only">
+        Loading your details
+      </span>
+      <InputSkeleton label={labels.name} />
+      <InputSkeleton label={labels.email} />
+      <InputSkeleton label={labels.phone} />
+      <Button disabled className={saveButton}>
+        {saveText}
+      </Button>
+    </div>
+  );
+}
 
 type Props = { profile: Profile };
 
@@ -48,14 +78,14 @@ export default function ProfileForm({ profile }: Props) {
       onSubmit={handleSubmit(save)}
     >
       <Input
-        label="Full Name"
+        label={labels.name}
         autoComplete="name"
         placeholder="Enter your name"
         error={errors.name?.message}
         {...register("name")}
       />
       <Input
-        label="Email Address"
+        label={labels.email}
         type="email"
         autoComplete="email"
         placeholder="Enter your email"
@@ -63,7 +93,7 @@ export default function ProfileForm({ profile }: Props) {
         {...register("email")}
       />
       <Input
-        label="Phone Number"
+        label={labels.phone}
         type="tel"
         autoComplete="tel-national"
         placeholder="01xxxxxxxxx"
@@ -77,13 +107,8 @@ export default function ProfileForm({ profile }: Props) {
         </p>
       )}
 
-      <Button
-        type="submit"
-        isLoading={update.isPending}
-        className="shadow-primary-600/25 mt-4 shadow-lg"
-      >
-        {!update.isPending && <IconDeviceFloppyFilled size={20} />}
-        Save Changes
+      <Button type="submit" isLoading={update.isPending} className={saveButton}>
+        {saveText}
       </Button>
     </form>
   );

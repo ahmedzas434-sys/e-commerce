@@ -1,6 +1,6 @@
 import { IconChevronDown } from "@tabler/icons-react";
 import Link from "next/link";
-import Skeleton from "@/shared/components/ui/Skeleton";
+import { SkeletonText } from "@/shared/components/ui/Skeleton";
 import { useCategories } from "@/shared/hooks/useCategories";
 import { ROUTES } from "@/shared/utils/routes";
 import Dropdown from "./Dropdown";
@@ -12,8 +12,8 @@ const names = [
   "Beauty & Health",
 ];
 
-const item =
-  "hover:bg-primary-50 hover:text-primary-600 block px-4 py-2.5 font-medium text-gray-600 transition-colors";
+const itemBox = "block px-4 py-2.5 font-medium";
+const item = `hover:bg-primary-50 hover:text-primary-600 text-gray-600 transition-colors ${itemBox}`;
 
 type Props = { buttonClassName: string };
 
@@ -47,8 +47,8 @@ export default function CategoriesMenu({ buttonClassName }: Props) {
       </Link>
       {isPending &&
         names.map((name) => (
-          <div key={name} className="px-4 py-3">
-            <Skeleton className="h-5" />
+          <div key={name} className={itemBox}>
+            <SkeletonText className="w-28" />
           </div>
         ))}
       {isError && (

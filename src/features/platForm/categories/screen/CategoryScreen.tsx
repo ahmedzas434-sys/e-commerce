@@ -2,27 +2,37 @@ import { IconArrowLeft } from "@tabler/icons-react";
 import Image from "next/image";
 import Link from "next/link";
 import PageBanner from "@/shared/components/ui/PageBanner";
+import Skeleton from "@/shared/components/ui/Skeleton";
 import type { Category } from "@/shared/types/category";
 import { ROUTES } from "@/shared/utils/routes";
-import SubcategoryList from "../components/SubcategoryList";
+import SubcategoryList, {
+  SubcategoryListSkeleton,
+} from "../components/SubcategoryList";
 
-type Props = { category: Category };
+type Props = {
+  /** Undefined while page.tsx is reading it. Then its places are gray. */
+  category?: Category;
+};
 
 export default function CategoryScreen({ category }: Props) {
   return (
     <main className="bg-page">
       <PageBanner
-        title={category.name}
+        title={category?.name}
         subtitle="Choose a subcategory to browse products"
         parents={[{ label: "Categories", href: ROUTES.categories }]}
         icon={
-          <Image
-            src={category.image}
-            alt=""
-            width={48}
-            height={48}
-            className="size-12 rounded-lg object-cover"
-          />
+          category ? (
+            <Image
+              src={category.image}
+              alt=""
+              width={48}
+              height={48}
+              className="size-12 rounded-lg object-cover"
+            />
+          ) : (
+            <Skeleton className="size-12" />
+          )
         }
       />
 
@@ -34,7 +44,11 @@ export default function CategoryScreen({ category }: Props) {
           <IconArrowLeft size={20} />
           Back to Categories
         </Link>
-        <SubcategoryList category={category} />
+        {category ? (
+          <SubcategoryList category={category} />
+        ) : (
+          <SubcategoryListSkeleton />
+        )}
       </div>
     </main>
   );

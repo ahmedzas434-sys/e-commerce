@@ -9,6 +9,7 @@ import {
   IconUserPlus,
 } from "@tabler/icons-react";
 import Link from "next/link";
+import ButtonText from "@/shared/components/ui/ButtonText";
 import { useLogout } from "@/shared/hooks/useLogout";
 import { useAppSelector } from "@/shared/store/hooks";
 import { ROUTES } from "@/shared/utils/routes";
@@ -61,8 +62,13 @@ export default function TopBar() {
                 disabled={logout.isPending}
                 className={`${link} text-body disabled:opacity-60`}
               >
-                <SignOutIcon size={14} />
-                {logout.isPending ? "Signing out..." : "Sign Out"}
+                <ButtonText
+                  isPending={logout.isPending}
+                  pendingText="Signing out..."
+                >
+                  <SignOutIcon size={14} />
+                  Sign Out
+                </ButtonText>
               </button>
             </>
           ) : (

@@ -13,7 +13,11 @@ export default function ErrorState({ message, onRetry, isRetrying }: Props) {
     <div role="alert" className="flex flex-col items-center py-12 text-center">
       <IconAlertTriangle size={40} className="text-sale" />
       <p className="mt-3 mb-6">{message}</p>
-      <Button onClick={onRetry} isLoading={isRetrying}>
+      <Button
+        onClick={onRetry}
+        isLoading={isRetrying}
+        loadingText="Retrying..."
+      >
         Try again
       </Button>
     </div>

@@ -1,4 +1,17 @@
 import { useId, type ComponentProps, type ReactNode } from "react";
+import Skeleton from "./Skeleton";
+
+const labelText = "text-body mb-2 block text-sm font-semibold";
+
+/** The real label with a gray field, while the value is loading. */
+export function InputSkeleton({ label }: { label: string }) {
+  return (
+    <div>
+      <p className={labelText}>{label}</p>
+      <Skeleton className="h-12.5 rounded-xl" />
+    </div>
+  );
+}
 
 type Props = ComponentProps<"input"> & {
   label: string;
@@ -32,12 +45,7 @@ export default function Input({
 
   return (
     <div>
-      <label
-        htmlFor={inputId}
-        className={
-          hideLabel ? "sr-only" : "text-body mb-2 block text-sm font-semibold"
-        }
-      >
+      <label htmlFor={inputId} className={hideLabel ? "sr-only" : labelText}>
         {label}
       </label>
       <div className="relative">

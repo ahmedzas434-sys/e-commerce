@@ -1,4 +1,5 @@
 import { IconCheck } from "@tabler/icons-react";
+import { SkeletonText } from "@/shared/components/ui/Skeleton";
 import type { Product } from "@/shared/types/product";
 import ProductDescription from "./ProductDescription";
 
@@ -9,17 +10,20 @@ const keyFeatures = [
   "Quality Tested",
 ];
 
-type Props = { product: Product };
+type Props = {
+  /** Undefined while loading. Then its places are gray. */
+  product?: Product;
+};
 
 export default function DetailsPanel({ product }: Props) {
   const rows = [
-    { label: "Category", value: product.category.name },
+    { label: "Category", value: product?.category.name },
     {
       label: "Subcategory",
-      value: product.subcategory.map(({ name }) => name).join(", "),
+      value: product?.subcategory.map(({ name }) => name).join(", "),
     },
-    { label: "Brand", value: product.brand.name },
-    { label: "Items Sold", value: `${product.sold} sold` },
+    { label: "Brand", value: product?.brand.name },
+    { label: "Items Sold", value: product && `${product.sold} sold` },
   ];
 
   return (
@@ -27,7 +31,7 @@ export default function DetailsPanel({ product }: Props) {
       <h2 className="text-navy mb-3 text-lg font-semibold">
         About this Product
       </h2>
-      <ProductDescription text={product.description} />
+      <ProductDescription text={product?.description} />
 
       <div className="mt-6 grid gap-6 md:grid-cols-2">
         <div className="bg-soft rounded-lg p-4">
@@ -36,7 +40,9 @@ export default function DetailsPanel({ product }: Props) {
             {rows.map(({ label, value }) => (
               <div key={label} className="flex justify-between gap-4">
                 <dt className="text-muted">{label}</dt>
-                <dd className="text-navy text-right font-medium">{value}</dd>
+                <dd className="text-navy text-right font-medium">
+                  {value ?? <SkeletonText className="w-24" />}
+                </dd>
               </div>
             ))}
           </dl>

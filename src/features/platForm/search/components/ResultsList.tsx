@@ -2,11 +2,11 @@ import { IconSearch } from "@tabler/icons-react";
 import EmptyState from "@/shared/components/ui/EmptyState";
 import ProductCard from "@/shared/components/ui/ProductCard";
 import ProductCardSkeleton from "@/shared/components/ui/ProductCardSkeleton";
-import Skeleton from "@/shared/components/ui/Skeleton";
 import type { Product } from "@/shared/types/product";
 import type { SearchFilters } from "../utils/searchFilters";
 
-const SKELETON_COUNT = 8;
+// About one screen. A row of the list is lower than a row of the grid.
+const skeletonCounts = { grid: 12, list: 5 };
 const layouts = {
   grid: "grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 xl:grid-cols-4",
   list: "space-y-4",
@@ -23,13 +23,9 @@ export default function ResultsList({ products, view, clearUrl }: Props) {
   if (!products) {
     return (
       <div className={layouts[view]}>
-        {Array.from({ length: SKELETON_COUNT }, (_, index) =>
-          view === "grid" ? (
-            <ProductCardSkeleton key={index} />
-          ) : (
-            <Skeleton key={index} className="h-48" />
-          ),
-        )}
+        {Array.from({ length: skeletonCounts[view] }, (_, index) => (
+          <ProductCardSkeleton key={index} view={view} />
+        ))}
       </div>
     );
   }

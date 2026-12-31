@@ -1,4 +1,4 @@
-import Skeleton from "@/shared/components/ui/Skeleton";
+import Skeleton, { SkeletonText } from "@/shared/components/ui/Skeleton";
 import type { Account } from "../schema/profileSchema";
 
 type Props = { account?: Account };
@@ -15,7 +15,7 @@ export default function AccountInfoCard({ account }: Props) {
         <div className="flex items-center justify-between gap-4">
           <dt className="text-muted shrink-0">User ID</dt>
           <dd className="min-w-0 wrap-anywhere">
-            {account?.id ?? <Skeleton className="h-5 w-40" />}
+            {account?.id ?? <SkeletonText className="w-44" />}
           </dd>
         </div>
         <div className="flex items-center justify-between gap-4">

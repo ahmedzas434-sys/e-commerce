@@ -26,7 +26,8 @@ export default function FeaturedProducts() {
       </Reveal>
 
       {products.isPending && (
-        <div className={grid}>
+        <div role="status" className={grid}>
+          <span className="sr-only">Loading products</span>
           {Array.from({ length: PRODUCT_COUNT }, (_, index) => (
             <ProductCardSkeleton key={index} />
           ))}
@@ -50,25 +51,27 @@ export default function FeaturedProducts() {
       )}
 
       {products.data && products.data.length > 0 && (
-        <>
-          <RevealList className={grid}>
-            {products.data.slice(0, PRODUCT_COUNT).map((product, index) => (
-              // The grid makes the card as tall as the others in its row.
-              <RevealItem
-                key={product._id}
-                index={index}
-                className="grid min-w-0 grid-cols-1"
-              >
-                <ProductCard product={product} />
-              </RevealItem>
-            ))}
-          </RevealList>
-          <div className="mt-10 text-center">
-            <PressLink href={ROUTES.shop} className={buttonStyles()}>
-              View all products
-            </PressLink>
-          </div>
-        </>
+        <RevealList className={grid}>
+          {products.data.slice(0, PRODUCT_COUNT).map((product, index) => (
+            // The grid makes the card as tall as the others in its row.
+            <RevealItem
+              key={product._id}
+              index={index}
+              className="grid min-w-0 grid-cols-1"
+            >
+              <ProductCard product={product} />
+            </RevealItem>
+          ))}
+        </RevealList>
+      )}
+
+      {/* Also while loading, so nothing below it moves. */}
+      {!products.isError && products.data?.length !== 0 && (
+        <div className="mt-10 text-center">
+          <PressLink href={ROUTES.shop} className={buttonStyles()}>
+            View all products
+          </PressLink>
+        </div>
       )}
     </section>
   );

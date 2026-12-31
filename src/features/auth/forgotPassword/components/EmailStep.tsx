@@ -60,6 +60,7 @@ export default function EmailStep({
         <Button
           type="submit"
           isLoading={isSending}
+          loadingText="Sending..."
           className="w-full text-lg shadow-lg"
         >
           Send Reset Code

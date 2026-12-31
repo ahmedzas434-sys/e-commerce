@@ -2,12 +2,17 @@ import { IconShoppingBag } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 import type { CartResponse } from "@/shared/types/cart";
 import { getCartCount } from "@/shared/utils/getCartCount";
+import { SkeletonText } from "./Skeleton";
 
-type Props = { cart: CartResponse; children: ReactNode };
+type Props = {
+  /** Undefined while loading. */
+  cart?: CartResponse;
+  children: ReactNode;
+};
 
 /** The "Order Summary" of the cart and of Checkout. Stays visible on desktop. */
 export default function SummaryCard({ cart, children }: Props) {
-  const count = getCartCount(cart);
+  const count = cart && getCartCount(cart);
 
   return (
     <section
@@ -23,7 +28,11 @@ export default function SummaryCard({ cart, children }: Props) {
           Order Summary
         </h2>
         <p className="mt-1 text-sm">
-          {count} {count === 1 ? "item" : "items"} in your cart
+          {count === undefined ? (
+            <SkeletonText className="w-32" />
+          ) : (
+            `${count} ${count === 1 ? "item" : "items"} in your cart`
+          )}
         </p>
       </div>
       <div className="space-y-5 p-6">{children}</div>

@@ -60,7 +60,7 @@ export default function ChangePasswordForm() {
         isLoading={changePassword.isPending}
         className="mt-4 shadow-lg shadow-amber-600/25"
       >
-        {!changePassword.isPending && <IconLockFilled size={20} />}
+        <IconLockFilled size={20} />
         Change Password
       </Button>
     </form>

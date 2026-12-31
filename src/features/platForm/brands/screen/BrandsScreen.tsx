@@ -7,12 +7,29 @@ import EmptyState from "@/shared/components/ui/EmptyState";
 import ErrorState from "@/shared/components/ui/ErrorState";
 import HoverHint from "@/shared/components/ui/HoverHint";
 import PageBanner from "@/shared/components/ui/PageBanner";
-import Skeleton from "@/shared/components/ui/Skeleton";
+import Skeleton, { SkeletonText } from "@/shared/components/ui/Skeleton";
 import { useBrands } from "@/shared/hooks/useBrands";
 import { ROUTES } from "@/shared/utils/routes";
 
-const SKELETON_COUNT = 12;
+const SKELETON_COUNT = 18;
 const grid = "grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4 lg:grid-cols-6";
+const card =
+  "border-line block h-full rounded-2xl border bg-white p-3 text-center shadow-sm sm:p-5";
+const picture = "aspect-square w-full rounded-xl";
+const nameLine = "mt-3 mb-1 text-sm font-semibold";
+
+/** One gray card. It has the same boxes as a real one. */
+function BrandSkeleton() {
+  return (
+    <div className={card}>
+      <Skeleton className={picture} />
+      <div className={nameLine}>
+        <SkeletonText className="mx-auto w-2/3" />
+      </div>
+      <HoverHint text="View Products" />
+    </div>
+  );
+}
 
 export default function BrandsScreen() {
   // The hook loads every page of the API, so no brand is missing.
@@ -30,12 +47,16 @@ export default function BrandsScreen() {
 
       <div className="container py-10">
         {brands.isPending && (
-          <div role="status" className={grid}>
-            <span className="sr-only">Loading brands</span>
-            {Array.from({ length: SKELETON_COUNT }, (_, index) => (
-              <Skeleton key={index} className="h-60 rounded-2xl" />
-            ))}
-          </div>
+          <>
+            <p role="status" className="sr-only">
+              Loading brands
+            </p>
+            <div aria-hidden className={grid}>
+              {Array.from({ length: SKELETON_COUNT }, (_, index) => (
+                <BrandSkeleton key={index} />
+              ))}
+            </div>
+          </>
         )}
 
         {brands.isError && !brands.data && (
@@ -60,16 +81,18 @@ export default function BrandsScreen() {
               <li key={_id}>
                 <Link
                   href={ROUTES.shopWith({ brand: _id })}
-                  className="group border-line block h-full rounded-2xl border bg-white p-3 text-center shadow-sm transition-shadow hover:shadow-md sm:p-5"
+                  className={`group transition-shadow hover:shadow-md ${card}`}
                 >
                   <Image
                     src={image}
                     alt=""
                     width={160}
                     height={160}
-                    className="bg-soft aspect-square w-full rounded-xl object-contain p-4"
+                    className={`bg-soft object-contain p-4 ${picture}`}
                   />
-                  <h2 className="text-navy group-hover:text-primary-600 mt-3 mb-1 text-sm font-semibold transition-colors">
+                  <h2
+                    className={`text-navy group-hover:text-primary-600 transition-colors ${nameLine}`}
+                  >
                     {name}
                   </h2>
                   <HoverHint text="View Products" />

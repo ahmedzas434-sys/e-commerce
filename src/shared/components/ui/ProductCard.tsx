@@ -23,6 +23,24 @@ import StarRating from "./StarRating";
 const roundButton =
   "flex size-8 items-center justify-center rounded-full bg-white text-body shadow-md transition-colors hover:text-primary-600";
 
+/** The boxes of the card. ProductCardSkeleton uses them too. */
+export const productCard = {
+  grid: {
+    card: "border-line rounded-lg border bg-white",
+    picture: "h-60 rounded-t-lg",
+    details: "p-4",
+  },
+  list: {
+    card: "border-line flex rounded-lg border bg-white",
+    picture: "min-h-48 w-32 shrink-0 rounded-l-lg sm:w-56",
+    // The padding on the right is for the round buttons.
+    details: "flex min-w-0 grow flex-col justify-center p-4 pr-14 sm:pr-16",
+  },
+  rating: "mt-2 flex flex-wrap items-center gap-x-2",
+  priceRow: "mt-2 flex items-center justify-between gap-2",
+  addButton: "size-10 shrink-0 rounded-full",
+};
+
 type Props = {
   product: Product;
   /** "list" puts the image on the left and the details on the right. */
@@ -30,7 +48,7 @@ type Props = {
 };
 
 export default function ProductCard({ product, view = "grid" }: Props) {
-  const isList = view === "list";
+  const layout = productCard[view];
   const { title, category, imageCover, ratingsAverage, ratingsQuantity } =
     product;
   const { current, old, percentOff } = getPrice(product);
@@ -41,14 +59,14 @@ export default function ProductCard({ product, view = "grid" }: Props) {
   return (
     <HoverCard
       as="article"
-      className={`border-line rounded-lg border bg-white transition-shadow hover:shadow-md ${isList ? "flex" : ""}`}
+      className={`transition-shadow hover:shadow-md ${layout.card}`}
     >
       {/* The title below is the same link, so keyboards skip this one. */}
       <Link
         href={productUrl}
         tabIndex={-1}
         aria-hidden
-        className={`relative block overflow-hidden ${isList ? "min-h-48 w-32 shrink-0 rounded-l-lg sm:w-56" : "h-60 rounded-t-lg"}`}
+        className={`relative block overflow-hidden ${layout.picture}`}
       >
         <HoverPicture className="absolute inset-0 block">
           <Image
@@ -103,14 +121,7 @@ export default function ProductCard({ product, view = "grid" }: Props) {
         </PressLink>
       </div>
 
-      {/* In the list, the padding on the right is for the round buttons. */}
-      <div
-        className={
-          isList
-            ? "flex min-w-0 grow flex-col justify-center p-4 pr-14 sm:pr-16"
-            : "p-4"
-        }
-      >
+      <div className={layout.details}>
         <p className="text-muted text-xs">{category.name}</p>
         <h3 className="text-body mt-1 font-medium">
           <Link
@@ -121,14 +132,14 @@ export default function ProductCard({ product, view = "grid" }: Props) {
           </Link>
         </h3>
 
-        <div className="mt-2 flex flex-wrap items-center gap-x-2">
+        <div className={productCard.rating}>
           <StarRating rating={ratingsAverage} />
           <span className="text-muted text-xs">
             {ratingsAverage} ({ratingsQuantity})
           </span>
         </div>
 
-        <div className="mt-2 flex items-center justify-between gap-2">
+        <div className={productCard.priceRow}>
           <p className="flex flex-wrap items-baseline gap-x-2">
             <span
               className={`text-lg font-bold ${old === null ? "text-navy" : "text-primary-600"}`}
@@ -145,7 +156,7 @@ export default function ProductCard({ product, view = "grid" }: Props) {
             disabled={isAdding || product.quantity < 1}
             aria-busy={isAdding}
             onClick={() => addToCart()}
-            className={`bg-primary-600 hover:bg-primary-700 flex size-10 shrink-0 items-center justify-center rounded-full text-white transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${isAdding ? "animate-pulse" : ""}`}
+            className={`bg-primary-600 hover:bg-primary-700 flex items-center justify-center text-white transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${productCard.addButton} ${isAdding ? "motion-safe:animate-pulse" : ""}`}
           >
             <IconPlus size={20} />
           </PressButton>

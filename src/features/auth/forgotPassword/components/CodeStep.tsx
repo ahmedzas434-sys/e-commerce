@@ -83,6 +83,7 @@ export default function CodeStep({
         <Button
           type="submit"
           isLoading={verify.isPending}
+          loadingText="Checking..."
           className="w-full text-lg shadow-lg"
         >
           Verify Code

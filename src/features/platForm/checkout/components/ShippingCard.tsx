@@ -8,10 +8,9 @@ import {
 } from "@tabler/icons-react";
 import type { FieldErrors, UseFormRegister } from "react-hook-form";
 import Input from "@/shared/components/ui/Input";
-import Skeleton from "@/shared/components/ui/Skeleton";
 import type { Address } from "@/shared/types/address";
 import type { NewAddress } from "../schema/checkoutSchema";
-import ChoiceCard from "./ChoiceCard";
+import ChoiceCard, { ChoiceCardSkeleton } from "./ChoiceCard";
 import FormCard from "./FormCard";
 
 /** The id that means "a new address". */
@@ -28,6 +27,22 @@ type Props = {
   fieldErrors: FieldErrors<NewAddress>;
 };
 
+const cardIcon = <IconMapPinFilled size={20} />;
+const cardTitle = "Shipping Address";
+const list = "space-y-3";
+
+export function ShippingCardSkeleton() {
+  return (
+    <FormCard icon={cardIcon} title={cardTitle}>
+      <div role="status" className={list}>
+        <span className="sr-only">Loading your addresses</span>
+        <ChoiceCardSkeleton isLong />
+        <ChoiceCardSkeleton />
+      </div>
+    </FormCard>
+  );
+}
+
 export default function ShippingCard({
   addresses,
   isLoading,
@@ -38,15 +53,10 @@ export default function ShippingCard({
   register,
   fieldErrors,
 }: Props) {
-  return (
-    <FormCard icon={<IconMapPinFilled size={20} />} title="Shipping Address">
-      {isLoading && (
-        <div className="space-y-3">
-          <Skeleton className="h-19" />
-          <Skeleton className="h-19" />
-        </div>
-      )}
+  if (isLoading) return <ShippingCardSkeleton />;
 
+  return (
+    <FormCard icon={cardIcon} title={cardTitle}>
       {error && (
         <p role="alert" className="mb-4 text-sm">
           We couldn&apos;t load your saved addresses.{" "}
@@ -61,7 +71,7 @@ export default function ShippingCard({
       )}
 
       {addresses.length > 0 && (
-        <div className="space-y-3">
+        <div className={list}>
           {addresses.map(({ _id, name, details, city, phone }) => (
             <ChoiceCard
               key={_id}
@@ -84,7 +94,7 @@ export default function ShippingCard({
         </div>
       )}
 
-      {!isLoading && selectedId === NEW_ADDRESS && (
+      {selectedId === NEW_ADDRESS && (
         <div className={`space-y-5 ${addresses.length > 0 ? "mt-6" : ""}`}>
           <Input
             label="Address"

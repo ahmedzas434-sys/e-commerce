@@ -1,10 +1,17 @@
 import { IconHeartFilled } from "@tabler/icons-react";
 import Link from "next/link";
 import ProductCard from "@/shared/components/ui/ProductCard";
+import ProductCardSkeleton from "@/shared/components/ui/ProductCardSkeleton";
+import { SkeletonText } from "@/shared/components/ui/Skeleton";
 import type { Product } from "@/shared/types/product";
 import { ROUTES } from "@/shared/utils/routes";
 
-type Props = { products: Product[] };
+const SKELETON_COUNT = 10;
+
+type Props = {
+  /** Undefined while loading. Then its places are gray. */
+  products?: Product[];
+};
 
 export default function WishlistContent({ products }: Props) {
   return (
@@ -31,10 +38,16 @@ export default function WishlistContent({ products }: Props) {
             </span>
             <div>
               <h1 className="text-navy text-2xl font-bold">My Wishlist</h1>
-              <p role="status" className="text-muted text-sm">
-                {products.length} {products.length === 1 ? "item" : "items"}{" "}
-                saved
-              </p>
+              <div role="status" className="text-muted text-sm">
+                {products ? (
+                  `${products.length} ${products.length === 1 ? "item" : "items"} saved`
+                ) : (
+                  <>
+                    <span className="sr-only">Loading your wishlist</span>
+                    <SkeletonText className="w-24" />
+                  </>
+                )}
+              </div>
             </div>
           </div>
         </div>
@@ -42,9 +55,13 @@ export default function WishlistContent({ products }: Props) {
 
       {/* The heart of a card removes it from here, like on every page. */}
       <div className="container grid grid-cols-2 gap-3 py-8 sm:gap-6 md:grid-cols-3 lg:grid-cols-5">
-        {products.map((product) => (
-          <ProductCard key={product._id} product={product} />
-        ))}
+        {products
+          ? products.map((product) => (
+              <ProductCard key={product._id} product={product} />
+            ))
+          : Array.from({ length: SKELETON_COUNT }, (_, index) => (
+              <ProductCardSkeleton key={index} />
+            ))}
       </div>
     </main>
   );

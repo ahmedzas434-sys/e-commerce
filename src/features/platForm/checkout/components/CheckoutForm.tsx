@@ -14,6 +14,12 @@ import CheckoutSummary from "./CheckoutSummary";
 import PaymentCard from "./PaymentCard";
 import ShippingCard, { NEW_ADDRESS } from "./ShippingCard";
 
+/** The boxes of the page. CheckoutSkeleton uses them too. */
+export const checkoutLayout = {
+  columns: "grid items-start gap-8 lg:grid-cols-3",
+  cards: "min-w-0 space-y-8 lg:col-span-2",
+};
+
 type Props = {
   cart: CartResponse;
   order: ReturnType<typeof usePlaceOrder>;
@@ -58,9 +64,9 @@ export default function CheckoutForm({ cart, order }: Props) {
       // Our Zod messages, not the pop-ups of the browser.
       noValidate
       onSubmit={handleForm}
-      className="grid items-start gap-8 lg:grid-cols-3"
+      className={checkoutLayout.columns}
     >
-      <div className="min-w-0 space-y-8 lg:col-span-2">
+      <div className={checkoutLayout.cards}>
         <ShippingCard
           addresses={saved}
           isLoading={addresses.isPending}

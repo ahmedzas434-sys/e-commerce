@@ -12,6 +12,7 @@ import { useForm } from "react-hook-form";
 import { schema } from "../schema/loginSchema";
 import Link from "next/link";
 import { useState } from "react";
+import ButtonText from "@/shared/components/ui/ButtonText";
 import SocialAuthButtons from "@/shared/components/ui/SocialAuthButtons";
 import { ROUTES } from "@/shared/utils/routes";
 import { useLogin } from "../hooks/useLogin";
@@ -173,15 +174,9 @@ export default function LoginForm({ returnTo }: Props) {
             aria-busy={login.isPending}
             className="bg-primary-600 hover:bg-primary-700 flex w-full justify-center rounded-xl px-4 py-3 text-lg font-semibold text-white shadow-lg transition-all duration-200 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {login.isPending ? (
-              <div
-                role="status"
-                aria-label="Signing in"
-                className="size-8 animate-spin rounded-full border-4 border-white border-b-transparent"
-              ></div>
-            ) : (
-              <div>Sign In</div>
-            )}
+            <ButtonText isPending={login.isPending} pendingText="Signing in...">
+              Sign In
+            </ButtonText>
           </button>
         </form>
 

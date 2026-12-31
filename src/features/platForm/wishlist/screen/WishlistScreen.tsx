@@ -5,7 +5,6 @@ import { useWishlist } from "@/shared/hooks/useWishlist";
 import { useAppSelector } from "@/shared/store/hooks";
 import EmptyWishlist from "../components/EmptyWishlist";
 import WishlistContent from "../components/WishlistContent";
-import WishlistSkeleton from "../components/WishlistSkeleton";
 
 export default function WishlistScreen() {
   const isSignedIn = useAppSelector((state) => state.auth.user !== null);
@@ -35,5 +34,6 @@ export default function WishlistScreen() {
     );
   }
 
-  return <WishlistSkeleton />;
+  // Without products it shows gray blocks.
+  return <WishlistContent />;
 }

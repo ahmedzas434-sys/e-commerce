@@ -14,6 +14,7 @@ import AddressDialog from "../components/AddressDialog";
 import ProfileHeading from "../components/ProfileHeading";
 
 const grid = "grid gap-4 xl:grid-cols-2";
+const SKELETON_COUNT = 4;
 
 export default function AddressesScreen() {
   const addresses = useAddresses();
@@ -54,11 +55,12 @@ export default function AddressesScreen() {
       {addresses.isPending && (
         <>
           <p role="status" className="sr-only">
-            Loading your addresses...
+            Loading your addresses
           </p>
           <div className={grid}>
-            <AddressCardSkeleton />
-            <AddressCardSkeleton />
+            {Array.from({ length: SKELETON_COUNT }, (_, index) => (
+              <AddressCardSkeleton key={index} />
+            ))}
           </div>
         </>
       )}

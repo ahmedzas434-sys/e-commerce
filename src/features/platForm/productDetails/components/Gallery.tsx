@@ -2,6 +2,16 @@ import Image from "next/image";
 import { useSlider } from "@/shared/hooks/useSlider";
 import type { Product } from "@/shared/types/product";
 
+/** The boxes of the gallery. ProductSkeleton uses them too. */
+export const gallery = {
+  card: "border-line min-w-0 rounded-xl border bg-white p-4 shadow-sm",
+  // On tablets the card is wide, so the picture needs a limit.
+  content: "mx-auto max-w-sm",
+  picture: "aspect-11/15 w-full shrink-0",
+  thumbnails: "mt-2 flex gap-1.5 overflow-x-auto p-1",
+  thumbnail: "h-28 w-20 shrink-0 rounded-lg",
+};
+
 type Props = { product: Product };
 
 export default function Gallery({ product }: Props) {
@@ -12,12 +22,8 @@ export default function Gallery({ product }: Props) {
   const { trackRef, current, goTo, handleScroll } = useSlider();
 
   return (
-    <section
-      aria-label="Product images"
-      className="border-line min-w-0 rounded-xl border bg-white p-4 shadow-sm"
-    >
-      {/* On tablets the card is wide, so the picture needs a limit. */}
-      <div className="mx-auto max-w-sm">
+    <section aria-label="Product images" className={gallery.card}>
+      <div className={gallery.content}>
         <div
           ref={trackRef}
           onScroll={handleScroll}
@@ -26,7 +32,7 @@ export default function Gallery({ product }: Props) {
           {images.map((image, index) => (
             <div
               key={image}
-              className="relative aspect-11/15 w-full shrink-0 snap-start snap-always"
+              className={`relative snap-start snap-always ${gallery.picture}`}
             >
               <Image
                 src={image}
@@ -45,7 +51,7 @@ export default function Gallery({ product }: Props) {
         </div>
 
         {images.length > 1 && (
-          <div className="mt-2 flex gap-1.5 overflow-x-auto p-1">
+          <div className={gallery.thumbnails}>
             {images.map((image, index) => (
               <button
                 key={image}
@@ -53,7 +59,7 @@ export default function Gallery({ product }: Props) {
                 aria-label={`Show picture ${index + 1}`}
                 aria-current={index === current}
                 onClick={() => goTo(index)}
-                className={`relative h-28 w-20 shrink-0 overflow-hidden rounded-lg border-3 transition-colors ${index === current ? "border-primary-600" : "hover:border-primary-200 border-transparent"}`}
+                className={`relative overflow-hidden border-3 transition-colors ${gallery.thumbnail} ${index === current ? "border-primary-600" : "hover:border-primary-200 border-transparent"}`}
               >
                 <Image
                   src={image}

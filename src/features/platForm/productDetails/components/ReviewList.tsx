@@ -3,12 +3,15 @@ import { useState } from "react";
 import Button from "@/shared/components/ui/Button";
 import EmptyState from "@/shared/components/ui/EmptyState";
 import ErrorState from "@/shared/components/ui/ErrorState";
-import Skeleton from "@/shared/components/ui/Skeleton";
+import Skeleton, { SkeletonText } from "@/shared/components/ui/Skeleton";
 import StarRating from "@/shared/components/ui/StarRating";
 import type { Product } from "@/shared/types/product";
 import { useReviews } from "../hooks/useReviews";
 
 const REVIEWS_PER_STEP = 10;
+const list = "divide-line divide-y";
+const row = "py-4 first:pt-0";
+const firstLine = "flex flex-wrap items-center gap-x-3 gap-y-1";
 
 type Props = { product: Product };
 
@@ -18,11 +21,20 @@ export default function ReviewList({ product }: Props) {
 
   if (reviews.isPending) {
     return (
-      <div role="status" className="space-y-4">
+      <div role="status">
         <span className="sr-only">Loading reviews</span>
-        {[1, 2, 3].map((review) => (
-          <Skeleton key={review} className="h-24" />
-        ))}
+        <ul className={list}>
+          {[1, 2, 3].map((review) => (
+            <li key={review} className={row}>
+              <div className={firstLine}>
+                <SkeletonText className="w-20" />
+                <Skeleton className="h-4 w-20" />
+                <SkeletonText className="w-20 text-xs" />
+              </div>
+              <SkeletonText className="mt-1 w-2/3" />
+            </li>
+          ))}
+        </ul>
       </div>
     );
   }
@@ -53,12 +65,12 @@ export default function ReviewList({ product }: Props) {
 
   return (
     <>
-      <ul className="divide-line divide-y">
+      <ul className={list}>
         {reviews.data
           .slice(0, visibleCount)
           .map(({ _id, user, rating, review, createdAt }) => (
-            <li key={_id} className="py-4 first:pt-0">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <li key={_id} className={row}>
+              <div className={firstLine}>
                 <p className="text-navy font-semibold">{user.name}</p>
                 <StarRating rating={rating} size={16} />
                 <time dateTime={createdAt} className="text-muted text-xs">

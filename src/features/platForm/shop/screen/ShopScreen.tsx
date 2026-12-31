@@ -6,6 +6,7 @@ import ErrorState from "@/shared/components/ui/ErrorState";
 import PageBanner from "@/shared/components/ui/PageBanner";
 import ProductCard from "@/shared/components/ui/ProductCard";
 import ProductCardSkeleton from "@/shared/components/ui/ProductCardSkeleton";
+import { SkeletonText } from "@/shared/components/ui/Skeleton";
 import SortSelect from "@/shared/components/ui/SortSelect";
 import { useProducts } from "@/shared/hooks/useProducts";
 import { ROUTES } from "@/shared/utils/routes";
@@ -21,7 +22,7 @@ const grid = "grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-5";
 export default function ShopScreen() {
   const { filters, sort, setSort } = useShopFilters();
   const { category, subcategory, brand } = filters;
-  const names = useFilterNames(filters);
+  const { names, isLoading: isNameLoading } = useFilterNames(filters);
   const products = useProducts({ category, brand });
 
   // The API cannot filter by subcategory, so we do it on the loaded products.
@@ -33,14 +34,15 @@ export default function ShopScreen() {
   const visible = matching && sortProducts(matching, sort);
 
   const isFiltered = Boolean(category || subcategory || brand);
-  // "Products" shows until the name arrives, or when the id is unknown.
+  // "Products" shows when the id is unknown.
   const filterName =
     names.subcategory ?? names.category ?? names.brand ?? "Products";
+  const filterTitle = isNameLoading ? undefined : filterName;
 
   return (
     <main className="bg-page">
       <PageBanner
-        title={isFiltered ? filterName : "All Products"}
+        title={isFiltered ? filterTitle : "All Products"}
         subtitle={
           isFiltered
             ? "Browse the products of your selection"
@@ -53,15 +55,25 @@ export default function ShopScreen() {
       />
 
       <div className="container py-8">
-        <FilterChips filters={filters} names={names} sort={sort} />
+        <FilterChips
+          filters={filters}
+          names={names}
+          isLoading={isNameLoading}
+          sort={sort}
+        />
 
         {!products.isError && (
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <p role="status" className="text-muted text-sm">
-              {visible
-                ? `Showing ${visible.length} ${visible.length === 1 ? "product" : "products"}`
-                : "Loading products..."}
-            </p>
+            <div role="status" className="text-muted text-sm">
+              {visible ? (
+                `Showing ${visible.length} ${visible.length === 1 ? "product" : "products"}`
+              ) : (
+                <>
+                  <span className="sr-only">Loading products</span>
+                  <SkeletonText className="w-36" />
+                </>
+              )}
+            </div>
             <SortSelect
               options={SORT_OPTIONS}
               value={sort}

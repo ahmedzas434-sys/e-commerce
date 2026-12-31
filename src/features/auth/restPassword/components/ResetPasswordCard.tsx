@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import Skeleton from "@/shared/components/ui/Skeleton";
+import { SkeletonText } from "@/shared/components/ui/Skeleton";
 import { ROUTES } from "@/shared/utils/routes";
 import ResetCard from "../../components/ResetCard";
 import { useResetEmail } from "../hooks/useResetEmail";
@@ -31,23 +31,27 @@ export default function ResetPasswordCard() {
             For your account <strong>{email}</strong>
           </>
         ) : (
-          <Skeleton className="mx-auto h-6 w-56" />
+          <>
+            <span role="status" className="sr-only">
+              Loading your email
+            </span>
+            <SkeletonText className="mx-auto w-56" />
+            {/* On a phone the email is on a second line. */}
+            <SkeletonText className="mx-auto w-40 sm:hidden" />
+          </>
         )
       }
     >
-      {email ? (
+      {/* The form is always the real one, but it only works with an email. */}
+      <div inert={!email}>
         <ResetPasswordForm
           isSaving={reset.isPending}
           errorMessage={reset.error?.message}
-          onSubmit={(newPassword) => reset.mutate({ email, newPassword })}
+          onSubmit={(newPassword) => {
+            if (email) reset.mutate({ email, newPassword });
+          }}
         />
-      ) : (
-        <div role="status" aria-label="Loading" className="space-y-6">
-          <Skeleton className="h-20" />
-          <Skeleton className="h-20" />
-          <Skeleton className="h-13" />
-        </div>
-      )}
+      </div>
     </ResetCard>
   );
 }

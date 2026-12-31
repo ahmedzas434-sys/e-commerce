@@ -139,6 +139,7 @@ export default function MobileMenu() {
                 <Button
                   variant="outline"
                   isLoading={logout.isPending}
+                  loadingText="Signing out..."
                   onClick={() => logout.mutate(undefined, { onSettled: close })}
                   className="mt-3 w-full"
                 >

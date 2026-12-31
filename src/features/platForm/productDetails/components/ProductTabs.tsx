@@ -9,7 +9,10 @@ import DetailsPanel from "./DetailsPanel";
 import ReviewList from "./ReviewList";
 import ShippingPanel from "./ShippingPanel";
 
-type Props = { product: Product };
+type Props = {
+  /** Undefined while loading. Then the tabs do nothing yet. */
+  product?: Product;
+};
 
 export default function ProductTabs({ product }: Props) {
   const [active, setActive] = useState(0);
@@ -22,9 +25,9 @@ export default function ProductTabs({ product }: Props) {
       panel: <DetailsPanel product={product} />,
     },
     {
-      label: `Reviews (${product.ratingsQuantity})`,
+      label: product ? `Reviews (${product.ratingsQuantity})` : "Reviews",
       Icon: IconStarFilled,
-      panel: <ReviewList product={product} />,
+      panel: product && <ReviewList product={product} />,
     },
     {
       label: "Shipping & Returns",
@@ -64,6 +67,7 @@ export default function ProductTabs({ product }: Props) {
             id={`tab-${index}`}
             aria-selected={index === active}
             aria-controls="tab-panel"
+            disabled={!product}
             tabIndex={index === active ? 0 : -1}
             onClick={() => setActive(index)}
             className={`flex shrink-0 items-center gap-2 border-b-2 px-4 py-4 font-medium -outline-offset-2 transition-colors sm:px-6 ${index === active ? "border-primary-600 bg-primary-50 text-primary-600" : "hover:text-primary-600 border-transparent"}`}

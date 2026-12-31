@@ -1,6 +1,6 @@
-import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { getProduct } from "@/features/platForm/productDetails/services/getProduct";
+import { isClickInsideSite } from "@/shared/services/isClickInsideSite";
 
 /**
  * Gives an unknown product a real 404 status. loading.tsx makes Next.js send
@@ -12,9 +12,7 @@ export default async function ProductLayout({
 }: LayoutProps<"/ProductDetails/[id]">) {
   // A click inside the site has no status to set. Not waiting here lets the
   // skeleton appear at once, and page.tsx still shows the 404 page if needed.
-  const isClickInsideSite = (await headers()).get("sec-fetch-dest") === "empty";
-
-  if (!isClickInsideSite) {
+  if (!(await isClickInsideSite())) {
     const { id } = await params;
     // When the API is down, page.tsx fails too and error.tsx shows it.
     const product = await getProduct(id).catch(() => undefined);

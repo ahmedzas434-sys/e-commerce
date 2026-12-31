@@ -1,15 +1,34 @@
-import Skeleton from "./Skeleton";
+import { productCard } from "./ProductCard";
+import Skeleton, { SkeletonText } from "./Skeleton";
 
-/** Same size as ProductCard, so the page does not jump when products arrive. */
-export default function ProductCardSkeleton() {
+type Props = { view?: "grid" | "list" };
+
+/** The boxes come from ProductCard, so both always have the same size. */
+export default function ProductCardSkeleton({ view = "grid" }: Props) {
+  const layout = productCard[view];
+
   return (
-    <div className="border-line rounded-lg border">
-      <Skeleton className="h-60" />
-      <div className="space-y-3 p-4">
-        <Skeleton className="h-3 w-1/2" />
-        <Skeleton className="h-5" />
-        <Skeleton className="h-4 w-3/4" />
-        <Skeleton className="h-10" />
+    <div className={layout.card}>
+      <Skeleton className={layout.picture} />
+      <div className={layout.details}>
+        <SkeletonText className="w-20 text-xs" />
+        <div className="mt-1">
+          <SkeletonText />
+          {/* Most names have two lines in the narrow cards of the grid. */}
+          {view === "grid" && <SkeletonText className="w-2/3" />}
+        </div>
+        <div className={productCard.rating}>
+          <Skeleton className="h-5 w-25" />
+          <SkeletonText className="w-12 text-xs" />
+        </div>
+        <div className={productCard.priceRow}>
+          <div className="text-lg">
+            <SkeletonText className="w-18" />
+            {/* On a phone most prices have two lines. */}
+            <SkeletonText className="w-10 sm:hidden" />
+          </div>
+          <Skeleton className={productCard.addButton} />
+        </div>
       </div>
     </div>
   );
