@@ -1,4 +1,4 @@
-import { PASSWORD_RULES } from "@/shared/schemas/auth";
+import { PASSWORD_HINT, PASSWORD_RULES } from "@/shared/schemas/auth";
 
 // One entry for each number of rules the password follows, from 0 to 5.
 const levels = [
@@ -26,9 +26,7 @@ export default function PasswordStrength({ password }: Props) {
         </div>
         <span className="w-12 text-sm">{label}</span>
       </div>
-      <p className="text-muted text-xs">
-        Must be at least 8 characters with numbers and symbols
-      </p>
+      <p className="text-muted text-xs">{PASSWORD_HINT}</p>
     </div>
   );
 }

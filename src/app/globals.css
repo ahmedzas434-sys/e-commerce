@@ -59,7 +59,7 @@
 
 @layer base {
   body {
-    @apply bg-white text-body font-sans;
+    @apply bg-white text-body font-sans font-medium;
   }
 
   span,

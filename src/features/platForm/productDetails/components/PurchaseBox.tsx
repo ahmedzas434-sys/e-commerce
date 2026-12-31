@@ -5,11 +5,11 @@ import {
   IconMinus,
   IconPlus,
   IconShare,
-  IconShoppingCartFilled,
 } from "@tabler/icons-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
+import { CartIcon } from "@/shared/components/layout/headerIcons";
 import Button from "@/shared/components/ui/Button";
 import Skeleton, { SkeletonText } from "@/shared/components/ui/Skeleton";
 import { useAddToCart } from "@/shared/hooks/useAddToCart";
@@ -46,7 +46,7 @@ export function PurchaseBoxSkeleton() {
       </div>
       <div className={box.mainButtons}>
         <Button disabled className={cartButton}>
-          <IconShoppingCartFilled size={20} />
+          <CartIcon size={20} />
           Add to Cart
         </Button>
         <Button disabled variant="navy" className="h-13">
@@ -175,7 +175,7 @@ export default function PurchaseBox({ product }: Props) {
           onClick={() => addToCart(quantity)}
           className={cartButton}
         >
-          <IconShoppingCartFilled size={20} />
+          <CartIcon size={20} />
           {isAdding ? "Adding..." : "Add to Cart"}
         </Button>
         <Button

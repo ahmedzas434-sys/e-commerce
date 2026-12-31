@@ -10,6 +10,10 @@ export const PASSWORD_RULES = {
   symbol: /[!-/:-@[-`{-~]/,
 };
 
+/** Shown under a new password. It names every rule of PASSWORD_RULES. */
+export const PASSWORD_HINT =
+  "At least 8 characters, with a capital letter, a small letter, a number and a symbol";
+
 /** The rules for a new password. Login does not use them. */
 export const passwordSchema = z
   .string()

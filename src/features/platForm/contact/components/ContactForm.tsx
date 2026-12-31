@@ -47,9 +47,7 @@ export default function ContactForm() {
           <IconHeadsetFilled size={20} />
         </span>
         <div>
-          <h2 className="text-navy text-xl font-bold sm:text-2xl">
-            Send us a Message
-          </h2>
+          <h2 className="text-navy text-xl font-bold">Send us a Message</h2>
           <p className="text-muted text-sm">
             This is a demo form. Your message is not sent.
           </p>

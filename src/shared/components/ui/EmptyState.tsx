@@ -13,6 +13,15 @@ const looks = {
     action: "mt-6",
     secondAction: "mt-3",
   },
+  /** The Search page without results. */
+  search: {
+    box: "py-20",
+    icon: "size-20 rounded-full bg-gray-100 text-gray-400",
+    title: "mt-5 text-lg",
+    text: "mt-2",
+    action: "mt-6",
+    secondAction: "mt-3",
+  },
   /** The empty cart page. */
   cart: {
     box: "py-25",
@@ -59,7 +68,7 @@ export default function EmptyState({
   children,
 }: Props) {
   const styles = looks[look];
-  const isFullPage = look !== "section";
+  const isFullPage = look === "cart" || look === "wishlist";
   // A full page has no other title, so this one is its h1.
   const Title = isFullPage ? "h1" : "h2";
 

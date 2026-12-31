@@ -33,6 +33,7 @@ export default function ResultsList({ products, view, clearUrl }: Props) {
   if (products.length === 0) {
     return (
       <EmptyState
+        look="search"
         icon={<IconSearch size={36} />}
         title="No Products Found"
         text="Try adjusting your search or filters to find what you're looking for."

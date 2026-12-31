@@ -4,7 +4,6 @@ import {
   IconHeadsetFilled,
   IconHeart,
   IconMenu2,
-  IconShoppingCartFilled,
   IconUser,
 } from "@tabler/icons-react";
 import Image from "next/image";
@@ -98,13 +97,7 @@ export default function Navbar() {
             href={ROUTES.cart}
             label="Cart"
             count={cart.data && getCartCount(cart.data)}
-            icon={
-              user ? (
-                <CartIcon size={24} />
-              ) : (
-                <IconShoppingCartFilled size={24} />
-              )
-            }
+            icon={<CartIcon size={24} />}
           />
 
           <div className="hidden lg:block">

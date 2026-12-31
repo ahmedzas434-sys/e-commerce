@@ -3,10 +3,16 @@ import type { ReactNode } from "react";
 import { SkeletonText } from "./Skeleton";
 import { ROUTES } from "@/shared/utils/routes";
 
-// The purple banner of the design is a little taller than the green ones.
 const colors = {
-  green: "min-h-57.5 from-primary-600 via-primary-500 to-primary-400",
-  purple: "min-h-60 from-violet-600 via-violet-500 to-purple-400",
+  green: "from-primary-600 via-primary-500 to-primary-400",
+  purple: "from-violet-600 via-violet-500 to-purple-400",
+};
+
+// The banners of the design are not all equally high: 224, 230 and 240px.
+const heights = {
+  short: "min-h-56",
+  normal: "min-h-57.5",
+  tall: "min-h-60",
 };
 
 // Terms and Privacy Policy have the large one. On a phone both look the same.
@@ -33,6 +39,7 @@ type Props = {
   subtitle: string;
   icon: ReactNode;
   color?: keyof typeof colors;
+  height?: keyof typeof heights;
   size?: keyof typeof sizes;
   /** Pages between Home and this one. */
   parents?: { label: string; href: string }[];
@@ -45,6 +52,7 @@ export default function PageBanner({
   subtitle,
   icon,
   color = "green",
+  height = "normal",
   size = "normal",
   parents = [],
   breadcrumbLabel = title,
@@ -54,7 +62,7 @@ export default function PageBanner({
 
   return (
     <section
-      className={`flex items-center bg-linear-to-br text-white ${styles.section} ${colors[color]}`}
+      className={`flex items-center bg-linear-to-br text-white ${styles.section} ${heights[height]} ${colors[color]}`}
     >
       <div className="container">
         <nav aria-label="Breadcrumb">

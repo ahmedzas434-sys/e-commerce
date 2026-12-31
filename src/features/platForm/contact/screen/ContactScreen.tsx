@@ -8,6 +8,7 @@ export default function ContactScreen() {
   return (
     <main className="bg-page">
       <PageBanner
+        height="short"
         title="Contact Us"
         subtitle="We'd love to hear from you. Get in touch with our team."
         icon={<IconHeadsetFilled size={36} />}

@@ -38,6 +38,7 @@ export default function CategoriesScreen() {
   return (
     <main className="bg-page">
       <PageBanner
+        height="tall"
         title="All Categories"
         subtitle="Browse our wide range of product categories"
         breadcrumbLabel="Categories"

@@ -2,6 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { IconLockFilled } from "@tabler/icons-react";
 import { useForm } from "react-hook-form";
 import Button from "@/shared/components/ui/Button";
+import { PASSWORD_HINT } from "@/shared/schemas/auth";
 import { useChangePassword } from "../hooks/useChangePassword";
 import { changePasswordSchema } from "../schema/profileSchema";
 import PasswordInput from "./PasswordInput";
@@ -37,8 +38,7 @@ export default function ChangePasswordForm() {
         label="New Password"
         autoComplete="new-password"
         placeholder="Enter your new password"
-        // The rules of passwordSchema.
-        hint="Must be at least 8 characters, with an uppercase letter, a lowercase letter, a number and a symbol"
+        hint={PASSWORD_HINT}
         error={errors.password?.message}
         // Changing the password checks the confirmation again too.
         {...register("password", { deps: ["rePassword"] })}

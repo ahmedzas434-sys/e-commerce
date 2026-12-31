@@ -101,7 +101,7 @@ export default function CartRow({ item, isSaving }: Props) {
 
           <div className={cartRow.total}>
             <p className="text-navy text-xl font-bold">
-              <span className="text-muted block text-xs font-normal">
+              <span className="text-muted block text-xs font-medium">
                 Total
               </span>
               {formatPrice(price * count)}

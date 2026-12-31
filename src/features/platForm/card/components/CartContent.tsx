@@ -1,7 +1,7 @@
 import { useIsMutating } from "@tanstack/react-query";
-import { IconShoppingCartFilled } from "@tabler/icons-react";
 import { AnimatePresence } from "motion/react";
 import Link from "next/link";
+import { CartIcon } from "@/shared/components/layout/headerIcons";
 import { RemovableRow } from "@/shared/components/motion/Removable";
 import { SkeletonText } from "@/shared/components/ui/Skeleton";
 import type { CartResponse } from "@/shared/types/cart";
@@ -46,7 +46,7 @@ export default function CartContent({ cart }: Props) {
 
         <h1 className="text-navy mt-4 flex items-center gap-3 text-2xl font-bold sm:text-3xl">
           <span className="bg-primary-600 flex size-12 items-center justify-center rounded-xl text-white">
-            <IconShoppingCartFilled size={26} />
+            <CartIcon size={26} />
           </span>
           Shopping Cart
         </h1>

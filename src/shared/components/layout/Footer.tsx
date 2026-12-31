@@ -71,7 +71,7 @@ export default function Footer() {
   return (
     <footer className="bg-navy">
       <div className="container grid grid-cols-2 gap-8 py-12 md:grid-cols-4 lg:grid-cols-6">
-        <div className="col-span-full lg:col-span-2 lg:pr-8">
+        <div className="col-span-full lg:col-span-2 lg:pr-2">
           <Link href={ROUTES.home} className="rounded-lg bg-white px-4 py-2">
             <Image src={logo} alt="FreshCart home" />
           </Link>

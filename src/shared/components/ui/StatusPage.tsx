@@ -3,10 +3,10 @@ import {
   IconCarrot,
   IconLeafFilled,
   IconSeedlingFilled,
-  IconShoppingCartFilled,
 } from "@tabler/icons-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { CartIcon } from "@/shared/components/layout/headerIcons";
 import { ROUTES } from "@/shared/utils/routes";
 
 // Faint pictures in the background. The ones that would touch the text on a
@@ -76,7 +76,9 @@ export default function StatusPage({ badge, title, text, children }: Props) {
       <div className="container flex flex-col items-center py-20 text-center sm:pt-32 sm:pb-28">
         <div aria-hidden>
           <div className="to-primary-50 text-primary-400 shadow-primary-600/10 relative flex h-44 w-60 items-center justify-center rounded-3xl bg-linear-to-br from-white shadow-2xl">
-            <IconShoppingCartFilled size={92} className="opacity-80" />
+            <span className="opacity-80">
+              <CartIcon size={92} />
+            </span>
             <span className="from-primary-500 to-primary-600 absolute -top-4 -right-6 flex size-20 items-center justify-center rounded-full bg-linear-to-br text-2xl font-extrabold text-white shadow-lg ring-8 ring-white">
               {badge}
             </span>

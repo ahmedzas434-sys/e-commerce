@@ -43,6 +43,7 @@ export default function BrandsScreen() {
         subtitle="Shop from your favorite brands"
         breadcrumbLabel="Brands"
         color="purple"
+        height="tall"
         icon={<IconTagsFilled size={36} />}
       />
 

@@ -18,6 +18,7 @@ export default function CategoryScreen({ category }: Props) {
   return (
     <main className="bg-page">
       <PageBanner
+        height="tall"
         title={category?.name}
         subtitle="Choose a subcategory to browse products"
         parents={[{ label: "Categories", href: ROUTES.categories }]}

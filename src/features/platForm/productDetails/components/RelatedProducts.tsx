@@ -16,7 +16,7 @@ const arrow =
 
 const section = "mt-18";
 const header = "mb-6 flex items-center justify-between gap-4";
-const heading = <SectionHeading title="You May Also Like" />;
+const heading = <SectionHeading title="You May Also Like" size="small" />;
 
 export function RelatedProductsSkeleton() {
   return (

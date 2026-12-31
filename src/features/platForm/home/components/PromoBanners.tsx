@@ -12,7 +12,7 @@ const banners = [
     discount: "40% OFF",
     code: "ORGANIC40",
     button: "Shop Now",
-    background: "from-emerald-500 to-emerald-800",
+    background: "from-emerald-500 to-emerald-700",
     buttonColor: "text-emerald-600",
   },
   {

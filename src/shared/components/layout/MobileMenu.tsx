@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  IconHeadsetFilled,
-  IconHeart,
-  IconShoppingCartFilled,
-  IconX,
-} from "@tabler/icons-react";
+import { IconHeadsetFilled, IconHeart, IconX } from "@tabler/icons-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
@@ -17,6 +12,7 @@ import { useLogout } from "@/shared/hooks/useLogout";
 import { useAppDispatch, useAppSelector } from "@/shared/store/hooks";
 import { uiActions } from "@/shared/store/slices/uiSlice";
 import { ROUTES } from "@/shared/utils/routes";
+import { CartIcon } from "./headerIcons";
 import SearchForm from "./SearchForm";
 
 const mainLinks = [
@@ -110,7 +106,7 @@ export default function MobileMenu() {
             </Link>
             <Link href={ROUTES.cart} onClick={close} className={`${row} h-16`}>
               <span className={`${roundIcon} bg-primary-50 text-primary-600`}>
-                <IconShoppingCartFilled size={20} />
+                <CartIcon size={20} />
               </span>
               Cart
             </Link>

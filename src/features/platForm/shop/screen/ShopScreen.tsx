@@ -45,6 +45,7 @@ export default function ShopScreen() {
   return (
     <main className="bg-page">
       <PageBanner
+        height="short"
         title={isFiltered ? filterTitle : "All Products"}
         subtitle={
           isFiltered
