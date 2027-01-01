@@ -18,7 +18,12 @@ const slides = [
     title: "Premium Quality Guaranteed",
     text: "Fresh from farm to your table",
     first: { label: "Shop Now", href: ROUTES.shop },
-    second: { label: "Learn More", href: ROUTES.contact },
+    second: {
+      label: "Learn More",
+      // Only screen readers and search engines get this part.
+      hiddenText: "on the Contact page",
+      href: ROUTES.contact,
+    },
   },
   {
     title: "Fast & Free Delivery",
@@ -91,6 +96,9 @@ export default function HeroSlider() {
                     className={`border-white/50 hover:bg-white/20 ${slideLink}`}
                   >
                     {second.label}
+                    {second.hiddenText && (
+                      <span className="sr-only"> {second.hiddenText}</span>
+                    )}
                   </Link>
                 </div>
               </div>

@@ -2,22 +2,17 @@
 
 FreshCart is a demo online store, built on the Route e-commerce API. Visitors can look at products, and signed-in customers can save products, fill a cart and place orders. Card payments use Stripe in test mode, so no real money is taken and nothing is delivered.
 
-**Live site:** _add the link here_
+**Live site:** https://e-commerce-amber-three-40.vercel.app
 
 ## Screenshots
 
-<!-- Put two pictures in a "screenshots" folder, then replace the two lines
-     "add a screenshot here" with:
-     ![Home page](screenshots/home.png)
-     ![Product page](screenshots/product.png) -->
-
 **Home page**
 
-_add a screenshot here_
+![Home page of FreshCart](screenshots/home.png)
 
 **Product page**
 
-_add a screenshot here_
+![Product page of FreshCart](screenshots/product.png)
 
 ## Features
 
